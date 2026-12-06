@@ -80,3 +80,31 @@
 | **Circle Matchmaker** | Unstop + AIESEC | 3-step quiz + **Live Peer Radar** (replacing broken `coEdPeers`) + one-click unified onboarding drawer. |
 | **University Immersion** | Minerva + Raycast | Native **spatial 2–7 day Delhi Immersion** walkthrough + **Live Cohort Budget Estimator** (`₹3,000/student/day`) + instant Proposal Brief. |
 | **Brands & Partners Hub** | Hack Club (HCB) + Raycast | Dedicated **B2B & CSR Partner Hub** with youth reach KPIs, sponsorship tiers, talent pipeline, and **isometric blueprint** capability cards. |
+
+---
+
+## 5. Live Hackathon Benchmark: `https://interactup-reimagine.vercel.app/`
+
+> **Inspected Live:** `https://interactup-reimagine.vercel.app/` (HTTP `200`, alongside verifying our own live deployment `https://interactup-reimagine-six.vercel.app/` at HTTP `200`).
+
+### Visual & UX Architecture
+- **Aesthetic & Palette:** Notebook-zine / neo-brutalist print style on grid-lined off-white paper (`#F5F3EB`) with `1px–2px` ink borders, hard offset shadows, and color-blocked accent bands (chartreuse lime, soft coral, sky blue, warm stone, and deep charcoal `#141414`).
+- **Typography:** `DM Sans`, `Space Grotesk`, `Instrument Serif` (regular + italic), and `DM Mono` eyebrow labels (`FIELD NOTE / 001`).
+- **Interactive Modules:**
+  - **30-Second Speaker Booth:** Countdown (`00:30`), randomized prompt, mic permission + **Web Speech API live transcription** with manual typing fallback.
+  - **Certificate Streak System:** Interactive `Win a match` / `Lose / pause streak` / `Reset demo` controls with a live `RECENT ACTIVITY` log.
+  - **LinkedIn Post Builder:** Accomplishment dropdown + 1-sentence reflection input → instant post generator.
+  - **National Core Committee Tenure Filters:** `All tenures`, `2026 · Core`, `2025 · Alumni`, `2024 · Alumni` + `The Volunteer Experience` 6 pillars.
+  - **Dedicated Subpages:** `/universities` (with sticky section sub-nav), `/verify-certificate` (sample certificate lookup), `/portal`, `/admin`, `/privacy`, and `/terms`.
+
+### Actionable Inspirations for Our Build (`interactup-reimagine-six.vercel.app`)
+1. **Add Web Speech API Live Transcription** (with text fallback) to our `/speak-streak` 30-Second Speak Booth.
+2. **Add `Lose / Pause Streak` & Activity Log** to our Streak Ladder so users see the zero-penalty philosophy in action.
+3. **Add Tenure Filter Pills** (`2026 · Core`, `Alumni`) to our National Core Committee section.
+4. **Add Certificate Verification** (`/verify-certificate` or tab on `/updates`) as a tangible utility for student builders.
+5. **Add Scroll Progress Bar** on the viewport edge matching our Kinetic Swiss Poster ink/purple theme.
+
+### Pitfalls Observed (To Avoid)
+- Never use CSS `invert` for Dark Mode (causes photo-negative images and muddy contrast); keep our explicit CSS variable tokens.
+- Avoid `opacity: 0` scroll-reveal traps where headings stay hidden during fast scrolling.
+- Keep `letter-spacing` calibrated on display headings and avoid overlapping numerals on cards.
