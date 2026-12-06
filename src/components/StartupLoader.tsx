@@ -13,6 +13,9 @@ const VALID_ROUTES = new Set([
   "/launchpad",
   "/updates",
   "/dashboard",
+  "/verify-certificate",
+  "/privacy",
+  "/terms",
 ]);
 
 export function StartupLoader() {

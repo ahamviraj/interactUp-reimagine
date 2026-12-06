@@ -5,6 +5,7 @@ import {
   matchCircle,
   filterPeers,
   filterGallery,
+  verifyCertificate,
   type GalleryItem,
 } from "./interactup-logic.ts";
 
@@ -36,4 +37,12 @@ test("filterGallery filters by category including reels or returns all", () => {
   ];
   assert.equal(filterGallery(items, "all").length, 2);
   assert.equal(filterGallery(items, "reels").length, 1);
+});
+
+test("verifyCertificate matches case-insensitively or returns null", () => {
+  const records = [
+    { id: "IU-2026-001", holder: "Aarav R.", program: "30s Speak Booth Gold", issued: "May 2026", chapter: "Delhi" },
+  ];
+  assert.equal(verifyCertificate(records, "iu-2026-001")?.holder, "Aarav R.");
+  assert.equal(verifyCertificate(records, "INVALID"), null);
 });

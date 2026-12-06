@@ -14,6 +14,8 @@ const COMMANDS = [
   { label: "06 • Startup Launchpad & Event Archive", tag: "Founders", href: "/launchpad" },
   { label: "07 • National Impact & Announcements", tag: "Updates", href: "/updates" },
   { label: "08 • Member Signing Dashboard & Workplace", tag: "Workplace", href: "/dashboard" },
+  { label: "09 • Verify Certificate Credential", tag: "Credentials", href: "/verify-certificate" },
+  { label: "10 • Privacy Policy & Terms", tag: "Legal", href: "/privacy" },
 ];
 
 export function CommandPalette() {

@@ -17,6 +17,14 @@ export interface GalleryItem {
   mediaUrl: string;
 }
 
+export interface CertificateRecord {
+  id: string;
+  holder: string;
+  program: string;
+  issued: string;
+  chapter: string;
+}
+
 export function calculateImmersionBudget(students: number, days: number): number {
   const clampedStudents = Math.max(20, Math.min(150, students));
   const clampedDays = Math.max(2, Math.min(7, days));
@@ -50,4 +58,13 @@ export function filterPeers(peers: PeerProfile[], track: string): PeerProfile[] 
 export function filterGallery(items: GalleryItem[], cat: string): GalleryItem[] {
   if (cat === "all") return items;
   return items.filter((g) => g.cat === cat);
+}
+
+export function verifyCertificate(
+  records: CertificateRecord[],
+  query: string
+): CertificateRecord | null {
+  const normalized = query.trim().toUpperCase();
+  if (!normalized) return null;
+  return records.find((r) => r.id.toUpperCase() === normalized) ?? null;
 }

@@ -18,9 +18,13 @@ const AUDIENCE_TABS: { key: AudienceKey; label: string }[] = [
 export default function HomePage() {
   const { openModal } = useApp();
   const [filter, setFilter] = useState<AudienceKey>("all");
+  const [tenure, setTenure] = useState<string>("All Tenures");
 
   const programs = DIRECTORY_PROGRAMS.filter(
     (p) => filter === "all" || p.audience === filter
+  );
+  const committee = COMMITTEE_MEMBERS.filter(
+    (m) => tenure === "All Tenures" || m.tenure === tenure
   );
 
   return (
@@ -180,27 +184,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* National Core Committee */}
+      {/* National Core Committee with Tenure Filters */}
       <section>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-xs font-extrabold uppercase tracking-widest text-[var(--purple)]">
-              TENURE 2026–2027
+              LEADERSHIP DIRECTORY
             </div>
             <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
               National Core Committee
             </h2>
           </div>
-          <PaperPlaneButton
-            label="Apply for Campus Chapter"
-            sentLabel="Opening..."
-            onClick={() => openModal("join")}
-            className="bg-[var(--emerald)] text-slate-950"
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            {["All Tenures", "2026 · Core", "2025 · Alumni", "2024 · Alumni"].map((t) => (
+              <button
+                key={t}
+                onClick={() => setTenure(t)}
+                className={`rounded-full border-2 border-[var(--ink)] px-3 py-1 text-xs font-bold ${
+                  tenure === t ? "bg-[var(--ink)] text-[var(--bg)]" : "bg-[var(--panel)]"
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+            <PaperPlaneButton
+              label="Apply for Chapter"
+              sentLabel="Opening..."
+              onClick={() => openModal("join")}
+              className="bg-[var(--emerald)] text-slate-950"
+            />
+          </div>
         </div>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-3">
-          {COMMITTEE_MEMBERS.map((m) => (
+          {committee.map((m) => (
             <div key={m.name} className="swiss-card rounded-xl p-5">
               <div className="text-xs font-extrabold uppercase text-[var(--emerald)]">{m.tenure}</div>
               <div className="mt-1 font-display text-xl font-extrabold">{m.name}</div>

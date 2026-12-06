@@ -168,10 +168,18 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-semibold">
-            <span>5,000+ Student Builders</span>
-            <span>45+ Campus Chapters</span>
+            <span>5,000+ Builders</span>
+            <Link href="/verify-certificate" className="underline">
+              Verify Certificate
+            </Link>
             <Link href="/dashboard" className="underline">
               Workplace
+            </Link>
+            <Link href="/privacy" className="underline">
+              Privacy
+            </Link>
+            <Link href="/terms" className="underline">
+              Terms
             </Link>
             <a
               href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"

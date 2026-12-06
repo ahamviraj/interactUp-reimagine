@@ -84,9 +84,18 @@ export const PEER_RADAR: PeerProfile[] = [
 ];
 
 export const COMMITTEE_MEMBERS = [
-  { name: "Megha", role: "President", tenure: "Tenure 2026–2027", focus: "National Strategy & Campus Chapters" },
-  { name: "Farahan", role: "National Core Lead", tenure: "Tenure 2026–2027", focus: "Operations & Immersion Programs" },
-  { name: "Vedika", role: "National Core Lead", tenure: "Tenure 2026–2027", focus: "Community Circles & Showcases" },
+  { name: "Megha", role: "President", tenure: "2026 · Core", focus: "National Strategy & Campus Chapters" },
+  { name: "Farahan", role: "National Core Lead", tenure: "2026 · Core", focus: "Operations & Immersion Programs" },
+  { name: "Vedika", role: "National Core Lead", tenure: "2026 · Core", focus: "Community Circles & Showcases" },
+  { name: "Rohan K.", role: "Alumni Advisor", tenure: "2025 · Alumni", focus: "University Immersion & Case Frameworks" },
+  { name: "Ananya S.", role: "Alumni Lead", tenure: "2025 · Alumni", focus: "Fluency Chapters & Mentor Network" },
+  { name: "Kabir M.", role: "Founding Cohort", tenure: "2024 · Alumni", focus: "Campus Expansion & Partnerships" },
+];
+
+export const CERTIFICATE_RECORDS = [
+  { id: "IU-2026-001", holder: "Aarav R.", program: "30s Speak Booth — Gold 1", issued: "May 2026", chapter: "Delhi Chapter" },
+  { id: "IU-2026-042", holder: "Meera K.", program: "Mind Nutrients Casing Fellow", issued: "May 2026", chapter: "Bengaluru Connect" },
+  { id: "IU-2025-118", holder: "Dev V.", program: "Delhi University Immersion Cohort", issued: "Dec 2025", chapter: "Mumbai Chapter" },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [

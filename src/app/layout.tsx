@@ -8,6 +8,7 @@ import { ActionModal } from "@/components/ActionModal";
 import { StartupLoader } from "@/components/StartupLoader";
 import { CookiePrivacyBanner } from "@/components/CookiePrivacyBanner";
 import { AssistantWidget } from "@/components/AssistantWidget";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 const ibmPlex = IBM_Plex_Sans({
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${ibmPlex.variable}`}>
       <body suppressHydrationWarning className="antialiased">
         <ThemeProvider>
+          <ScrollProgressBar />
           <StartupLoader />
           <WorkspaceShell>{children}</WorkspaceShell>
           <CommandPalette />
