@@ -32,7 +32,7 @@ export function StartupLoader() {
 
     const frame = (now: number) => {
       const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      const pct = Math.min(100, (elapsed / duration) * 100);
       setProgress(pct);
       if (elapsed < duration) {
         raf = requestAnimationFrame(frame);
@@ -53,7 +53,7 @@ export function StartupLoader() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 0.96, y: -10 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
           role="status"
           aria-label="Loading InteractUp"
@@ -77,7 +77,7 @@ export function StartupLoader() {
               </button>
             </div>
 
-            {/* Single-flight GPU offset-path Paper Plane Curve */}
+            {/* Frame-synced Paper Plane Curve (starts at 0% the moment loader mounts) */}
             <div className="relative my-5 h-20 w-full overflow-hidden rounded-xl border-2 border-[#0f172a] bg-white">
               <svg viewBox="0 0 400 84" className="h-full w-full" fill="none" aria-hidden="true">
                 <path
@@ -87,7 +87,10 @@ export function StartupLoader() {
                   strokeDasharray="6 6"
                 />
               </svg>
-              <div className="paper-plane-track absolute left-0 top-0 rounded-md border-2 border-[#0f172a] bg-[#6d28d9] p-1.5 text-white shadow-[2px_2px_0_#0f172a]">
+              <div
+                className="paper-plane-track absolute left-0 top-0 rounded-md border-2 border-[#0f172a] bg-[#6d28d9] p-1.5 text-white shadow-[2px_2px_0_#0f172a]"
+                style={{ offsetDistance: `${progress}%` }}
+              >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 2L11 13" />
                   <path d="M22 2L15 22L11 13L2 9L22 2Z" />
@@ -102,7 +105,7 @@ export function StartupLoader() {
             <div className="mt-4">
               <div className="mb-1.5 flex justify-between text-[11px] font-extrabold uppercase tracking-wider">
                 <span>Preparing Youth Stage</span>
-                <span>{progress}%</span>
+                <span>{Math.round(progress)}%</span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full border-2 border-[#0f172a] bg-white">
                 <div className="h-full bg-[#10b981]" style={{ width: `${progress}%` }} />

@@ -13,6 +13,7 @@ export default function NotFound() {
       <motion.div
         initial={{ opacity: 0, y: 18, rotate: -1 }}
         animate={{ opacity: 1, y: 0, rotate: 0 }}
+        whileHover={{ y: -4, rotate: -0.35 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="swiss-card relative overflow-hidden rounded-2xl p-8 sm:p-12"
       >
