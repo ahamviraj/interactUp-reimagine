@@ -75,7 +75,7 @@ export default function CirclesPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
+          <div className="swiss-tile mt-6 rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
             <div className="text-xs font-extrabold uppercase text-[var(--purple)]">
               Matched for {profile}
             </div>

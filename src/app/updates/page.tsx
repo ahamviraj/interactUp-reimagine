@@ -73,6 +73,7 @@ export default function UpdatesImpactPage() {
             key={p.title}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -4, rotate: -0.35 }}
             transition={{ delay: idx * 0.08 }}
             className={`swiss-card rounded-2xl p-6 ${p.bg}`}
           >

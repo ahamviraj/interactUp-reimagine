@@ -111,7 +111,7 @@ tbody tr:hover {
 .paper-plane-track {
   offset-path: path("M 18 68 Q 140 12 240 48 T 376 18");
   offset-rotate: auto;
-  animation: planeFlight 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: planeFlight 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

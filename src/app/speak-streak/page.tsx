@@ -93,7 +93,7 @@ export default function SpeakStreakPage() {
             </span>
           </div>
 
-          <p className="mt-4 rounded-lg border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-3.5 text-sm font-semibold">
+          <p className="swiss-tile mt-4 rounded-lg border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-3.5 text-sm font-semibold">
             Prompt: &ldquo;{PROMPTS[promptIdx]}&rdquo;
           </p>
 
@@ -180,7 +180,7 @@ export default function SpeakStreakPage() {
             + Log Today&apos;s Session
           </button>
 
-          <div className="mt-4 rounded-lg border-2 border-dashed border-[var(--ink)] bg-[var(--panel-alt)] p-4 text-xs font-medium">
+          <div className="swiss-tile mt-4 rounded-lg border-2 border-dashed border-[var(--ink)] bg-[var(--panel-alt)] p-4 text-xs font-medium">
             <div className="mb-1 font-extrabold uppercase tracking-wider text-[var(--purple)]">
               LinkedIn Milestone Draft
             </div>

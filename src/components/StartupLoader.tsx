@@ -1,13 +1,31 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
+const VALID_ROUTES = new Set([
+  "/",
+  "/speak-streak",
+  "/circles",
+  "/immersion",
+  "/partners",
+  "/launchpad",
+  "/updates",
+]);
+
 export function StartupLoader() {
-  const [visible, setVisible] = useState(true);
+  const pathname = usePathname();
+  const isNotFound = !VALID_ROUTES.has(pathname);
+  const [visible, setVisible] = useState(!isNotFound);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (isNotFound) {
+      setVisible(false);
+      return;
+    }
+
     const duration = 1500 + Math.floor(Math.random() * 500); // 1.5s - 2.0s
     const start = performance.now();
     let raf = 0;
@@ -24,7 +42,9 @@ export function StartupLoader() {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [isNotFound]);
+
+  if (isNotFound) return null;
 
   return (
     <AnimatePresence>
@@ -57,7 +77,7 @@ export function StartupLoader() {
               </button>
             </div>
 
-            {/* Smooth GPU offset-path Paper Plane Curve */}
+            {/* Single-flight GPU offset-path Paper Plane Curve */}
             <div className="relative my-5 h-20 w-full overflow-hidden rounded-xl border-2 border-[#0f172a] bg-white">
               <svg viewBox="0 0 400 84" className="h-full w-full" fill="none" aria-hidden="true">
                 <path
