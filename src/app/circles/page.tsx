@@ -127,6 +127,36 @@ export default function CirclesPage() {
           </div>
         </section>
       </div>
+
+      {/* Mind Nutrients Invite-Only Circles */}
+      <section className="swiss-card rounded-2xl p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="rounded border-2 border-[var(--ink)] bg-[var(--orange)] px-2.5 py-0.5 text-xs font-extrabold text-slate-950">
+              INVITE-ONLY • 6–7 STUDENTS PER SQUAD
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-extrabold">Mind Nutrients Peer-Teaching Circles</h2>
+          </div>
+          <button
+            onClick={() => openModal("join")}
+            className="swiss-btn rounded-md bg-[var(--ink)] px-4 py-2 text-xs font-bold text-[var(--bg)]"
+          >
+            Request Squad Invite
+          </button>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {[
+            ["01 • Business Casing", "Structured frameworks, market sizing, and consulting case breakdowns."],
+            ["02 • Operations Mastery", "Supply chain, product execution, and early-stage startup ops."],
+            ["03 • Valuation & Finance", "Financial modeling, unit economics, and investor pitch math."],
+          ].map(([title, desc]) => (
+            <div key={title} className="rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
+              <div className="font-display text-base font-extrabold">{title}</div>
+              <p className="mt-1 text-xs font-medium text-[var(--muted)]">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

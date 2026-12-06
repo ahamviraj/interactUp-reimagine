@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { WorkspaceShell } from "@/components/WorkspaceShell";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ActionModal } from "@/components/ActionModal";
+import { StartupLoader } from "@/components/StartupLoader";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 const ibmPlex = IBM_Plex_Sans({
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${ibmPlex.variable}`}>
       <body className="antialiased">
         <ThemeProvider>
+          <StartupLoader />
           <WorkspaceShell>{children}</WorkspaceShell>
           <CommandPalette />
           <ActionModal />

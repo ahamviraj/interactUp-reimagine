@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { COMMITTEE_MEMBERS, DIRECTORY_PROGRAMS, type AudienceKey } from "@/data/interactup";
 import { useApp } from "@/components/ThemeProvider";
 
@@ -25,11 +26,16 @@ export default function HomePage() {
     <div className="space-y-12">
       {/* Oversized Kinetic Swiss Poster Hero */}
       <section>
-        <div className="font-display text-[clamp(3.1rem,9.8vw,7.4rem)] font-extrabold uppercase leading-[0.9] tracking-tighter select-none">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display text-[clamp(3.1rem,9.8vw,7.4rem)] font-extrabold uppercase leading-[0.9] tracking-tighter select-none"
+        >
           INTERACT<span className="text-[var(--purple)]">UP</span>
           <br />
           YOUTH STAGE
-        </div>
+        </motion.div>
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t-2 border-[var(--ink)] pt-5">
           <p className="max-w-xl text-base font-medium text-[var(--muted)] sm:text-lg">

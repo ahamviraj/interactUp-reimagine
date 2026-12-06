@@ -129,6 +129,59 @@ export default function ImmersionPage() {
           </div>
         </section>
       </div>
+
+      {/* 12 Competencies & Delhi Landmarks (From original immersion.html) */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="swiss-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-extrabold">12 Observed Competencies</h2>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs font-bold sm:grid-cols-3">
+            {[
+              "Executive Presence",
+              "Persuasive Pitching",
+              "Structured Casing",
+              "Active Listening",
+              "Crisis Negotiation",
+              "Team Leadership",
+              "Market Observation",
+              "Impromptu Agility",
+              "Cross-Cultural IQ",
+              "Peer Feedback",
+              "Problem Framing",
+              "Ownership Mindset",
+            ].map((comp) => (
+              <div key={comp} className="rounded-md border-2 border-[var(--ink)] bg-[var(--panel-alt)] px-3 py-2">
+                {comp}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="swiss-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-extrabold">Delhi Sightseeing &amp; Summit Pathway</h2>
+          <p className="mt-2 text-xs font-medium text-[var(--muted)]">
+            Every cohort combines daytime field simulations with guided Delhi heritage visits, evening live music mixers, and International Youth Summit pathways:
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              "India Gate",
+              "Qutub Minar",
+              "Humayun's Tomb",
+              "Lotus Temple",
+              "Red Fort",
+              "Connaught Place Market Lab",
+              "Evening Live Music",
+              "International Youth Summit",
+            ].map((place) => (
+              <span
+                key={place}
+                className="rounded-full border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-1 text-xs font-extrabold text-slate-950"
+              >
+                {place}
+              </span>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

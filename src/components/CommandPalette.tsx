@@ -12,6 +12,7 @@ const COMMANDS = [
   { label: "04 • Delhi University Immersion & Estimator", tag: "Colleges", href: "/immersion" },
   { label: "05 • Brands, Companies & CSR Brief", tag: "Partners", href: "/partners" },
   { label: "06 • Startup Launchpad & Event Archive", tag: "Founders", href: "/launchpad" },
+  { label: "07 • National Impact & Announcements", tag: "Updates", href: "/updates" },
 ];
 
 export function CommandPalette() {

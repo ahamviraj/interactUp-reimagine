@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Command, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
+import { PageTransition } from "./PageTransition";
 
 const NAV_LINKS = [
   { href: "/", label: "01 Stage" },
@@ -13,6 +14,7 @@ const NAV_LINKS = [
   { href: "/immersion", label: "04 Immersion" },
   { href: "/partners", label: "05 Partners" },
   { href: "/launchpad", label: "06 Launchpad" },
+  { href: "/updates", label: "07 Impact" },
 ];
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
@@ -136,7 +138,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
 
       <footer className="border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-6 text-xs sm:px-6">
