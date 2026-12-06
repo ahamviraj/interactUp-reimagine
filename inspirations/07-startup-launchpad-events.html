@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>07 — Startup Launchpad &amp; Event Gallery | InteractUp Reimagined</title>
+  <title>07 — Startup Launchpad &amp; City Chapters | InteractUp Reimagined</title>
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
-    .filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-glass); background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+    .filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; font-weight: 600; font-size: 0.84rem; }
     .filter-btn.active { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; border-color: transparent; }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .status-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.14); color: var(--emerald); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -26,19 +27,20 @@
         <a href="index.html">All 8</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
-    <span class="badge">Founders, Chapters &amp; Archive</span>
+    <span class="badge">Unstop Status Clarity × MLH Chapters</span>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Startup Launchpad &amp; <span class="gradient-text">Event Gallery</span></h1>
     <p style="color:var(--text-secondary);max-width:660px;">MVP testing, co-founder matchmaking, pitch deck intake, city chapters (Delhi, Bangalore, Mumbai), and a filterable national event archive.</p>
 
-    <div class="glass-card" style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+    <div class="glass-card" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
       <div>
-        <span class="badge" style="color:var(--coral);">Startup Launchpad</span>
+        <span class="status-pill">● COHORT OPEN</span>
         <h2 style="margin-top:8px;">Ready to Test Your MVP or Find a Co-Founder?</h2>
         <p style="color:var(--text-secondary);font-size:0.92rem;">Submit your pitch deck for peer validation, live demo days, and mentor feedback.</p>
       </div>
@@ -49,14 +51,14 @@
       <button class="filter-btn active" onclick="filterGallery('all', this)">All Archive</button>
       <button class="filter-btn" onclick="filterGallery('talks', this)">Leader Talks</button>
       <button class="filter-btn" onclick="filterGallery('debates', this)">Debates &amp; Mock Press</button>
-      <button class="filter-btn" onclick="filterGallery('meetups', this)">Workshops &amp; Meetups</button>
+      <button class="filter-btn" onclick="filterGallery('meetups', this)">Workshops &amp; Chapters</button>
     </div>
 
     <div class="gallery-grid" id="gallery">
-      <div class="glass-card" data-cat="meetups"><span class="badge">Meetup</span><h3 style="margin-top:10px;">Bangalore Connect Circle</h3><p style="font-size:0.88rem;color:var(--text-secondary);">Organic networking &amp; builder mixer in Bengaluru.</p></div>
-      <div class="glass-card" data-cat="debates"><span class="badge">Debate</span><h3 style="margin-top:10px;">National Mock Press Room</h3><p style="font-size:0.88rem;color:var(--text-secondary);">High-energy impromptu Q&amp;A and stage presence simulation.</p></div>
-      <div class="glass-card" data-cat="talks"><span class="badge">Leader Talk</span><h3 style="margin-top:10px;">Fluency Chapters Live</h3><p style="font-size:0.88rem;color:var(--text-secondary);">Communication &amp; confidence mastery with Mrs. Shweta Shukla.</p></div>
-      <div class="glass-card" data-cat="meetups"><span class="badge">Launchpad</span><h3 style="margin-top:10px;">Delhi Founder Demo Day</h3><p style="font-size:0.88rem;color:var(--text-secondary);">Student MVPs pitched to peer builders &amp; mentors.</p></div>
+      <div class="glass-card" data-cat="meetups"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge">Chapter</span><span class="status-pill">LIVE</span></div><h3 style="margin-top:10px;">Bangalore Connect Circle</h3><p style="font-size:0.88rem;color:var(--text-secondary);">Organic networking &amp; builder mixer in Bengaluru.</p></div>
+      <div class="glass-card" data-cat="debates"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge">Debate</span><span class="status-pill">ARCHIVE</span></div><h3 style="margin-top:10px;">National Mock Press Room</h3><p style="font-size:0.88rem;color:var(--text-secondary);">High-energy impromptu Q&amp;A and stage presence simulation.</p></div>
+      <div class="glass-card" data-cat="talks"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge">Leader Talk</span><span class="status-pill">WEEKLY</span></div><h3 style="margin-top:10px;">Fluency Chapters Live</h3><p style="font-size:0.88rem;color:var(--text-secondary);">Communication &amp; confidence mastery with Mrs. Shweta Shukla.</p></div>
+      <div class="glass-card" data-cat="meetups"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge">Launchpad</span><span class="status-pill">OPEN</span></div><h3 style="margin-top:10px;">Delhi Founder Demo Day</h3><p style="font-size:0.88rem;color:var(--text-secondary);">Student MVPs pitched to peer builders &amp; mentors.</p></div>
     </div>
   </main>
 
@@ -69,11 +71,8 @@
 
   <script>
     function filterGallery(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#gallery > div').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
-      });
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      document.querySelectorAll('#gallery > div').forEach(card => card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none');
     }
   </script>
 </body>

@@ -3,32 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InteractUp Reimagined — Inspiration Hub (8 Mockups & Brand Assets)</title>
+  <title>InteractUp Reimagined — Inspiration Hub (Research-Upgraded)</title>
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
-    .hero-header { text-align: center; padding: 36px 0 28px; }
-    .hero-header h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.1; margin: 14px 0; }
-    .hero-header p { color: var(--text-secondary); max-width: 680px; margin: 0 auto; }
-    .assets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 28px 0 44px; }
-    .asset-card img { width: 100%; height: 170px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border-glass); margin-bottom: 12px; }
+    .hero-header { text-align: center; padding: 34px 0 24px; }
+    .hero-header h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.08; margin: 14px 0; }
+    .hero-header p { color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+    .assets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 24px 0 42px; }
+    .asset-card img { width: 100%; height: 165px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border-hairline); margin-bottom: 12px; }
     .asset-card.square img { object-fit: contain; background: #07070c; }
     .asset-card.light-bg img { object-fit: contain; background: #faf9f6; }
     .pages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .page-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; text-decoration: none; color: inherit; }
-    .page-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; }
-    .page-card h3 { font-size: 1.25rem; }
-    .page-card p { font-size: 0.9rem; color: var(--text-secondary); }
+    .page-num { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--cyan); letter-spacing: 0.06em; text-transform: uppercase; }
   </style>
 </head>
 <body>
   <div class="nexus-backdrop"></div>
-
   <div class="pill-nav-wrap">
     <nav class="pill-nav">
       <a href="index.html" class="brand-mark">
-        <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="url(#iu)"/><path d="M10 13C10 10.8 11.8 9 14 9H22C24.2 9 26 10.8 26 13V19C26 21.2 24.2 23 22 23H16L11 27V23H14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="14" r="2.2" fill="#34D399"/><defs><linearGradient id="iu" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6D28D9"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
-        INTERACTUP <span style="font-weight:500;color:var(--text-muted);font-size:0.8rem;">HUB</span>
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="url(#iu)"/><path d="M10 13C10 10.8 11.8 9 14 9H22C24.2 9 26 10.8 26 13V19C26 21.2 24.2 23 22 23H16L11 27V23H14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="14" r="2.2" fill="#34D399"/><defs><linearGradient id="iu" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6D28D9"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+        INTERACTUP
       </a>
       <div class="nav-links">
         <a href="01-cyber-nexus-hero.html">Hero</a>
@@ -41,6 +38,7 @@
         <a href="08-design-system-kit.html">Design Kit</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
@@ -48,72 +46,32 @@
 
   <main class="container">
     <header class="hero-header">
-      <span class="badge">Phase 3 • Visual Direction &amp; Mockup Gallery</span>
+      <span class="badge">Research-Upgraded • Raycast × Hack Club × Minerva</span>
       <h1>InteractUp <span class="gradient-text">Cyber-Nexus</span> Inspiration Pack</h1>
-      <p>Light-first Frosted Alabaster default with seamless Midnight Cyber-Nexus Dark Mode toggle. Explore the generated brand assets and 8 interactive concept pages below.</p>
+      <p>Keeping our generated brand assets, now upgraded with Raycast glassmorphic precision &amp; <code>⌘K</code> command palette, Hack Club live counters &amp; quick-join energy, and Minerva spatial storytelling.</p>
     </header>
 
     <section>
-      <h2 style="font-size:1.35rem;margin-bottom:6px;">Generated Brand Assets (<code>brand-assets/</code>)</h2>
+      <h2 style="font-size:1.3rem;margin-bottom:6px;">Brand Assets (<code>brand-assets/</code>)</h2>
       <div class="assets-grid">
-        <div class="glass-card asset-card light-bg">
-          <img src="../brand-assets/logo.jpg" alt="InteractUp Redesigned Logo" />
-          <h3>Brand Logo</h3>
-          <p style="font-size:0.85rem;color:var(--text-secondary);">Speech + Nexus Bridge emblem with geometric INTERACTUP wordmark.</p>
-        </div>
-        <div class="glass-card asset-card square">
-          <img src="../brand-assets/icon.jpg" alt="InteractUp App Icon" />
-          <h3>App Icon / Favicon</h3>
-          <p style="font-size:0.85rem;color:var(--text-secondary);">3D glassmorphic speech-bubble &amp; spark node on obsidian backdrop.</p>
-        </div>
-        <div class="glass-card asset-card">
-          <img src="../brand-assets/banner.jpg" alt="InteractUp Cyber-Nexus Hero Banner" />
-          <h3>Hero Banner</h3>
-          <p style="font-size:0.85rem;color:var(--text-secondary);">16:9 3D nexus nodes &amp; light trails with left negative space for copy.</p>
-        </div>
-        <div class="glass-card asset-card">
-          <img src="../brand-assets/title.jpg" alt="InteractUp Title OG Card" />
-          <h3>Title / OG Graphic</h3>
-          <p style="font-size:0.85rem;color:var(--text-secondary);">Typographic Cyber-Nexus poster card for social &amp; showcase headers.</p>
-        </div>
+        <div class="glass-card asset-card light-bg"><img src="../brand-assets/logo.jpg" alt="Logo" /><h3>Brand Logo</h3><p style="font-size:0.84rem;color:var(--text-secondary);">Speech + Nexus Bridge emblem &amp; wordmark.</p></div>
+        <div class="glass-card asset-card square"><img src="../brand-assets/icon.jpg" alt="Icon" /><h3>App Icon</h3><p style="font-size:0.84rem;color:var(--text-secondary);">3D glassmorphic nexus spark icon.</p></div>
+        <div class="glass-card asset-card"><img src="../brand-assets/banner.jpg" alt="Banner" /><h3>Hero Banner</h3><p style="font-size:0.84rem;color:var(--text-secondary);">16:9 3D node constellation backdrop.</p></div>
+        <div class="glass-card asset-card"><img src="../brand-assets/title.jpg" alt="Title" /><h3>Title / OG Card</h3><p style="font-size:0.84rem;color:var(--text-secondary);">Cyber-Nexus typographic poster graphic.</p></div>
       </div>
     </section>
 
     <section>
-      <h2 style="font-size:1.35rem;margin-bottom:16px;">8 Interactive Inspiration HTML Pages</h2>
+      <h2 style="font-size:1.3rem;margin-bottom:16px;">8 Upgraded Interactive Inspiration Pages</h2>
       <div class="pages-grid">
-        <a href="01-cyber-nexus-hero.html" class="glass-card page-card">
-          <div><span class="page-num">01 / Hero &amp; Nav</span><h3>Cyber-Nexus 3D Hero</h3><p>Interactive particle-node canvas, Floating Glass Pill Navbar, instant 4-audience switcher, and sticky audience dock.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="02-bento-ecosystem-hub.html" class="glass-card page-card">
-          <div><span class="page-num">02 / Ecosystem</span><h3>Bento Impact &amp; Events</h3><p>14+ initiatives Bento Grid (5,000+ builders, 120+ showcases, 45+ chapters) and zero-overlap Live Events Carousel.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="03-speak-booth-streak-lab.html" class="glass-card page-card">
-          <div><span class="page-num">03 / Student Lab</span><h3>Speak Booth &amp; Streak Arena</h3><p>30s Speak Booth with live/demo audio waveform, confidence diagnostic, and interactive Streak Ladder + LinkedIn card.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="04-circle-matchmaker-peers.html" class="glass-card page-card">
-          <div><span class="page-num">04 / Community</span><h3>Circle Matchmaker &amp; Peer Radar</h3><p>3-step quiz, working Live Peer Radar (fixing the broken coEdPeers view), and Mind Nutrients circles.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="05-university-immersion-estimator.html" class="glass-card page-card">
-          <div><span class="page-num">05 / Colleges</span><h3>University Immersion &amp; Estimator</h3><p>Native Delhi Immersion showcase (no iframe!) with live Cohort Budget Estimator (₹3,000/student/day) &amp; proposal flow.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="06-brands-partners-hub.html" class="glass-card page-card">
-          <div><span class="page-num">06 / Brands</span><h3>Companies, Brands &amp; Partners</h3><p>Dedicated B2B hub with sponsorship tiers, campus hiring pipeline, youth reach ROI, and media kit download.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="07-startup-launchpad-events.html" class="glass-card page-card">
-          <div><span class="page-num">07 / Founders</span><h3>Startup Launchpad &amp; Chapters</h3><p>MVP testing, co-founder matchmaking, pitch deck intake, filterable Event Gallery, and City Chapters directory.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
-        <a href="08-design-system-kit.html" class="glass-card page-card">
-          <div><span class="page-num">08 / Foundation</span><h3>Cyber-Nexus Design System</h3><p>Unified Alabaster/Obsidian tokens, typography scale, Speech+Nexus SVG marks, glass surfaces, and buttons.</p></div>
-          <span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span>
-        </a>
+        <a href="01-cyber-nexus-hero.html" class="glass-card page-card"><div><span class="page-num">01 / Raycast + Hack Club + Stripe</span><h3>Cyber-Nexus 3D Hero</h3><p>Volumetric canvas rays, interactive node constellation, 1-line Quick-Join pill, tilted proof cards &amp; 4-audience switcher.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="02-bento-ecosystem-hub.html" class="glass-card page-card"><div><span class="page-num">02 / Hack Club + Raycast</span><h3>Bento Impact &amp; Pausable Marquee</h3><p>Rolling odometer counters, segmented category tabs with per-card ambient glow, and smooth showcase carousel.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="03-speak-booth-streak-lab.html" class="glass-card page-card"><div><span class="page-num">03 / Raycast + MLH</span><h3>Speak Booth &amp; Streak Arena</h3><p>30s Speak Booth demo waveform, confidence diagnostic, no-penalty Streak Ladder &amp; LinkedIn milestone card.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="04-circle-matchmaker-peers.html" class="glass-card page-card"><div><span class="page-num">04 / Unstop + AIESEC</span><h3>Circle Matchmaker &amp; Peer Radar</h3><p>3-step quiz, working Live Peer Radar, and authentic peer metamorphosis testimonials.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="05-university-immersion-estimator.html" class="glass-card page-card"><div><span class="page-num">05 / Minerva + Raycast</span><h3>Delhi Immersion &amp; Estimator</h3><p>Spatial 2–7 day rotational timeline + live Cohort Budget Estimator (₹3,000/student/day) + Proposal Brief.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="06-brands-partners-hub.html" class="glass-card page-card"><div><span class="page-num">06 / Raycast Blueprints + HCB</span><h3>Brands, Partners &amp; Schematics</h3><p>Youth reach KPIs, sponsorship tiers, isometric blueprint schematic cards (FIG_01–03) &amp; Media Kit.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="07-startup-launchpad-events.html" class="glass-card page-card"><div><span class="page-num">07 / Unstop + MLH</span><h3>Startup Launchpad &amp; Chapters</h3><p>Status-pill opportunity cards, pitch deck intake, filterable Event Gallery &amp; City Chapters.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
+        <a href="08-design-system-kit.html" class="glass-card page-card"><div><span class="page-num">08 / Foundation</span><h3>Cyber-Nexus Design System</h3><p>Alabaster &amp; Obsidian tokens, JetBrains Mono blueprint badges, ⌘K Command Palette &amp; glass components.</p></div><span class="btn btn-glass" style="align-self:flex-start;">Open Mockup →</span></a>
       </div>
     </section>
   </main>

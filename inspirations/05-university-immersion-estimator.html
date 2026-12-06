@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>05 — University Immersion &amp; Budget Estimator | InteractUp Reimagined</title>
+  <title>05 — Delhi Immersion &amp; Budget Estimator | InteractUp Reimagined</title>
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
-    .immersion-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; margin-top: 24px; }
+    .immersion-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; margin-top: 22px; }
     @media (max-width: 900px) { .immersion-grid { grid-template-columns: 1fr; } }
-    .pillar { padding: 14px 16px; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border-glass); margin-bottom: 12px; }
+    /* Minerva-style Spatial Rotational Timeline */
+    .timeline { border-left: 2px solid var(--border-glow); padding-left: 18px; display: grid; gap: 16px; margin-top: 14px; }
+    .stop { position: relative; padding: 14px 16px; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border-hairline); }
+    .stop::before { content: ''; position: absolute; left: -25px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--violet), var(--cyan)); }
     .slider-wrap { margin: 16px 0; }
     input[type="range"] { width: 100%; accent-color: var(--violet); cursor: pointer; }
-    .price-box {
-      padding: 20px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(109,40,217,0.14), rgba(6,182,212,0.12));
-      border: 1px solid var(--border-glow); margin: 16px 0;
-    }
+    .price-box { padding: 20px; border-radius: 18px; background: linear-gradient(135deg, rgba(109,40,217,0.14), rgba(6,182,212,0.12)); border: 1px solid var(--border-glow); margin: 16px 0; }
   </style>
 </head>
 <body>
@@ -32,48 +31,39 @@
         <a href="index.html">All 8</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
-    <span class="badge">For Colleges, Deans &amp; Placement Cells</span>
+    <span class="badge">Minerva Spatial Flow • For Colleges &amp; Deans</span>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Delhi <span class="gradient-text">University Immersion</span> Program</h1>
-    <p style="color:var(--text-secondary);max-width:680px;">Natively integrated into the Cyber-Nexus design system (no clunky iframe or double navbar!). Applied field simulations, 360° observation, and transparent cohort budgeting.</p>
+    <p style="color:var(--text-secondary);max-width:680px;">Natively integrated into Cyber-Nexus (no iframe or double navbar). A spatial 2–7 day applied simulation across Delhi with transparent cohort budgeting.</p>
 
     <div class="immersion-grid">
       <div class="glass-card">
-        <h2>01 • Pedagogical Architecture</h2>
-        <div style="margin-top:14px;">
-          <div class="pillar"><strong>Applied Simulation:</strong> Real Delhi Market Challenge, AdMack, Business Pitch &amp; Spotlight Arena.</div>
-          <div class="pillar"><strong>Facilitated Debrief &amp; 360° Observation:</strong> Structured competency rubrics across 12 leadership &amp; communication dimensions.</div>
-          <div class="pillar"><strong>Cultural &amp; Summit Pathway:</strong> Curated Delhi landmarks (India Gate, Qutub Minar, Humayun's Tomb, Lotus Temple) + International Youth Summit track.</div>
-        </div>
-        <h3 style="margin:18px 0 8px;">Modular 2–7 Day Tracks</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <span class="badge">2-Day Sprint</span>
-          <span class="badge">4-Day Leadership</span>
-          <span class="badge">7-Day Full Immersion</span>
+        <h2>01 • Spatial Rotational Journey</h2>
+        <div class="timeline">
+          <div class="stop"><span class="font-mono" style="font-size:0.75rem;color:var(--cyan);">DAY 01–02 • PEDAGOGY &amp; ARENAS</span><div style="font-weight:600;margin-top:4px;">Applied Simulation &amp; Spotlight Arena</div><p style="font-size:0.86rem;color:var(--text-secondary);">AdMack, Business Pitch, and 360° observation across 12 competencies.</p></div>
+          <div class="stop"><span class="font-mono" style="font-size:0.75rem;color:var(--emerald);">DAY 03–04 • FIELD SIMULATION</span><div style="font-weight:600;margin-top:4px;">Real Delhi Market Challenge</div><p style="font-size:0.86rem;color:var(--text-secondary);">Live team execution in Delhi markets + 10 curated mind games &amp; debriefs.</p></div>
+          <div class="stop"><span class="font-mono" style="font-size:0.75rem;color:var(--coral);">DAY 05–07 • CULTURE &amp; SUMMIT</span><div style="font-weight:600;margin-top:4px;">Landmarks &amp; International Youth Summit</div><p style="font-size:0.86rem;color:var(--text-secondary);">India Gate, Qutub Minar, Humayun's Tomb, Lotus Temple + evening live music.</p></div>
         </div>
       </div>
 
       <div class="glass-card">
         <h2>02 • Live Cohort Budget Estimator</h2>
         <div class="slider-wrap">
-          <div style="display:flex;justify-content:space-between;font-weight:600;font-size:0.9rem;">
-            <span>Cohort Size</span><span id="studVal">40 Students</span>
-          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:600;font-size:0.9rem;"><span>Cohort Size</span><span id="studVal">40 Students</span></div>
           <input type="range" min="20" max="150" step="5" value="40" id="studRange" oninput="calcBudget()" />
         </div>
         <div class="slider-wrap">
-          <div style="display:flex;justify-content:space-between;font-weight:600;font-size:0.9rem;">
-            <span>Duration</span><span id="dayVal">4 Days</span>
-          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:600;font-size:0.9rem;"><span>Duration</span><span id="dayVal">4 Days</span></div>
           <input type="range" min="2" max="7" step="1" value="4" id="dayRange" oninput="calcBudget()" />
         </div>
         <div class="price-box">
-          <div style="font-size:0.8rem;text-transform:uppercase;color:var(--text-secondary);font-weight:600;">Estimated Institutional Total (₹3,000/student/day)</div>
+          <div style="font-size:0.78rem;text-transform:uppercase;color:var(--text-secondary);font-weight:600;">Institutional Total (₹3,000 / student / day)</div>
           <div style="font-family:'Space Grotesk';font-size:2.3rem;font-weight:700;margin:6px 0;" class="gradient-text" id="totalCost">₹4,80,000</div>
           <div style="font-size:0.84rem;color:var(--text-secondary);">Includes workshops, Delhi field simulation, facilitators &amp; 360° faculty report.</div>
         </div>
@@ -91,12 +81,10 @@
 
   <script>
     function calcBudget() {
-      const s = Number(document.getElementById('studRange').value);
-      const d = Number(document.getElementById('dayRange').value);
+      const s = Number(document.getElementById('studRange').value), d = Number(document.getElementById('dayRange').value);
       document.getElementById('studVal').textContent = `${s} Students`;
       document.getElementById('dayVal').textContent = `${d} Days`;
-      const total = s * d * 3000;
-      document.getElementById('totalCost').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('totalCost').textContent = '₹' + (s * d * 3000).toLocaleString('en-IN');
     }
   </script>
 </body>

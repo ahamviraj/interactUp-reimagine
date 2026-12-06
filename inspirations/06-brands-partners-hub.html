@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>06 — Companies, Brands &amp; Partners Hub | InteractUp Reimagined</title>
+  <title>06 — Brands, Partners &amp; Blueprint Kit | InteractUp Reimagined</title>
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
-    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 22px 0; }
+    .kpi { padding: 18px; border-radius: 18px; background: var(--bg-surface); border: 1px solid var(--border-hairline); }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
     .tier-card ul { list-style: none; margin: 14px 0 20px; display: grid; gap: 8px; font-size: 0.9rem; color: var(--text-secondary); }
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 24px 0; }
-    .kpi { padding: 18px; border-radius: 18px; background: var(--bg-surface); border: 1px solid var(--border-glass); }
+    /* Raycast-style Blueprint Schematic Callout */
+    .blueprint {
+      margin-top: 12px; padding: 12px; border-radius: 14px; border: 1px dashed var(--border-glow);
+      background: linear-gradient(135deg, rgba(6,182,212,0.06), rgba(109,40,217,0.06));
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan);
+    }
   </style>
 </head>
 <body>
@@ -26,27 +32,29 @@
         <a href="index.html">All 8</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
-    <span class="badge">For Companies, Brands &amp; CSR Partners</span>
+    <span class="badge">Raycast Blueprints × HCB Transparency • B2B &amp; CSR</span>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Co-Create With India's <span class="gradient-text">Youth Nexus</span></h1>
-    <p style="color:var(--text-secondary);max-width:680px;">A dedicated B2B &amp; Brand Partnership hub—completely missing from the original site—featuring youth reach metrics, sponsorship tiers, and campus talent pipelines.</p>
+    <p style="color:var(--text-secondary);max-width:680px;">A dedicated Companies, Brands &amp; Partners Hub—missing from the original site—featuring measurable reach, sponsorship blueprints, and campus talent pipelines.</p>
 
     <div class="kpi-strip">
-      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">5,000+</div><div style="font-size:0.85rem;color:var(--text-secondary);">Active Student Builders</div></div>
-      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">45+</div><div style="font-size:0.85rem;color:var(--text-secondary);">Campus Chapters</div></div>
-      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">120+</div><div style="font-size:0.85rem;color:var(--text-secondary);">National Showcases</div></div>
-      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">Registered</div><div style="font-size:0.85rem;color:var(--text-secondary);">National Youth NGO</div></div>
+      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">5,000+</div><div style="font-size:0.84rem;color:var(--text-secondary);">Active Student Builders</div></div>
+      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">45+</div><div style="font-size:0.84rem;color:var(--text-secondary);">Campus Chapters</div></div>
+      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">120+</div><div style="font-size:0.84rem;color:var(--text-secondary);">National Showcases</div></div>
+      <div class="kpi"><div style="font-family:'Space Grotesk';font-size:2rem;font-weight:700;" class="gradient-text">Registered</div><div style="font-size:0.84rem;color:var(--text-secondary);">National Youth NGO</div></div>
     </div>
 
     <div class="tiers">
       <div class="glass-card tier-card">
         <span class="badge">Challenge Partner</span>
         <h3 style="margin-top:12px;">Campus Case &amp; Hackathon Track</h3>
+        <div class="blueprint">FIG_01 // TRACK_ACTIVATION • 45_CAMPUSES</div>
         <ul>
           <li>✓ Branded problem statement across 45+ campuses</li>
           <li>✓ Direct access to top-ranked Streak &amp; Case builders</li>
@@ -57,16 +65,18 @@
       <div class="glass-card tier-card" style="border-color:var(--border-glow);">
         <span class="badge" style="color:var(--emerald);">Flagship Ecosystem Partner</span>
         <h3 style="margin-top:12px;">National Youth Summit &amp; Immersion</h3>
+        <div class="blueprint">FIG_02 // SUMMIT_CSR • 5000+_REACH</div>
         <ul>
           <li>✓ Title branding on National Showcases &amp; Immersion</li>
           <li>✓ Curated internship &amp; talent hiring pipeline</li>
-          <li>✓ Executive jury seats + CSR impact report</li>
+          <li>✓ Executive jury seats + verified CSR impact report</li>
         </ul>
         <button class="btn btn-primary" style="width:100%;" onclick="alert('Flagship Partner Deck requested!')">Partner With Us →</button>
       </div>
       <div class="glass-card tier-card">
         <span class="badge" style="color:var(--coral);">Community &amp; Perks</span>
         <h3 style="margin-top:12px;">Student Tools &amp; Credits Partner</h3>
+        <div class="blueprint">FIG_03 // PRODUCT_ADOPTION • REWARDS_API</div>
         <ul>
           <li>✓ Feature your product in Streak Arena rewards</li>
           <li>✓ Host live product workshops in Startup Launchpad</li>

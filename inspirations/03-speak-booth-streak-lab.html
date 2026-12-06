@@ -7,24 +7,13 @@
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-    .wave-box {
-      display: flex; align-items: center; justify-content: center; gap: 5px;
-      height: 110px; border-radius: 18px; background: var(--bg-subtle);
-      border: 1px solid var(--border-glass); margin: 16px 0; padding: 0 18px;
-    }
+    .wave-box { display: flex; align-items: center; justify-content: center; gap: 5px; height: 110px; border-radius: 18px; background: var(--bg-subtle); border: 1px solid var(--border-hairline); margin: 16px 0; padding: 0 18px; }
     .bar { width: 6px; height: 18px; border-radius: 99px; background: linear-gradient(180deg, var(--violet-bright), var(--cyan)); transition: height 0.12s ease; }
-    .ladder { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
-    .tier {
-      display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
-      border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-glass);
-    }
+    .tier { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-hairline); margin-bottom: 10px; }
     .tier.unlocked { border-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
-    .linkedin-preview {
-      padding: 16px; border-radius: 16px; background: var(--bg-subtle);
-      border: 1px dashed var(--border-glow); font-size: 0.88rem; color: var(--text-secondary);
-    }
+    .linkedin-preview { padding: 16px; border-radius: 16px; background: var(--bg-subtle); border: 1px dashed var(--border-glow); font-size: 0.88rem; color: var(--text-secondary); }
   </style>
 </head>
 <body>
@@ -40,22 +29,22 @@
         <a href="index.html">All 8</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
-    <span class="badge">Student Confidence &amp; Gamification Lab</span>
+    <span class="badge">Student Confidence &amp; MLH-Style Streak Lab</span>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">30s Speak Booth &amp; <span class="gradient-text">Streak Arena</span></h1>
-    <p style="color:var(--text-secondary);max-width:640px;">Practice impromptu speaking with a live or simulated waveform, then level up your no-penalty Streak Ladder and generate a LinkedIn milestone card.</p>
+    <p style="color:var(--text-secondary);max-width:640px;">Test-drive stage confidence with a simulated waveform, then climb the no-penalty Streak Ladder and generate a LinkedIn milestone post.</p>
 
     <div class="split">
-      <!-- Speak Booth -->
       <div class="glass-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <h2>🎙️ 30-Second Speak Booth</h2>
-          <span class="badge" id="timerBadge">00:30</span>
+          <span class="badge font-mono" id="timerBadge">00:30</span>
         </div>
         <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:8px;" id="promptText">Prompt: "What is one problem in your college campus you'd solve in 48 hours?"</p>
         <div class="wave-box" id="waveBox"></div>
@@ -68,21 +57,16 @@
         </div>
       </div>
 
-      <!-- Streak Arena -->
       <div class="glass-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h2>🔥 Streak Rewards Ladder</h2>
           <span class="badge" style="color:var(--coral);" id="streakCount">Day 4 • Silver 1</span>
         </div>
-        <div class="ladder" id="ladder">
-          <div class="tier unlocked"><span>🥉 Bronze 2 — First Impromptu</span><span>1–2 Days</span></div>
-          <div class="tier unlocked"><span>🥈 Silver 1 — Peer Showcase</span><span>3–5 Days</span></div>
-          <div class="tier" id="goldTier"><span>🥇 Gold 1 — National Spotlight</span><span>7+ Days</span></div>
-        </div>
-        <button class="btn btn-primary" onclick="addStreak()" style="margin-bottom:14px;">+ Log Today's Session</button>
-        <div class="linkedin-preview" id="liPost">
-          "Just hit a 4-day speaking streak at @InteractUp! Practicing 30-second impromptu pitches with 5,000+ student builders across India. #InteractUp #YouthLeadership"
-        </div>
+        <div class="tier unlocked"><span>🥉 Bronze 2 — First Impromptu</span><span>1–2 Days</span></div>
+        <div class="tier unlocked"><span>🥈 Silver 1 — Peer Showcase</span><span>3–5 Days</span></div>
+        <div class="tier" id="goldTier"><span>🥇 Gold 1 — National Spotlight</span><span>7+ Days</span></div>
+        <button class="btn btn-primary" onclick="addStreak()" style="margin:8px 0 14px;">+ Log Today's Session</button>
+        <div class="linkedin-preview" id="liPost">"Just hit a 4-day speaking streak at @InteractUp! Practicing 30-second impromptu pitches with 5,000+ student builders across India. #InteractUp"</div>
       </div>
     </div>
   </main>
@@ -96,45 +80,25 @@
 
   <script>
     const waveBox = document.getElementById('waveBox');
-    for (let i = 0; i < 24; i++) {
-      const b = document.createElement('div');
-      b.className = 'bar';
-      waveBox.appendChild(b);
-    }
+    for (let i = 0; i < 24; i++) { const b = document.createElement('div'); b.className = 'bar'; waveBox.appendChild(b); }
     const prompts = [
       'Prompt: "What is one problem in your college campus you\'d solve in 48 hours?"',
       'Prompt: "Pitch your favorite app to a room of 100 founders in 30 seconds."',
       'Prompt: "Why does zero-ego peer learning beat solo studying?"'
     ];
     let pIdx = 0, running = false, iv = null, sec = 30, days = 4;
-
-    function nextPrompt() {
-      pIdx = (pIdx + 1) % prompts.length;
-      document.getElementById('promptText').textContent = prompts[pIdx];
-    }
+    function nextPrompt() { pIdx = (pIdx + 1) % prompts.length; document.getElementById('promptText').textContent = prompts[pIdx]; }
     function toggleDemoBooth() {
-      const btn = document.getElementById('boothBtn');
-      const diag = document.getElementById('diagnostic');
-      if (running) {
-        clearInterval(iv); running = false; btn.textContent = '▶ Start Demo Session';
-        diag.style.display = 'block';
-        document.querySelectorAll('.bar').forEach(b => b.style.height = '18px');
-        return;
-      }
+      const btn = document.getElementById('boothBtn'), diag = document.getElementById('diagnostic');
+      if (running) { clearInterval(iv); running = false; btn.textContent = '▶ Start Demo Session'; diag.style.display = 'block'; document.querySelectorAll('.bar').forEach(b => b.style.height = '18px'); return; }
       running = true; sec = 30; diag.style.display = 'none'; btn.textContent = '⏹ Stop & Score';
-      iv = setInterval(() => {
-        document.querySelectorAll('.bar').forEach(b => b.style.height = (16 + Math.random() * 72) + 'px');
-        sec = Math.max(0, sec - 1);
-        document.getElementById('timerBadge').textContent = `00:${String(sec).padStart(2, '0')}`;
-        if (sec === 0) toggleDemoBooth();
-      }, 220);
+      iv = setInterval(() => { document.querySelectorAll('.bar').forEach(b => b.style.height = (16 + Math.random()*72)+'px'); sec = Math.max(0, sec-1); document.getElementById('timerBadge').textContent = `00:${String(sec).padStart(2,'0')}`; if (sec===0) toggleDemoBooth(); }, 220);
     }
     function addStreak() {
-      days++;
-      const rank = days >= 7 ? 'Gold 1' : 'Silver 1';
+      days++; const rank = days >= 7 ? 'Gold 1' : 'Silver 1';
       document.getElementById('streakCount').textContent = `Day ${days} • ${rank}`;
       if (days >= 7) document.getElementById('goldTier').classList.add('unlocked');
-      document.getElementById('liPost').textContent = `"Just hit a ${days}-day speaking streak (${rank}) at @InteractUp! Practicing 30-second impromptu pitches with 5,000+ student builders across India. #InteractUp #YouthLeadership"`;
+      document.getElementById('liPost').textContent = `"Just hit a ${days}-day speaking streak (${rank}) at @InteractUp! Practicing 30-second impromptu pitches with 5,000+ student builders across India. #InteractUp"`;
     }
   </script>
 </body>

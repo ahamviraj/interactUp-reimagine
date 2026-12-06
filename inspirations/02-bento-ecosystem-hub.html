@@ -3,33 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>02 — Bento Ecosystem & Live Events | InteractUp Reimagined</title>
+  <title>02 — Bento Impact &amp; Pausable Showcase | InteractUp Reimagined</title>
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-      margin-top: 24px;
-    }
-    .span-8 { grid-column: span 8; }
-    .span-4 { grid-column: span 4; }
-    .span-6 { grid-column: span 6; }
-    @media (max-width: 900px) { .span-8, .span-4, .span-6 { grid-column: span 12; } }
-    .stat-big { font-family: 'Space Grotesk', sans-serif; font-size: 2.6rem; font-weight: 700; line-height: 1; }
-    /* Zero-Overlap Smooth Carousel */
-    .carousel-viewport { overflow: hidden; border-radius: 18px; margin-top: 14px; }
-    .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .carousel-slide {
-      min-width: 100%; padding: 22px; border-radius: 18px;
-      background: var(--bg-subtle); border: 1px solid var(--border-glass);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .carousel-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
-    .dots { display: flex; gap: 8px; }
-    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--border-glass); border: none; cursor: pointer; transition: all 0.2s; }
-    .dot.active { width: 28px; background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 22px; }
+    .span-8 { grid-column: span 8; } .span-4 { grid-column: span 4; }
+    @media (max-width: 900px) { .span-8, .span-4 { grid-column: span 12; } }
+    .stat-big { font-family: 'Space Grotesk', sans-serif; font-size: 2.7rem; font-weight: 700; line-height: 1; }
+    .seg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .seg-tab { padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border-hairline); background: var(--bg-subtle); color: var(--text-secondary); cursor: pointer; }
+    .seg-tab.active { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; border-color: transparent; }
+    .glow-card { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+    .glow-card[data-hue="violet"]:hover { box-shadow: 0 12px 36px -10px rgba(124, 58, 237, 0.38); border-color: var(--violet-bright); }
+    .glow-card[data-hue="emerald"]:hover { box-shadow: 0 12px 36px -10px rgba(16, 185, 129, 0.38); border-color: var(--emerald); }
+    .glow-card[data-hue="coral"]:hover { box-shadow: 0 12px 36px -10px rgba(249, 115, 22, 0.38); border-color: var(--coral); }
+    /* Hack Club-style Pausable Marquee */
+    .marquee-wrap { overflow: hidden; border-radius: 18px; border: 1px solid var(--border-hairline); background: var(--bg-surface); padding: 14px 0; margin-top: 20px; }
+    .marquee-track { display: flex; gap: 14px; width: max-content; animation: scrollX 22s linear infinite; }
+    .marquee-wrap.paused .marquee-track { animation-play-state: paused; }
+    @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .mq-item { padding: 10px 18px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border-hairline); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -42,93 +36,73 @@
         <a href="02-bento-ecosystem-hub.html" class="active">Ecosystem</a>
         <a href="03-speak-booth-streak-lab.html">Speak Booth</a>
         <a href="04-circle-matchmaker-peers.html">Matchmaker</a>
-        <a href="05-university-immersion-estimator.html">Immersion</a>
         <a href="index.html">All 8</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
-    <span class="badge">National Impact &amp; 14+ Initiatives</span>
+    <span class="badge">Hack Club Odometers × Raycast Ambient Glow</span>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Our Growth Promise: <span class="gradient-text">Development &amp; Happiness</span></h1>
-    <p style="color:var(--text-secondary);max-width:650px;">Clean Bento architecture replacing cluttered cards — and a zero-overlap, smooth-sliding Live Events Showcase.</p>
+    <p style="color:var(--text-secondary);max-width:650px;">Segmented initiative tabs with per-card ambient glow, live odometer counters, and a pausable community showcase marquee.</p>
 
     <div class="bento-grid">
       <div class="glass-card span-8">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 style="font-size:1.35rem;">Don't Just Watch. Jump In!</h2>
-          <span class="badge" style="color:var(--emerald);">Live This Week</span>
+        <div class="seg-tabs">
+          <button class="seg-tab active" onclick="filterTab('all', this)">All Initiatives</button>
+          <button class="seg-tab" onclick="filterTab('speaking', this)">Speaking &amp; Stage</button>
+          <button class="seg-tab" onclick="filterTab('wellness', this)">Wellness &amp; Circles</button>
+          <button class="seg-tab" onclick="filterTab('strategy', this)">Casing &amp; Strategy</button>
         </div>
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="track">
-            <div class="carousel-slide">
-              <span class="badge" style="align-self:flex-start;">Speaking &amp; Confidence</span>
-              <h3>Impromptu Debates &amp; Stage Presence</h3>
-              <p style="color:var(--text-secondary);">Zero-ego weekly speaking arena where builders conquer stage fear in 30-second &amp; 2-minute rounds.</p>
-              <a href="03-speak-booth-streak-lab.html" class="btn btn-primary" style="align-self:flex-start;">Enter Speak Booth →</a>
-            </div>
-            <div class="carousel-slide">
-              <span class="badge" style="align-self:flex-start;color:var(--emerald);">Wellness &amp; Bonds</span>
-              <h3>Connect Circle Wellness Mixer</h3>
-              <p style="color:var(--text-secondary);">Organic networking, mental wellness check-ins, and authentic peer friendships across India.</p>
-              <a href="04-circle-matchmaker-peers.html" class="btn btn-primary" style="align-self:flex-start;">Join Connect Circle →</a>
-            </div>
-            <div class="carousel-slide">
-              <span class="badge" style="align-self:flex-start;color:var(--coral);">Case &amp; Strategy</span>
-              <h3>Collaborative Soft Skills Casing Challenge</h3>
-              <p style="color:var(--text-secondary);">Team up in small squads of 6–7 to solve real business &amp; product cases with peer feedback.</p>
-              <a href="04-circle-matchmaker-peers.html" class="btn btn-primary" style="align-self:flex-start;">Explore Mind Nutrients →</a>
-            </div>
-            <div class="carousel-slide">
-              <span class="badge" style="align-self:flex-start;">National Legacy</span>
-              <h3>National Impact &amp; Achievements Showcase</h3>
-              <p style="color:var(--text-secondary);">120+ national showcases uniting 5,000+ student builders, 45+ campus chapters, and corporate mentors.</p>
-              <a href="06-brands-partners-hub.html" class="btn btn-primary" style="align-self:flex-start;">See Impact Report →</a>
-            </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;" id="cardsGrid">
+          <div class="glass-card glow-card" data-hue="violet" data-type="speaking" style="padding:18px;">
+            <span class="badge">Speaking</span><h3 style="margin-top:8px;">Impromptu Debates</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:6px;">30-second &amp; 2-minute zero-ego stage rounds.</p>
           </div>
-        </div>
-        <div class="carousel-controls">
-          <div class="dots" id="dots"></div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn-icon" onclick="moveSlide(-1)">←</button>
-            <button class="btn-icon" onclick="moveSlide(1)">→</button>
+          <div class="glass-card glow-card" data-hue="emerald" data-type="wellness" style="padding:18px;">
+            <span class="badge" style="color:var(--emerald);">Wellness</span><h3 style="margin-top:8px;">Connect Circle Mixer</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:6px;">Organic networking &amp; authentic bonds across cities.</p>
+          </div>
+          <div class="glass-card glow-card" data-hue="coral" data-type="strategy" style="padding:18px;">
+            <span class="badge" style="color:var(--coral);">Strategy</span><h3 style="margin-top:8px;">Mind Nutrients Casing</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:6px;">Invite-only squads of 6–7 solving real cases.</p>
           </div>
         </div>
       </div>
 
-      <div class="glass-card span-4" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+      <div class="glass-card span-4" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
         <div>
-          <span class="badge">Scale</span>
-          <div class="stat-big gradient-text" style="margin-top:14px;">5,000+</div>
-          <div style="font-weight:600;margin-top:4px;">Active Student Builders</div>
-          <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:6px;">Across 45+ campus chapters &amp; 14+ active initiatives. Always 100% free.</p>
+          <span class="badge">Live Telemetry</span>
+          <div class="stat-big gradient-text" style="margin-top:12px;" id="odoBuilders">0+</div>
+          <div style="font-weight:600;">Active Student Builders</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div style="padding:12px;border-radius:14px;background:var(--bg-subtle);">
-            <div style="font-family:'Space Grotesk';font-weight:700;font-size:1.3rem;">120+</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">Showcases</div>
-          </div>
-          <div style="padding:12px;border-radius:14px;background:var(--bg-subtle);">
-            <div style="font-family:'Space Grotesk';font-weight:700;font-size:1.3rem;">45+</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">Chapters</div>
-          </div>
+          <div style="padding:12px;border-radius:14px;background:var(--bg-subtle);"><div style="font-family:'Space Grotesk';font-weight:700;font-size:1.35rem;" id="odoShowcases">0+</div><div style="font-size:0.78rem;color:var(--text-secondary);">Showcases</div></div>
+          <div style="padding:12px;border-radius:14px;background:var(--bg-subtle);"><div style="font-family:'Space Grotesk';font-weight:700;font-size:1.35rem;" id="odoChapters">0+</div><div style="font-size:0.78rem;color:var(--text-secondary);">Chapters</div></div>
         </div>
       </div>
+    </div>
 
-      <div class="glass-card span-4">
-        <h3>🤝 Supportive Peer Network</h3>
-        <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:8px;">A zero-ego community where beginners and seasoned leaders learn side by side.</p>
-      </div>
-      <div class="glass-card span-4">
-        <h3>🎙️ Fearless Expression</h3>
-        <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:8px;">Structured 30s Speak Booths, mock press rooms, and Mrs. Shweta Shukla's Fluency Chapters.</p>
-      </div>
-      <div class="glass-card span-4">
-        <h3>🌱 Wellness &amp; Authentic Bonds</h3>
-        <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:8px;">Bangalore &amp; city Connect Circle meetups prioritizing happiness alongside ambition.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;">
+      <span class="font-mono" style="font-size:0.8rem;color:var(--text-muted);">LIVE INITIATIVES MARQUEE</span>
+      <button class="btn btn-glass" style="padding:6px 12px;font-size:0.78rem;" onclick="toggleMarquee(this)">⏸ Pause Marquee</button>
+    </div>
+    <div class="marquee-wrap" id="mqWrap">
+      <div class="marquee-track">
+        <span class="mq-item">🎙️ 30s Speak Booth</span>
+        <span class="mq-item">🏛️ Delhi University Immersion</span>
+        <span class="mq-item">🔥 Streak Arena (Bronze → Gold)</span>
+        <span class="mq-item">🧠 Mind Nutrients Circles</span>
+        <span class="mq-item">🚀 Startup Launchpad</span>
+        <span class="mq-item">🤝 Bangalore Connect Circle</span>
+        <span class="mq-item">🎙️ 30s Speak Booth</span>
+        <span class="mq-item">🏛️ Delhi University Immersion</span>
+        <span class="mq-item">🔥 Streak Arena (Bronze → Gold)</span>
+        <span class="mq-item">🧠 Mind Nutrients Circles</span>
       </div>
     </div>
   </main>
@@ -141,22 +115,22 @@
   </div>
 
   <script>
-    let idx = 0;
-    const total = 4;
-    const track = document.getElementById('track');
-    const dotsEl = document.getElementById('dots');
-    for (let i = 0; i < total; i++) {
-      const b = document.createElement('button');
-      b.className = 'dot' + (i === 0 ? ' active' : '');
-      b.onclick = () => goTo(i);
-      dotsEl.appendChild(b);
+    function countUp(el, target) {
+      let cur = 0; const step = Math.ceil(target / 35);
+      const t = setInterval(() => { cur = Math.min(target, cur + step); el.textContent = cur.toLocaleString() + '+'; if (cur >= target) clearInterval(t); }, 25);
     }
-    function goTo(i) {
-      idx = (i + total) % total;
-      track.style.transform = `translateX(-${idx * 100}%)`;
-      dotsEl.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('active', k === idx));
+    countUp(document.getElementById('odoBuilders'), 5000);
+    countUp(document.getElementById('odoShowcases'), 120);
+    countUp(document.getElementById('odoChapters'), 45);
+
+    function filterTab(type, btn) {
+      document.querySelectorAll('.seg-tab').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      document.querySelectorAll('#cardsGrid > div').forEach(c => c.style.display = (type === 'all' || c.dataset.type === type) ? 'block' : 'none');
     }
-    function moveSlide(delta) { goTo(idx + delta); }
+    function toggleMarquee(btn) {
+      const w = document.getElementById('mqWrap'); w.classList.toggle('paused');
+      btn.textContent = w.classList.contains('paused') ? '▶ Resume Marquee' : '⏸ Pause Marquee';
+    }
   </script>
 </body>
 </html>

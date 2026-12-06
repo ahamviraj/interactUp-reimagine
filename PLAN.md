@@ -2,67 +2,56 @@
 
 > **Competition:** InteractUp Nexus National Hackathon — Round 1 (Website Reimagination Challenge)  
 > **Source Target:** [https://www.interactup.in/](https://www.interactup.in/)  
-> **Goal:** Reimagine, design, build, and deploy a flagship digital experience for InteractUp—a registered national-level youth NGO empowering 5,000+ student builders across 45+ campus chapters—that is visually unforgettable, genuinely useful across all four core audiences, and production-ready for real-world deployment.
+> **Research Baseline:** [RESEARCH.md](./RESEARCH.md) (10 benchmarked sites: Raycast, Hack Club, Linear, Stripe, Lusion, Igloo, MLH, Unstop, AIESEC, Minerva)  
+> **Goal:** Reimagine, design, build, and deploy a flagship digital experience for InteractUp—a registered national-level youth NGO empowering 5,000+ student builders across 45+ campus chapters—fusing **Raycast-grade glassmorphic precision**, **Hack Club youth authenticity**, and **Minerva/Stripe spatial storytelling**.
 
 ---
 
 ## 1. Current Website Audit (`www.interactup.in`)
 
-### What Works Well
-- **Energetic Youth Voice:** Bold uppercase typography, "100% free, zero-ego" positioning, and action-oriented copy (*"You don't have to be great to start, but you have to start to be great"*).
-- **Strong Interactive Concepts:**
-  - **Speak Booth (`/booth`):** 30-second speaker booth with mic waveform & confidence diagnostic.
-  - **Circle Matchmaker (`/matchmaker`):** 3-step quiz matching students to initiatives.
-  - **Streak Arena (`/streak`):** Rank progression simulator + LinkedIn portfolio post generator.
-  - **University Immersion (`immersion.html`):** Persuasive B2B institutional program with pedagogical architecture, Delhi field simulations, 2–7 day modular schedule, and interactive Cohort Budget Estimator (starting at ₹3,000/student/day).
-  - **Core Ecosystem:** 14+ initiatives, Startup Launchpad, Mind Nutrients, Event Gallery, Announcements, National Core Committee (Tenure 2026–2027).
+### Strengths to Preserve
+- **Zero-Ego Youth Positioning:** 100% free community (*"You don't have to be great to start, but you have to start to be great"*).
+- **Strong Core Modules:** *30s Speak Booth*, *Circle Matchmaker*, *Streak Arena*, *University Immersion Program* (`immersion.html` at ₹3,000/student/day), *Startup Launchpad*, *Mind Nutrients*, *Event Gallery*, and *National Core Committee (2026–2027)*.
 
-### Critical Bugs & UX Gaps Found
-1. **Broken Peer Directory (`app.js:7581`):** `ReferenceError: coEdPeers is not defined` prevents active peer cards from rendering in `/matchmaker`.
-2. **Carousel Overlap:** Slides in `"DON'T JUST WATCH. JUMP IN!"` collide visually mid-transition.
-3. **Dark Mode Contrast Failure:** `"Midnight Neon"` (`theme-yellow`) leaves a bright radial glare behind light-gray hero text, making it unreadable.
-4. **4 Fragmented Design Languages:** Main SPA uses cream neo-brutalism, `immersion.html` uses warm stone editorial serif (embedded in an `<iframe>` with double navbars), `/committee` uses dark glowing obsidian, and `/impact` uses soft SaaS gradients.
-5. **Broken Icon Strings & Clipped Navigation:** Raw strings (`"mic"`, `"handshake"`, `"briefcase"`, `"heart"`, `"grad"`, `"sparkle"`) render literally in the Impact modal; sidebar text clips on desktop; footer anchor links break across SPA views.
-6. **Jarring Splash & Logo Cutout:** Every reload shows a black `#startup-loader` where the logo sits inside an opaque white square.
-7. **Audience Imbalance:**
-   - **Companies, Brands & Partners** are severely underserved (no dedicated partner hub, sponsorship tiers, media kit, hiring showcase, or partner logos).
-   - **Colleges & Institutions** have a great Immersion page, but it's buried in a sidebar drawer and falls back to WhatsApp instead of a proper institutional proposal flow.
-   - **Students & Communities** hit scattered Google Forms and WhatsApp links with no unified onboarding or city chapter directory.
+### Bugs & UX Gaps Solved in This Redesign
+1. **Broken Peer Directory (`app.js:7581`):** `coEdPeers is not defined` → Replaced by a working **Live Peer Radar** with chapter/skill filters.
+2. **Carousel Overlap:** Mid-transition card collisions in *"Don't Just Watch. Jump In!"* → Replaced by a smooth `overflow-hidden` track + pausable **Hack Club-style showcase marquee**.
+3. **Dark Mode Contrast Failure:** Bright radial glare behind light text in `theme-yellow` → Replaced by a calibrated **Light-First Frosted Alabaster (`#FAF9F6`)** default and **Midnight Cyber-Nexus Obsidian (`#07070C`)** dark mode.
+4. **4 Fragmented Aesthetics & Double-Navbar Iframe:** Unified into one Cyber-Nexus design system; `immersion.html` becomes a native spatial journey.
+5. **Broken Literal Icon Strings & White-Box Logo:** Replaced with crisp vector SVG icons and our redesigned **Speech + Nexus Bridge** brand assets (`brand-assets/`).
+6. **Audience Imbalance:** Elevates **Companies, Brands & Partners** (dedicated B2B hub + blueprint schematics) and **Colleges** (native Immersion + Budget Estimator) to first-class navigation alongside **Students** and **Founders**.
 
 ---
 
-## 2. Target Audiences & Core Journeys
+## 2. Finalized Design System & Research-Backed Patterns
 
-| Audience | What They Need | Reimagined Experience |
-| :--- | :--- | :--- |
-| **Students & Young Professionals** | Skill-building, confidence, peer network, zero-cost entry | Interactive **Circle Matchmaker**, **30s Speak Booth** (live mic/demo), **Streak Arena**, **Mind Nutrients**, and unified quick-join onboarding. |
-| **Colleges & Educational Institutions** | Measurable student outcomes, NAAC/IQAC alignment, transparent pricing | Top-level **Campus & Immersion Hub**, interactive **Cohort Budget Estimator**, downloadable/printable **Proposal Brief**, and **Campus Chapter** starter kit. |
-| **Companies, Brands & Partners** | Youth reach, campus activations, talent pipeline, CSR/NGO credibility | Dedicated **Partners & Brands** showcase, **Impact Metrics** (5,000+ members, 120+ showcases, 45+ chapters), **Sponsorship & Activation Tiers**, and **Partner Inquiry** flow. |
-| **Communities & Aspiring Entrepreneurs** | Launchpad, co-founders, city meetups, event archives | **Startup Launchpad** (pitch intake + past showcase spotlight), **City Chapters** directory, **Event Gallery** with rich media filters, and **Co-Host** pathway. |
+- **Visual Polarity:** **Light-First Frosted Alabaster** (`#FAF9F6`) default + **Midnight Cyber-Nexus Dark Mode** (`#07070C`) toggle, accented by Electric Indigo/Violet (`#6D28D9` / `#8B5CF6`), Cyber Cyan (`#06B6D4` / `#22D3EE`), Emerald Spark (`#10B981` / `#34D399`), and Warm Coral (`#F97316` / `#FB923C`).
+- **Navigation Architecture:**
+  - **Floating Glass Pill Navbar** (Raycast-inspired `1px` hairline border, `backdrop-filter: blur(20px)`, `⌘K` Quick-Jump Command Palette trigger, Theme Toggle, and primary CTA).
+  - **Sticky Bottom Audience Dock** (`Student / College / Brand / Founder`) for 1-tap role switching anywhere on the site.
+- **Signature Interactive Patterns (From `RESEARCH.md`):**
+  1. **Hero (Raycast + Hack Club + Stripe):** Volumetric `<canvas>` light-ray + interactive 3D/Canvas **Youth Nexus Node Constellation** (45+ chapters), **Instant 4-Audience Switcher**, **inline 1-line Quick-Join pill**, and **tilted die-cut community proof cards**.
+  2. **Ecosystem Bento (Hack Club + Raycast):** **Rolling odometer counters** (`5,000+`, `120+`, `45+`), **segmented category tabs with per-card ambient glow**, and a **pausable live initiatives marquee**.
+  3. **Speak Booth & Streak Lab (Raycast + MLH):** Live/Demo audio waveform, confidence diagnostic, no-penalty **Streak Rewards Ladder**, and shareable **LinkedIn milestone card**.
+  4. **Circle Matchmaker & Peer Radar (Unstop + AIESEC):** 3-step quiz, working **Live Peer Radar**, and authentic peer metamorphosis quotes.
+  5. **University Immersion (Minerva + Raycast):** Spatial 2–7 day Delhi rotational journey + live **Cohort Budget Estimator** (`₹3,000/student/day`, `20–150` students) + instant Proposal Brief.
+  6. **Brands & Partners Hub (Raycast Blueprints + HCB):** Youth reach KPIs, sponsorship tiers, **isometric schematic blueprint cards (`FIG_01`–`FIG_03`)**, and Media Kit download.
+  7. **Startup Launchpad & Chapters (Unstop + MLH):** Pitch deck intake, co-founder radar, city chapters, and filterable Event Gallery.
 
 ---
 
-## 3. Finalized Design System & Architecture (From Design Grill)
-
-- **Aesthetic Direction:** **Futuristic Cyber-Nexus** — glassmorphism, glowing 3D node networks, and crisp geometric precision.
-- **Dual-Polarity Theme:** **Light-First Frosted Alabaster** default (`#FAF9F6` base, frosted glass panels, deep ink `#0F172A` text) with a seamless **Midnight Cyber-Nexus Dark Mode** toggle (`#07070C` obsidian base, glowing `#6D28D9` Electric Violet, `#06B6D4`/`#10B981` Cyan-Emerald Spark, and `#F97316` Warm Coral accents).
-- **Logo & Icon:** Modernized **"Speech + Nexus Bridge"** mark — clean interlocking speech-bubble and spark-node symbol paired with a bold geometric `INTERACTUP` wordmark (rendered cleanly on transparent/theme-matched surfaces).
-- **Navigation & Layout:** Floating Glass Pill Navbar + Full-Width Storytelling Sections + Sticky Audience Dock (`Student / College / Brand / Founder`) + Instant Audience Switcher in the Hero.
-- **Target Tech Stack (Phase 4):** Next.js (App Router) + Tailwind CSS + Framer Motion + Three.js / Canvas, deployed to Vercel.
+## 3. Target Tech Stack (Phase 4)
+- **Framework:** Next.js (App Router) + TypeScript
+- **Styling & Motion:** Tailwind CSS + Framer Motion (spring physics, layout transitions)
+- **3D / Canvas:** Three.js / React Three Fiber + custom GPU-light `<canvas>` shaders (with `prefers-reduced-motion` fallback)
+- **Deployment:** Vercel + GitHub (`ahamviraj/interactUp-reimagine`)
 
 ---
 
 ## 4. Project Phases
 
 - [x] **Phase 1: Discovery, Audit & Repo Setup**
-  - Audited hackathon brief (`MAIN_README.md`, `ROUND_1_TASK.md`) and live site (`https://www.interactup.in/`).
-  - Initialized `interactUp-reimagine` GitHub repository and project skills.
-- [x] **Phase 2: Interactive Design Grill**
-  - Finalized Cyber-Nexus aesthetic, Frosted Alabaster Light / Obsidian Dark polarity, Speech+Nexus logo, 3D Youth Nexus hero, Floating Glass Pill nav, and Next.js + Three.js stack.
-- [ ] **Phase 3: Brand Assets & Inspiration Prototypes** *(In Progress)*
-  - Generate visual brand assets (`brand-assets/logo.png`, `icon.png`, `banner.png`, `title.png`).
-  - Build **8 standalone inspiration HTML pages** (`inspirations/01-*.html` through `08-*.html` + index gallery) for review before building the main app.
-- [ ] **Phase 4: Main Application Build** *(After Phase 3 sign-off)*
-  - Scaffold, build, and polish the full Next.js + Three.js application.
-- [ ] **Phase 5: QA, Deployment & Round 1 Submission**
-  - Zero-console-error & responsive/accessibility audit, live deployment, walkthrough video, `.docx` documentation + Tools & AI Disclosure, and Google Drive package.
+- [x] **Phase 2: Interactive Design Grill & Benchmark Research (`RESEARCH.md`)**
+- [ ] **Phase 3: Brand Assets & Regenerated Inspiration Layouts** *(In Progress — keeping `brand-assets/`, regenerating `inspirations/01`–`08` + `index.html` with Raycast/Hack Club/Minerva/Stripe patterns)*
+- [ ] **Phase 4: Main Next.js + Three.js Application Build** *(Starts after Phase 3 sign-off)*
+- [ ] **Phase 5: QA, Deployment & Round 1 Submission Package** (`.docx` + Tools/AI Disclosure, walkthrough video, Google Drive)

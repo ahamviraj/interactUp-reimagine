@@ -7,10 +7,10 @@
   <link rel="stylesheet" href="shared.css" />
   <script src="shared.js"></script>
   <style>
-    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0 32px; }
-    .swatch { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-glass); background: var(--bg-surface); }
-    .swatch-color { height: 74px; }
-    .swatch-info { padding: 10px 12px; font-size: 0.82rem; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0 28px; }
+    .swatch { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-hairline); background: var(--bg-surface); }
+    .swatch-color { height: 72px; }
+    .swatch-info { padding: 10px 12px; font-size: 0.8rem; }
   </style>
 </head>
 <body>
@@ -25,37 +25,38 @@
         <a href="index.html">All 8</a>
       </div>
       <div class="nav-actions">
+        <button class="kbd-btn" onclick="openCmdPalette()">⌘K</button>
         <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
-    <span class="badge">Unified Tokens &amp; Brand Foundation</span>
+    <span class="badge">Unified Tokens, Hairline Glass &amp; ⌘K Palette</span>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Cyber-Nexus <span class="gradient-text">Design System</span></h1>
-    <p style="color:var(--text-secondary);max-width:660px;">Toggle Light/Dark mode in the top pill to verify how Frosted Alabaster and Midnight Obsidian share one unified typography, glass, and color system.</p>
+    <p style="color:var(--text-secondary);max-width:660px;">Toggle Light/Dark mode or press <code>⌘K</code> / <code>Ctrl+K</code> to test the Raycast-inspired quick-jump palette across Frosted Alabaster and Midnight Obsidian.</p>
 
     <div class="swatch-grid">
-      <div class="swatch"><div class="swatch-color" style="background:#FAF9F6;"></div><div class="swatch-info"><strong>Frosted Alabaster</strong><br/>#FAF9F6 (Light Base)</div></div>
-      <div class="swatch"><div class="swatch-color" style="background:#07070C;"></div><div class="swatch-info"><strong>Midnight Obsidian</strong><br/>#07070C (Dark Base)</div></div>
-      <div class="swatch"><div class="swatch-color" style="background:#6D28D9;"></div><div class="swatch-info"><strong>Electric Indigo</strong><br/>#6D28D9 / #8B5CF6</div></div>
-      <div class="swatch"><div class="swatch-color" style="background:#06B6D4;"></div><div class="swatch-info"><strong>Cyber Cyan</strong><br/>#06B6D4 / #22D3EE</div></div>
-      <div class="swatch"><div class="swatch-color" style="background:#10B981;"></div><div class="swatch-info"><strong>Emerald Spark</strong><br/>#10B981 / #34D399</div></div>
-      <div class="swatch"><div class="swatch-color" style="background:#F97316;"></div><div class="swatch-info"><strong>Warm Coral</strong><br/>#F97316 / #FB923C</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FAF9F6;"></div><div class="swatch-info"><strong>Frosted Alabaster</strong><br/><span class="font-mono">#FAF9F6</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#07070C;"></div><div class="swatch-info"><strong>Midnight Obsidian</strong><br/><span class="font-mono">#07070C</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#6D28D9;"></div><div class="swatch-info"><strong>Electric Indigo</strong><br/><span class="font-mono">#6D28D9 / #8B5CF6</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#06B6D4;"></div><div class="swatch-info"><strong>Cyber Cyan</strong><br/><span class="font-mono">#06B6D4 / #22D3EE</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#10B981;"></div><div class="swatch-info"><strong>Emerald Spark</strong><br/><span class="font-mono">#10B981 / #34D399</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F97316;"></div><div class="swatch-info"><strong>Warm Coral</strong><br/><span class="font-mono">#F97316 / #FB923C</span></div></div>
     </div>
 
     <div class="glass-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
       <div>
-        <h3>Typography</h3>
-        <p style="font-family:'Space Grotesk';font-size:1.7rem;font-weight:700;margin-top:8px;">Space Grotesk Display</p>
-        <p style="color:var(--text-secondary);margin-top:6px;">Inter Body Copy — crisp readability across light alabaster and dark obsidian surfaces with WCAG AA contrast.</p>
+        <h3>Typography Scale</h3>
+        <p style="font-family:'Space Grotesk';font-size:1.65rem;font-weight:700;margin-top:8px;">Space Grotesk Display</p>
+        <p style="color:var(--text-secondary);margin-top:6px;">Inter Body Copy paired with <span class="font-mono" style="color:var(--cyan);">JetBrains Mono</span> blueprint callouts.</p>
       </div>
       <div>
         <h3>Interactive Controls</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-          <button class="btn btn-primary">Primary Gradient CTA</button>
-          <button class="btn btn-glass">Frosted Glass CTA</button>
-          <span class="badge">Status Pill</span>
+          <button class="btn btn-primary" onclick="openCmdPalette()">Open ⌘K Palette</button>
+          <button class="btn btn-glass" onclick="toggleNexusTheme()">Toggle Polarity</button>
+          <span class="badge">Hairline 1px Glass</span>
         </div>
       </div>
     </div>
