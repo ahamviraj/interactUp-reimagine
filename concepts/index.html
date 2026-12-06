@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp — 6 Visual Direction Concepts</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #111318; color: #f4f3ef; padding: 36px 24px 64px; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 8px; }
+    .sub { color: #a3a9b6; max-width: 720px; margin-bottom: 32px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; }
+    .card { background: #181b22; border: 1px solid #2b303c; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid #2b303c; }
+    .body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #60a5fa; }
+    .card h2 { font-size: 1.2rem; }
+    .card p { font-size: 0.88rem; color: #b5bac6; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>6 Award-Grade Visual Directions for InteractUp</h1>
+    <p class="sub">Each concept is grounded in real Awwwards / hackathon benchmarks (KIKK Festival, Hack the North, Lusion, Hack Club, Poolsuite/Teenage Engineering, Minerva/Stripe Press). Pick one direction or tell me which elements to combine.</p>
+    <div class="grid">
+      <div class="card">
+        <img src="concept-01-swiss-poster.jpg" alt="Concept 01 Kinetic Swiss Poster" />
+        <div class="body"><span class="tag">01 • KIKK Festival / Mat Voyce</span><h2>Kinetic Swiss Poster &amp; Stage</h2><p>Oversized bold typography, tilted stage-pass cards, Vermilion/Cobalt/Cream contrast, and scroll-driven kinetic motion.</p></div>
+      </div>
+      <div class="card">
+        <img src="concept-02-3d-clay-campus.jpg" alt="Concept 02 Playful 3D Clay Campus" />
+        <div class="body"><span class="tag">02 • Hack the North / Spline 3D</span><h2>Playful 3D Clay &amp; Gamified World</h2><p>Tactile 3D microphone, trophy &amp; campus objects, interactive "Build Your Builder Badge", and Streak XP progress bars.</p></div>
+      </div>
+      <div class="card">
+        <img src="concept-03-liquid-webgl.jpg" alt="Concept 03 Liquid WebGL Spatial Studio" />
+        <div class="body"><span class="tag">03 • Lusion / Apple VisionOS / Linear</span><h2>Liquid WebGL &amp; Spatial Studio</h2><p>Deep obsidian canvas with a real-time Three.js refracting glass prism/torus and razor-sharp spatial cards for all 4 audiences.</p></div>
+      </div>
+      <div class="card">
+        <img src="concept-04-neo-brutalist-zine.jpg" alt="Concept 04 Neo-Brutalist Youth Zine" />
+        <div class="body"><span class="tag">04 • Hack Club / Figma Config</span><h2>Neo-Brutalist Youth Zine &amp; Stickers</h2><p>Paper grid, thick ink borders, hard offset shadows, tilted polaroid campus snapshots, die-cut stickers, and live marquee.</p></div>
+      </div>
+      <div class="card">
+        <img src="concept-05-interactup-os.jpg" alt="Concept 05 InteractUp OS Desktop" />
+        <div class="body"><span class="tag">05 • Teenage Engineering / Poolsuite</span><h2>InteractUp OS (Interactive Desktop)</h2><p>Draggable, clickable desktop windows (SpeakBooth.app, Delhi_Immersion.calc, PeerRadar.net) with a tactile hardware-inspired dock.</p></div>
+      </div>
+      <div class="card">
+        <img src="concept-06-editorial-india-map.jpg" alt="Concept 06 Editorial India Chapter Map" />
+        <div class="body"><span class="tag">06 • Minerva / Stripe Press</span><h2>Editorial Documentary &amp; India Map</h2><p>Split editorial typography paired with an interactive 3D India chapter map (Delhi, Bengaluru, Mumbai, Pune) and live story pins.</p></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
