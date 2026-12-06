@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
-  <rect width="1280" height="720" fill="#F5F2EB"/>
-  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#111111" stroke-width="6"/>
-  <rect x="36" y="36" width="1208" height="72" fill="#111111"/>
-  <text x="68" y="82" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#F5F2EB">NATIONAL YOUTH NGO • 5,000+ STUDENT BUILDERS</text>
-  <text x="68" y="310" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="148" letter-spacing="-5" fill="#111111">INTERACT<tspan fill="#E63946">UP</tspan></text>
-  <text x="72" y="410" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="68" letter-spacing="-2" fill="#2563EB">YOUTH STAGE</text>
-  <!-- Bottom Stage Pills -->
-  <rect x="72" y="510" width="320" height="92" rx="12" fill="#E63946" stroke="#111111" stroke-width="4"/>
+  <rect width="1280" height="720" fill="#FAF9F6"/>
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#0F172A" stroke-width="6"/>
+  <rect x="36" y="36" width="1208" height="72" fill="#0F172A"/>
+  <text x="68" y="82" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#FAF9F6">NATIONAL YOUTH NGO • 5,000+ STUDENT BUILDERS</text>
+  <text x="68" y="310" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="148" letter-spacing="-5" fill="#0F172A">INTERACT<tspan fill="#6D28D9">UP</tspan></text>
+  <text x="72" y="410" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="68" letter-spacing="-2" fill="#10B981">YOUTH STAGE</text>
+  <!-- Stage Pills in Original InteractUp Palette -->
+  <rect x="72" y="510" width="320" height="92" rx="12" fill="#6D28D9" stroke="#0F172A" stroke-width="4"/>
   <text x="102" y="566" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">30s SPEAK BOOTH</text>
-  <rect x="424" y="510" width="320" height="92" rx="12" fill="#2563EB" stroke="#111111" stroke-width="4"/>
-  <text x="454" y="566" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">45+ CAMPUSES</text>
-  <rect x="776" y="510" width="360" height="92" rx="12" fill="#111111"/>
-  <text x="806" y="566" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="26" fill="#F5F2EB">DELHI IMMERSION</text>
+  <rect x="424" y="510" width="320" height="92" rx="12" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+  <text x="454" y="566" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="26" fill="#0F172A">45+ CAMPUSES</text>
+  <rect x="776" y="510" width="360" height="92" rx="12" fill="#F97316" stroke="#0F172A" stroke-width="4"/>
+  <text x="806" y="566" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="26" fill="#0F172A">DELHI IMMERSION</text>
 </svg>

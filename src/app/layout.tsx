@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   description:
     "Weekly speaking rounds, peer casing circles, Startup Launchpad, and Delhi University Immersion across 45+ Indian campuses.",
   icons: {
-    icon: "/brand/icon.jpg",
+    icon: "/brand/icon.svg",
   },
   openGraph: {
     title: "InteractUp — National Youth NGO",
     description: "Student speaking labs, peer circles, Delhi Immersion, and campus partnerships.",
-    images: ["/brand/title.jpg"],
+    images: ["/brand/title.svg"],
   },
 };
 
