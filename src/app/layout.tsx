@@ -6,6 +6,8 @@ import { WorkspaceShell } from "@/components/WorkspaceShell";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ActionModal } from "@/components/ActionModal";
 import { StartupLoader } from "@/components/StartupLoader";
+import { CookiePrivacyBanner } from "@/components/CookiePrivacyBanner";
+import { AssistantWidget } from "@/components/AssistantWidget";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 const ibmPlex = IBM_Plex_Sans({
@@ -37,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <WorkspaceShell>{children}</WorkspaceShell>
           <CommandPalette />
           <ActionModal />
+          <CookiePrivacyBanner />
+          <AssistantWidget />
         </ThemeProvider>
       </body>
     </html>

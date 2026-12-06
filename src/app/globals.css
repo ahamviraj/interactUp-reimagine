@@ -39,7 +39,40 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: -0.03em;
 }
 
-/* Universal Papery Hover Animations */
+@layer components {
+  .swiss-card {
+    border: 2px solid var(--ink);
+    background-color: var(--panel);
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .swiss-card:hover {
+    transform: translateY(-4px) rotate(-0.35deg);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .swiss-tile {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .swiss-tile:hover {
+    transform: translateY(-3px) rotate(-0.5deg);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .swiss-btn {
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+  }
+
+  .swiss-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+
 button,
 .swiss-btn {
   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
@@ -51,37 +84,6 @@ button:hover:not(:disabled) {
 
 button:active:not(:disabled) {
   transform: translateY(1px);
-}
-
-.swiss-card {
-  border: 2px solid var(--ink);
-  background: var(--panel);
-  box-shadow: 5px 5px 0 var(--ink);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.swiss-card:hover {
-  transform: translateY(-4px) rotate(-0.35deg);
-  box-shadow: 8px 8px 0 var(--ink);
-}
-
-.swiss-tile {
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.swiss-tile:hover {
-  transform: translateY(-3px) rotate(-0.5deg);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.swiss-btn {
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.swiss-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--ink);
 }
 
 tbody tr {
@@ -101,8 +103,20 @@ tbody tr:hover {
   animation: swissTicker 20s linear infinite;
 }
 
+@keyframes planeFlight {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+.paper-plane-track {
+  offset-path: path("M 18 68 Q 140 12 240 48 T 376 18");
+  offset-rotate: auto;
+  animation: planeFlight 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-swiss-ticker {
+  .animate-swiss-ticker,
+  .paper-plane-track {
     animation: none;
   }
 }
