@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Flame, Mic, RefreshCw, Sparkles, Square } from "lucide-react";
+import { Mic, RefreshCw, Square } from "lucide-react";
 
 const PROMPTS = [
-  "What is one problem in your college campus you'd solve in 48 hours?",
-  "Pitch your favorite app to a room of 100 founders in 30 seconds.",
-  "Why does zero-ego peer learning beat solo studying?",
-  "How would you convince a brand to sponsor your campus summit in 30 seconds?",
+  "What is one problem on your campus you would solve in 48 hours?",
+  "Pitch your favorite app to a room of 100 student founders in 30 seconds.",
+  "Why does peer-led practice outperform solo preparation?",
+  "How would you pitch a campus summit sponsorship to a brand lead in 30 seconds?",
 ];
 
 export default function SpeakStreakPage() {
@@ -15,7 +15,7 @@ export default function SpeakStreakPage() {
   const [running, setRunning] = useState(false);
   const [mode, setMode] = useState<"demo" | "mic">("demo");
   const [sec, setSec] = useState(30);
-  const [bars, setBars] = useState<number[]>(Array(24).fill(18));
+  const [bars, setBars] = useState<number[]>(Array(24).fill(14));
   const [scored, setScored] = useState(false);
   const [days, setDays] = useState(4);
 
@@ -29,7 +29,7 @@ export default function SpeakStreakPage() {
       streamRef.current = null;
     }
     setRunning(false);
-    setBars(Array(24).fill(18));
+    setBars(Array(24).fill(14));
     setScored(true);
   };
 
@@ -48,7 +48,7 @@ export default function SpeakStreakPage() {
 
     setRunning(true);
     timerRef.current = setInterval(() => {
-      setBars(Array.from({ length: 24 }, () => 16 + Math.random() * 72));
+      setBars(Array.from({ length: 24 }, () => 14 + Math.random() * 58));
       setSec((prev) => {
         if (prev <= 1) {
           stopSession();
@@ -69,39 +69,41 @@ export default function SpeakStreakPage() {
   const rank = days >= 7 ? "Gold 1" : "Silver 1";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-8">
-      <span className="rounded-full border border-[var(--border-glow)] bg-[var(--bg-subtle)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--violet-bright)]">
-        Student Confidence &amp; Gamification Lab
-      </span>
-      <h1 className="mt-3 font-display text-3xl font-bold sm:text-5xl">
-        30s Speak Booth &amp; <span className="gradient-text">Streak Arena</span>
-      </h1>
-      <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
-        Practice impromptu speaking with a live microphone or one-click Demo Mode, then log your session on the no-penalty Streak Ladder.
-      </p>
+    <div className="space-y-8">
+      <div>
+        <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+          Student Practice Lab
+        </div>
+        <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">
+          30-Second Speak Booth &amp; Streak Ladder
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
+          Run a timed 30-second speaking drill using Demo Mode or your microphone, then log your session on the no-penalty Streak Ladder.
+        </p>
+      </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Speak Booth */}
-        <div className="glass-panel rounded-3xl p-6">
+        <section className="rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-6">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold">
-              <Mic className="h-5 w-5 text-[var(--violet-bright)]" /> 30-Second Speak Booth
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+              <Mic className="h-4 w-4 text-[var(--accent)]" /> 30-Second Speak Booth
             </h2>
-            <span className="rounded-full border border-[var(--border-glow)] bg-[var(--bg-subtle)] px-3 py-1 font-mono text-xs font-semibold">
+            <span className="rounded border border-[var(--rule)] bg-[var(--panel-alt)] px-2.5 py-1 text-xs font-semibold">
               00:{String(sec).padStart(2, "0")}
             </span>
           </div>
 
-          <p className="mt-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 text-sm font-medium">
+          <p className="mt-4 rounded-md border border-[var(--rule)] bg-[var(--panel-alt)] p-3.5 text-sm font-medium">
             Prompt: &ldquo;{PROMPTS[promptIdx]}&rdquo;
           </p>
 
-          <div className="my-5 flex h-28 items-center justify-center gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4">
+          <div className="my-5 flex h-24 items-center justify-center gap-1.5 rounded-md border border-[var(--rule)] bg-[var(--panel-alt)] px-4">
             {bars.map((h, i) => (
               <div
                 key={i}
                 style={{ height: `${h}px` }}
-                className="w-1.5 rounded-full bg-gradient-to-t from-[var(--violet)] to-[var(--cyan)] transition-all duration-150"
+                className="w-1.5 rounded-sm bg-[var(--ink)] transition-all duration-150"
               />
             ))}
           </div>
@@ -110,7 +112,7 @@ export default function SpeakStreakPage() {
             {running ? (
               <button
                 onClick={stopSession}
-                className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-md bg-rose-700 px-4 py-2 text-xs font-semibold text-white"
               >
                 <Square className="h-3.5 w-3.5" /> Stop &amp; Score ({mode.toUpperCase()})
               </button>
@@ -118,13 +120,13 @@ export default function SpeakStreakPage() {
               <>
                 <button
                   onClick={() => startSession("demo")}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--violet)] to-[var(--cyan)] px-5 py-2.5 text-xs font-semibold text-white"
+                  className="rounded-md bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-[var(--bg)] hover:opacity-90"
                 >
-                  <Sparkles className="h-3.5 w-3.5" /> Start Demo Session
+                  Start Demo Session
                 </button>
                 <button
                   onClick={() => startSession("mic")}
-                  className="glass-panel inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--rule)] px-4 py-2 text-xs font-semibold hover:border-[var(--ink)]"
                 >
                   <Mic className="h-3.5 w-3.5" /> Use Live Mic
                 </button>
@@ -132,66 +134,59 @@ export default function SpeakStreakPage() {
             )}
             <button
               onClick={() => setPromptIdx((i) => (i + 1) % PROMPTS.length)}
-              className="glass-panel inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--rule)] px-3.5 py-2 text-xs font-semibold hover:border-[var(--ink)]"
             >
-              <RefreshCw className="h-3.5 w-3.5" /> New Prompt
+              <RefreshCw className="h-3.5 w-3.5" /> Next Prompt
             </button>
           </div>
 
           {scored && (
-            <div className="mt-4 rounded-2xl border border-[var(--emerald)]/40 bg-emerald-500/10 p-4 text-sm">
-              <strong>Confidence Diagnostic:</strong>{" "}
-              <span className="font-bold text-[var(--emerald)]">88/100 • Steady pacing &amp; strong opening hook!</span>
+            <div className="mt-4 rounded-md border-l-4 border-[var(--emerald)] bg-[var(--panel-alt)] p-3.5 text-sm">
+              <strong>Diagnostic:</strong> Steady pacing and clear opening thesis (88/100).
             </div>
           )}
-        </div>
+        </section>
 
         {/* Streak Arena */}
-        <div className="glass-panel rounded-3xl p-6">
+        <section className="rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-6">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold">
-              <Flame className="h-5 w-5 text-[var(--coral)]" /> Streak Rewards Ladder
-            </h2>
-            <span className="rounded-full border border-[var(--coral)]/40 bg-orange-500/10 px-3 py-1 font-mono text-xs font-semibold text-[var(--coral)]">
+            <h2 className="font-display text-lg font-bold">Streak Rewards Ladder</h2>
+            <span className="text-xs font-semibold text-[var(--emerald)]">
               Day {days} • {rank}
             </span>
           </div>
 
-          <div className="mt-4 space-y-2.5">
-            <div className="flex items-center justify-between rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm">
-              <span>🥉 Bronze 2 — First Impromptu</span>
-              <span className="font-mono text-xs">1–2 Days</span>
+          <div className="mt-4 divide-y divide-[var(--rule)] rounded-md border border-[var(--rule)]">
+            <div className="flex items-center justify-between px-4 py-3 text-sm">
+              <span className="font-medium">Bronze 2 — First Impromptu</span>
+              <span className="text-xs text-[var(--muted)]">1–2 Days (Unlocked)</span>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm">
-              <span>🥈 Silver 1 — Peer Showcase</span>
-              <span className="font-mono text-xs">3–5 Days</span>
+            <div className="flex items-center justify-between px-4 py-3 text-sm">
+              <span className="font-medium">Silver 1 — Peer Showcase</span>
+              <span className="text-xs text-[var(--muted)]">3–5 Days (Unlocked)</span>
             </div>
-            <div
-              className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm transition ${
-                days >= 7
-                  ? "border-emerald-500/40 bg-emerald-500/10"
-                  : "border-[var(--border-hairline)] bg-[var(--bg-subtle)]"
-              }`}
-            >
-              <span>🥇 Gold 1 — National Spotlight</span>
-              <span className="font-mono text-xs">7+ Days</span>
+            <div className="flex items-center justify-between px-4 py-3 text-sm">
+              <span className="font-medium">Gold 1 — National Spotlight</span>
+              <span className={`text-xs ${days >= 7 ? "font-semibold text-[var(--emerald)]" : "text-[var(--muted)]"}`}>
+                7+ Days {days >= 7 ? "(Unlocked)" : "(Locked)"}
+              </span>
             </div>
           </div>
 
           <button
             onClick={() => setDays((d) => d + 1)}
-            className="mt-4 rounded-full bg-gradient-to-r from-[var(--violet)] to-[var(--cyan)] px-5 py-2.5 text-xs font-semibold text-white"
+            className="mt-4 rounded-md bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-[var(--bg)] hover:opacity-90"
           >
             + Log Today&apos;s Session
           </button>
 
-          <div className="mt-4 rounded-2xl border border-dashed border-[var(--border-glow)] bg-[var(--bg-subtle)] p-4 text-xs text-[var(--text-secondary)]">
-            <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[var(--cyan)]">
-              LinkedIn Portfolio Post Preview
+          <div className="mt-4 rounded-md border border-[var(--rule)] bg-[var(--panel-alt)] p-4 text-xs text-[var(--muted)]">
+            <div className="mb-1 font-semibold uppercase tracking-wider text-[var(--ink)]">
+              LinkedIn Milestone Draft
             </div>
-            &ldquo;Just hit a {days}-day speaking streak ({rank}) at @InteractUp! Practicing 30-second impromptu pitches with 5,000+ student builders across India. #InteractUp #YouthLeadership&rdquo;
+            &ldquo;Completed Day {days} ({rank}) in the 30-Second Speak Booth at @InteractUp with student builders across 45+ Indian campuses.&rdquo;
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

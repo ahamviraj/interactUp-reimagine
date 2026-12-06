@@ -6,28 +6,28 @@ import { useApp } from "./ThemeProvider";
 
 const MODAL_COPY = {
   join: {
-    badge: "Unified Onboarding • 100% Free",
-    title: "Join the InteractUp Youth Nexus",
-    subtitle: "No scattered Google Forms. Pick your primary interest and get instant access to your matched circle.",
-    cta: "Confirm & Get Circle Access",
+    label: "Student & Community Access • 100% Free",
+    title: "Join an InteractUp Circle",
+    subtitle: "Pick your campus or city and we will send your circle schedule and WhatsApp group invite.",
+    cta: "Confirm Registration",
   },
   proposal: {
-    badge: "University Immersion • Institutional Brief",
+    label: "University Immersion • Institutional Brief",
     title: "Request University Proposal",
-    subtitle: "Receive a customized 2–7 day Delhi Immersion syllabus, NAAC outcome mapping, and cohort quote.",
+    subtitle: "Receive a 2–7 day Delhi Immersion syllabus, 360-degree observation rubric, and cohort quote.",
     cta: "Send Proposal Request",
   },
   partner: {
-    badge: "Companies, Brands & CSR",
-    title: "Partner With InteractUp",
-    subtitle: "Connect with 5,000+ builders across 45+ campus chapters. Receive our Media Kit and sponsorship deck.",
-    cta: "Request Partner Deck",
+    label: "Corporate & CSR Partnerships",
+    title: "Request Partner Brief",
+    subtitle: "Sponsor a 45-campus case challenge, connect with student builders, or request our NGO media kit.",
+    cta: "Request Partner Brief",
   },
   pitch: {
-    badge: "Startup Launchpad",
-    title: "Submit Your Pitch Deck",
-    subtitle: "Get matched with co-founders, test your MVP, and book a slot at the next Delhi/Online Demo Day.",
-    cta: "Submit Venture Brief",
+    label: "Startup Launchpad",
+    title: "Submit Venture Summary",
+    subtitle: "Book a slot for MVP feedback, co-founder matching, or the next Delhi/Online Demo Day.",
+    cta: "Submit Venture Summary",
   },
 };
 
@@ -45,20 +45,20 @@ export function ActionModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       onClick={close}
     >
       <div
-        className="glass-strong w-full max-w-lg rounded-3xl border border-[var(--border-glow)] p-6 sm:p-7"
+        className="w-full max-w-lg rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <span className="rounded-full border border-[var(--border-glow)] bg-[var(--bg-subtle)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--violet-bright)]">
-            {copy.badge}
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+            {copy.label}
           </span>
           <button
             onClick={close}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--rule)] text-[var(--muted)] hover:text-[var(--ink)]"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -67,23 +67,23 @@ export function ActionModal() {
 
         {submitted ? (
           <div className="py-8 text-center">
-            <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-[var(--emerald)]" />
-            <h3 className="font-display text-2xl font-bold">Request Confirmed!</h3>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Your details have been logged in the InteractUp Nexus portal. You can also connect directly on our official WhatsApp community.
+            <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-[var(--emerald)]" />
+            <h3 className="font-display text-xl font-bold">Request Logged</h3>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Your details have been recorded. You can also join our official WhatsApp community directly below.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-[var(--emerald)] px-5 py-2.5 text-sm font-semibold text-white"
+                className="rounded-md bg-[var(--emerald)] px-4 py-2 text-xs font-semibold text-white"
               >
                 Open WhatsApp Community
               </a>
               <button
                 onClick={close}
-                className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-5 py-2.5 text-sm font-semibold"
+                className="rounded-md border border-[var(--rule)] px-4 py-2 text-xs font-semibold"
               >
                 Done
               </button>
@@ -91,7 +91,7 @@ export function ActionModal() {
           </div>
         ) : (
           <form
-            className="mt-4 space-y-4"
+            className="mt-4 space-y-3.5"
             onSubmit={(e) => {
               e.preventDefault();
               setSubmitted(true);
@@ -99,30 +99,30 @@ export function ActionModal() {
           >
             <div>
               <h3 className="font-display text-2xl font-bold">{copy.title}</h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">{copy.subtitle}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{copy.subtitle}</p>
             </div>
             <input
               required
               type="text"
-              placeholder="Full Name / Organization"
-              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5 text-sm outline-none focus:border-[var(--border-glow)]"
+              placeholder="Full Name / Institution"
+              className="w-full rounded-md border border-[var(--rule)] bg-[var(--bg)] px-3.5 py-2 text-sm outline-none focus:border-[var(--ink)]"
             />
             <input
               required
               type="email"
               placeholder="Email Address"
-              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5 text-sm outline-none focus:border-[var(--border-glow)]"
+              className="w-full rounded-md border border-[var(--rule)] bg-[var(--bg)] px-3.5 py-2 text-sm outline-none focus:border-[var(--ink)]"
             />
             <input
               type="text"
-              placeholder="Campus / City / Role (optional)"
-              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5 text-sm outline-none focus:border-[var(--border-glow)]"
+              placeholder="City / Campus / Role (optional)"
+              className="w-full rounded-md border border-[var(--rule)] bg-[var(--bg)] px-3.5 py-2 text-sm outline-none focus:border-[var(--ink)]"
             />
             <button
               type="submit"
-              className="w-full rounded-full bg-gradient-to-r from-[var(--violet)] to-[var(--cyan)] py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:-translate-y-0.5"
+              className="w-full rounded-md bg-[var(--ink)] py-2.5 text-sm font-semibold text-[var(--bg)] hover:opacity-90"
             >
-              {copy.cta} →
+              {copy.cta}
             </button>
           </form>
         )}
