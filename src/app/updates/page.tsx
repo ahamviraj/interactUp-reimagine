@@ -74,7 +74,7 @@ export default function UpdatesImpactPage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.08 }}
-            className={`rounded-2xl border-2 border-[var(--ink)] p-6 shadow-[5px_5px_0_var(--ink)] ${p.bg}`}
+            className={`swiss-card rounded-2xl p-6 ${p.bg}`}
           >
             <div className="text-xs font-extrabold uppercase tracking-wider opacity-80">
               PILLAR 0{idx + 1}
@@ -90,7 +90,7 @@ export default function UpdatesImpactPage() {
         <h2 className="font-display text-2xl font-extrabold">Latest Announcements</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {ANNOUNCEMENTS.map((a) => (
-            <div key={a.title} className="rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
+            <div key={a.title} className="swiss-tile rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
               <div className="flex items-center justify-between text-xs font-extrabold">
                 <span className="text-[var(--purple)]">{a.date}</span>
                 <span className="rounded border border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5">{a.tag}</span>

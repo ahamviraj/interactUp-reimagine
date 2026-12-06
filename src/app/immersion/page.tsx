@@ -150,7 +150,7 @@ export default function ImmersionPage() {
               "Problem Framing",
               "Ownership Mindset",
             ].map((comp) => (
-              <div key={comp} className="rounded-md border-2 border-[var(--ink)] bg-[var(--panel-alt)] px-3 py-2">
+              <div key={comp} className="swiss-tile rounded-md border-2 border-[var(--ink)] bg-[var(--panel-alt)] px-3 py-2">
                 {comp}
               </div>
             ))}
@@ -175,7 +175,7 @@ export default function ImmersionPage() {
             ].map((place) => (
               <span
                 key={place}
-                className="rounded-full border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-1 text-xs font-extrabold text-slate-950"
+                className="swiss-tile rounded-full border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-1 text-xs font-extrabold text-slate-950"
               >
                 {place}
               </span>

@@ -151,7 +151,7 @@ export default function CirclesPage() {
             ["02 • Operations Mastery", "Supply chain, product execution, and early-stage startup ops."],
             ["03 • Valuation & Finance", "Financial modeling, unit economics, and investor pitch math."],
           ].map(([title, desc]) => (
-            <div key={title} className="rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
+            <div key={title} className="swiss-tile rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
               <div className="font-display text-base font-extrabold">{title}</div>
               <p className="mt-1 text-xs font-medium text-[var(--muted)]">{desc}</p>
             </div>
