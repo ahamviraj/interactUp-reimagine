@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useApp } from "@/components/ThemeProvider";
+import { PaperPlaneButton } from "@/components/PaperPlaneButton";
 
 export default function PartnersPage() {
   const { openModal } = useApp();
@@ -37,12 +38,12 @@ export default function PartnersPage() {
       <section className="swiss-card rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-xl font-extrabold">Partnership Formats</h2>
-          <button
+          <PaperPlaneButton
+            label="Request Partner Brief"
+            sentLabel="Opening..."
             onClick={() => openModal("partner")}
-            className="swiss-btn rounded-md bg-[var(--emerald)] px-4 py-2 text-xs font-extrabold text-slate-950"
-          >
-            Request Partner Brief
-          </button>
+            className="bg-[var(--emerald)] text-slate-950"
+          />
         </div>
 
         <div className="mt-4 overflow-x-auto">

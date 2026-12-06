@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { calculateImmersionBudget } from "@/lib/interactup-logic";
 import { useApp } from "@/components/ThemeProvider";
+import { PaperPlaneButton } from "@/components/PaperPlaneButton";
 
 export default function ImmersionPage() {
   const { openModal } = useApp();
@@ -120,12 +121,12 @@ export default function ImmersionPage() {
               </p>
             </div>
 
-            <button
+            <PaperPlaneButton
+              label="Request University Proposal"
+              sentLabel="Opening..."
               onClick={() => openModal("proposal")}
-              className="swiss-btn w-full rounded-md bg-[var(--ink)] py-2.5 text-sm font-bold text-[var(--bg)]"
-            >
-              Request University Proposal
-            </button>
+              className="w-full bg-[var(--ink)] text-[var(--bg)]"
+            />
           </div>
         </section>
       </div>

@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { GALLERY_ITEMS } from "@/data/interactup";
 import { filterGallery } from "@/lib/interactup-logic";
 import { useApp } from "@/components/ThemeProvider";
+import { PaperPlaneButton } from "@/components/PaperPlaneButton";
 
 export default function LaunchpadPage() {
   const { openModal } = useApp();
@@ -26,12 +27,12 @@ export default function LaunchpadPage() {
             19 real InteractUp showcases, reels, leader talks, speaking battles, and city meetups sourced from interactup.in.
           </p>
         </div>
-        <button
+        <PaperPlaneButton
+          label="Submit Venture Summary"
+          sentLabel="Opening..."
           onClick={() => openModal("pitch")}
-          className="swiss-btn rounded-md bg-[var(--purple)] px-4 py-2.5 text-xs font-bold text-white"
-        >
-          Submit Venture Summary
-        </button>
+          className="bg-[var(--purple)] text-white"
+        />
       </div>
 
       <div className="flex flex-wrap gap-2">

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, X } from "lucide-react";
 import { useApp, type UserSession } from "./ThemeProvider";
+import { PaperPlaneButton } from "./PaperPlaneButton";
 
 const MODAL_COPY = {
   join: {
@@ -220,12 +221,12 @@ export function ActionModal() {
               placeholder="City / Campus / Role (optional)"
               className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3.5 py-2 text-sm font-medium outline-none"
             />
-            <button
+            <PaperPlaneButton
               type="submit"
-              className="swiss-btn w-full rounded-md bg-[var(--purple)] py-2.5 text-sm font-bold text-white"
-            >
-              {copy.cta}
-            </button>
+              label={copy.cta}
+              sentLabel="Sent!"
+              className="w-full bg-[var(--purple)] text-white"
+            />
           </form>
         )}
       </div>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { PEER_RADAR } from "@/data/interactup";
 import { filterPeers, matchCircle } from "@/lib/interactup-logic";
 import { useApp } from "@/components/ThemeProvider";
+import { PaperPlaneButton } from "@/components/PaperPlaneButton";
 
 export default function CirclesPage() {
   const { openModal } = useApp();
@@ -80,12 +81,12 @@ export default function CirclesPage() {
             </div>
             <h3 className="mt-1 font-display text-lg font-extrabold">{match.title}</h3>
             <p className="mt-1 text-xs font-medium text-[var(--muted)]">{match.desc}</p>
-            <button
+            <PaperPlaneButton
+              label="Join Matched Circle"
+              sentLabel="Opening..."
               onClick={() => openModal("join")}
-              className="swiss-btn mt-4 rounded-md bg-[var(--purple)] px-4 py-2 text-xs font-bold text-white"
-            >
-              Join Matched Circle
-            </button>
+              className="mt-4 bg-[var(--purple)] text-white"
+            />
           </div>
         </section>
 

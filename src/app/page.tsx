@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { COMMITTEE_MEMBERS, DIRECTORY_PROGRAMS, type AudienceKey } from "@/data/interactup";
 import { useApp } from "@/components/ThemeProvider";
+import { PaperPlaneButton } from "@/components/PaperPlaneButton";
 
 const AUDIENCE_TABS: { key: AudienceKey; label: string }[] = [
   { key: "all", label: "All Programs" },
@@ -177,12 +178,12 @@ export default function HomePage() {
               National Core Committee
             </h2>
           </div>
-          <button
+          <PaperPlaneButton
+            label="Apply for Campus Chapter"
+            sentLabel="Opening..."
             onClick={() => openModal("join")}
-            className="swiss-btn rounded-md bg-[var(--emerald)] px-4 py-2 text-xs font-extrabold text-slate-950"
-          >
-            Apply for Campus Chapter
-          </button>
+            className="bg-[var(--emerald)] text-slate-950"
+          />
         </div>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-3">
