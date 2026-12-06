@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Template 01 — Kinetic Swiss Poster &amp; Stage | InteractUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f2eb;
+      --ink: #111111;
+      --red: #e63946;
+      --cobalt: #2563eb;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream); color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow-x: hidden;
+    }
+    h1, h2, h3, .display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.03em; }
+
+    /* Swiss Top Bar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 18px 28px; border-bottom: 2px solid var(--ink); background: var(--cream);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .brand { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.04em; text-decoration: none; color: var(--ink); }
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 14px; border: 2px solid var(--ink); border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; background: var(--card); color: var(--ink);
+      cursor: pointer; transition: transform 0.15s, background 0.15s;
+    }
+    .pill:hover, .pill.active { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+    /* Oversized Kinetic Poster Hero */
+    .hero { max-width: 1240px; margin: 0 auto; padding: 48px 24px 36px; position: relative; }
+    .mega-type {
+      font-size: clamp(3.4rem, 11vw, 9.2rem); font-weight: 800; line-height: 0.9;
+      text-transform: uppercase; user-select: none;
+    }
+    .mega-sub {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;
+      margin-top: 22px; padding-top: 20px; border-top: 2px solid var(--ink);
+    }
+
+    /* Tilted Festival Stage-Pass Cards */
+    .passes {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;
+      margin-top: 38px;
+    }
+    .pass {
+      border: 2px solid var(--ink); border-radius: 14px; padding: 24px; color: #fff;
+      box-shadow: 6px 6px 0 var(--ink); cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
+    }
+    .pass:nth-child(1) { background: var(--red); transform: rotate(-1.5deg); }
+    .pass:nth-child(2) { background: var(--cobalt); transform: rotate(1.2deg); }
+    .pass:nth-child(3) { background: var(--ink); transform: rotate(-0.8deg); }
+    .pass:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 10px 10px 0 var(--ink); }
+    .pass-num { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; }
+    .pass h3 { font-size: 1.5rem; margin: 10px 0 8px; }
+
+    /* Marquee Strip */
+    .ticker {
+      border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+      background: var(--ink); color: var(--cream); padding: 12px 0; overflow: hidden; margin-top: 44px;
+    }
+    .ticker-track { display: flex; gap: 36px; width: max-content; animation: tick 18s linear infinite; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Interactive Stage Panel */
+    .stage-wrap { max-width: 1240px; margin: 40px auto 64px; padding: 0 24px; }
+    .stage-box {
+      border: 2px solid var(--ink); border-radius: 16px; background: var(--card);
+      padding: 28px; box-shadow: 8px 8px 0 var(--ink);
+    }
+    .wave { display: flex; align-items: center; gap: 6px; height: 84px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cream); margin: 18px 0; }
+    .bar { width: 7px; height: 16px; background: var(--red); border-radius: 3px; transition: height 0.12s; }
+    .btn-chunky {
+      padding: 11px 20px; border: 2px solid var(--ink); border-radius: 8px; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer; background: var(--ink); color: var(--cream);
+      box-shadow: 3px 3px 0 var(--red); transition: transform 0.15s;
+    }
+    .btn-chunky:hover { transform: translate(-1px, -1px); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">INTERACTUP / 01</a>
+    <div class="nav-pills">
+      <button class="pill active" onclick="openStage('booth', this)">01 Speak Booth</button>
+      <button class="pill" onclick="openStage('immersion', this)">02 Delhi Immersion</button>
+      <button class="pill" onclick="openStage('partners', this)">03 Brand Partners</button>
+      <a href="index.html" class="pill" style="text-decoration:none;">← All 3 Templates</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="mega-type">INTERACT<span style="color:var(--red);">UP</span><br/>YOUTH STAGE</div>
+    <div class="mega-sub">
+      <p style="max-width:520px;font-size:1.05rem;font-weight:500;">
+        A national youth NGO turning stage fear into public confidence across 45+ Indian campuses. 100% free for student builders.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-chunky" onclick="openStage('booth')">Launch 30s Speak Booth</button>
+      </div>
+    </div>
+
+    <div class="passes">
+      <div class="pass" onclick="openStage('booth')">
+        <div class="pass-num">PASS 01 • STUDENTS</div>
+        <h3>30s Speak Booth</h3>
+        <p style="font-size:0.9rem;opacity:0.92;">Practice impromptu speaking with real-time waveform pacing and zero-ego peer rounds.</p>
+      </div>
+      <div class="pass" onclick="openStage('partners')">
+        <div class="pass-num">PASS 02 • NETWORK</div>
+        <h3>45+ Campuses</h3>
+        <p style="font-size:0.9rem;opacity:0.92;">5,000+ builders, 120+ national showcases, and brand-sponsored campus case tracks.</p>
+      </div>
+      <div class="pass" onclick="openStage('immersion')">
+        <div class="pass-num">PASS 03 • COLLEGES</div>
+        <h3>Delhi Immersion</h3>
+        <p style="font-size:0.9rem;opacity:0.92;">2–7 day applied market simulations in Delhi starting at ₹3,000/student/day.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>5,000+ STUDENT BUILDERS</span><span>✦</span>
+      <span>120+ NATIONAL SHOWCASES</span><span>✦</span>
+      <span>45+ CAMPUS CHAPTERS</span><span>✦</span>
+      <span>DELHI UNIVERSITY IMMERSION</span><span>✦</span>
+      <span>100% FREE ACCESS</span><span>✦</span>
+      <span>5,000+ STUDENT BUILDERS</span><span>✦</span>
+      <span>120+ NATIONAL SHOWCASES</span><span>✦</span>
+      <span>45+ CAMPUS CHAPTERS</span><span>✦</span>
+    </div>
+  </div>
+
+  <section class="stage-wrap">
+    <div class="stage-box" id="stageBooth">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2>STAGE 01 // 30-SECOND SPEAK BOOTH</h2>
+        <span id="clock" style="font-weight:800;font-size:1.1rem;color:var(--red);">00:30</span>
+      </div>
+      <p style="margin-top:8px;font-weight:500;">Prompt: "Pitch one bold idea to transform your college campus in 30 seconds."</p>
+      <div class="wave" id="wave"></div>
+      <button class="btn-chunky" id="runBtn" onclick="toggleBooth()">Start 30s Demo Drill</button>
+    </div>
+
+    <div class="stage-box" id="stageImmersion" style="display:none;">
+      <h2>STAGE 02 // DELHI IMMERSION ESTIMATOR</h2>
+      <p style="margin-top:8px;">Adjust cohort size and duration (₹3,000 / student / day):</p>
+      <div style="margin:18px 0;">
+        <label style="font-weight:700;">Students: <span id="sVal">40</span></label>
+        <input type="range" min="20" max="150" step="5" value="40" id="sRange" oninput="calc()" style="width:100%;margin:8px 0 16px;accent-color:var(--cobalt);" />
+        <label style="font-weight:700;">Days: <span id="dVal">4</span></label>
+        <input type="range" min="2" max="7" step="1" value="4" id="dRange" oninput="calc()" style="width:100%;margin:8px 0;accent-color:var(--cobalt);" />
+      </div>
+      <div style="font-size:2rem;font-weight:800;color:var(--cobalt);" id="tot">₹4,80,000</div>
+    </div>
+
+    <div class="stage-box" id="stagePartners" style="display:none;">
+      <h2>STAGE 03 // BRANDS &amp; CSR PARTNERS</h2>
+      <p style="margin-top:8px;max-width:640px;">Sponsor national campus case tracks, judge Startup Launchpad demo days, and connect directly with 5,000+ student builders across India.</p>
+      <button class="btn-chunky" style="margin-top:16px;" onclick="alert('Partner Media Kit requested!')">Request Partner Media Kit</button>
+    </div>
+  </section>
+
+  <script>
+    const w = document.getElementById('wave');
+    for (let i=0; i<28; i++) { const b = document.createElement('div'); b.className='bar'; w.appendChild(b); }
+    let running=false, iv=null, sec=30;
+    function toggleBooth() {
+      const btn = document.getElementById('runBtn');
+      if (running) { clearInterval(iv); running=false; btn.textContent='Start 30s Demo Drill'; document.querySelectorAll('.bar').forEach(b=>b.style.height='16px'); return; }
+      running=true; sec=30; btn.textContent='Stop Drill';
+      iv = setInterval(() => {
+        document.querySelectorAll('.bar').forEach(b=>b.style.height=(16+Math.random()*60)+'px');
+        sec = Math.max(0, sec-1);
+        document.getElementById('clock').textContent = '00:' + String(sec).padStart(2,'0');
+        if (sec===0) toggleBooth();
+      }, 220);
+    }
+    function calc() {
+      const s=Number(document.getElementById('sRange').value), d=Number(document.getElementById('dRange').value);
+      document.getElementById('sVal').textContent = s; document.getElementById('dVal').textContent = d;
+      document.getElementById('tot').textContent = '₹' + (s*d*3000).toLocaleString('en-IN');
+    }
+    function openStage(name, btn) {
+      document.getElementById('stageBooth').style.display = name==='booth'?'block':'none';
+      document.getElementById('stageImmersion').style.display = name==='immersion'?'block':'none';
+      document.getElementById('stagePartners').style.display = name==='partners'?'block':'none';
+      if (btn) { document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); btn.classList.add('active'); }
+      document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

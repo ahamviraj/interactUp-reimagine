@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp — Explore 3 Interactive Templates (01, 03, 06)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0e1015; color: #f4f3ef; padding: 48px 24px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 10px; }
+    p.lead { color: #a1a8b5; max-width: 680px; margin-bottom: 34px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .card { background: #161922; border: 1px solid #282d3b; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-4px); border-color: #60a5fa; }
+    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid #282d3b; }
+    .body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+    .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #60a5fa; }
+    .cta { margin-top: 12px; display: inline-block; font-size: 0.88rem; font-weight: 600; color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Explore 3 Interactive InteractUp Templates</h1>
+    <p class="lead">Click any template below to test its live animations, 3D/canvas visuals, Speak Booth, Immersion Budget Estimator, and navigation in your browser.</p>
+    <div class="grid">
+      <a href="01-kinetic-swiss-poster.html" class="card">
+        <img src="../concepts/concept-01-swiss-poster.jpg" alt="Concept 01" />
+        <div class="body">
+          <div>
+            <span class="tag">Template 01 • Kinetic Swiss Poster</span>
+            <h2 style="margin:6px 0;">Kinetic Swiss Poster &amp; Stage</h2>
+            <p style="font-size:0.88rem;color:#a1a8b5;">Oversized display type, magnetic tilted stage-pass cards, Vermilion/Cobalt/Cream contrast, and interactive Speak Booth + Estimator.</p>
+          </div>
+          <span class="cta">Launch Template 01 →</span>
+        </div>
+      </a>
+
+      <a href="03-liquid-webgl-spatial.html" class="card">
+        <img src="../concepts/concept-03-liquid-webgl.jpg" alt="Concept 03" />
+        <div class="body">
+          <div>
+            <span class="tag">Template 03 • Liquid WebGL Studio</span>
+            <h2 style="margin:6px 0;">Liquid WebGL &amp; Spatial Studio</h2>
+            <p style="font-size:0.88rem;color:#a1a8b5;">Deep obsidian canvas with real-time Three.js 3D glass torus-knot sculpture, specular spatial cards, and interactive stage switcher.</p>
+          </div>
+          <span class="cta">Launch Template 03 →</span>
+        </div>
+      </a>
+
+      <a href="06-editorial-india-map.html" class="card">
+        <img src="../concepts/concept-06-editorial-india-map.jpg" alt="Concept 06" />
+        <div class="body">
+          <div>
+            <span class="tag">Template 06 • Editorial India Map</span>
+            <h2 style="margin:6px 0;">Editorial Documentary &amp; India Map</h2>
+            <p style="font-size:0.88rem;color:#a1a8b5;">Forest green, ivory, and terracotta editorial layout with a live clickable India chapter map (Delhi, Bengaluru, Mumbai, Pune, Hyderabad).</p>
+          </div>
+          <span class="cta">Launch Template 06 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

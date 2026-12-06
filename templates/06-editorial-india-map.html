@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Template 06 — Editorial Documentary &amp; India Chapter Map | InteractUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #f7f4ec;
+      --forest: #0e2923;
+      --terracotta: #c85a32;
+      --ink: #121715;
+      --muted: #4b5753;
+      --rule: #dcd6c8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--ivory); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; }
+    .serif { font-family: 'Newsreader', Georgia, serif; letter-spacing: -0.02em; }
+
+    .ed-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 16px 32px; border-bottom: 1px solid var(--rule);
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; text-decoration: none; color: var(--forest); }
+
+    .split { max-width: 1220px; margin: 0 auto; padding: 44px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .aud-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .aud-tab {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule);
+      background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .aud-tab.active { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+
+    .map-stage {
+      background: var(--forest); color: var(--ivory); border-radius: 18px; padding: 26px;
+      position: relative; box-shadow: 0 24px 48px -16px rgba(14, 41, 35, 0.35);
+    }
+    .city-pins { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+    .pin {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(247,244,236,0.25);
+      background: rgba(255,255,255,0.06); color: var(--ivory); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .pin.active { background: var(--terracotta); border-color: var(--terracotta); }
+    .story-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(247,244,236,0.18);
+      border-radius: 12px; padding: 20px;
+    }
+    .btn-forest {
+      display: inline-flex; padding: 11px 22px; border-radius: 6px; background: var(--forest);
+      color: var(--ivory); font-weight: 600; font-size: 0.88rem; text-decoration: none; border: none; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="ed-bar">
+    <a href="index.html" class="brand">INTERACTUP</a>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <span style="font-size:0.82rem;color:var(--muted);">Registered National Youth NGO</span>
+      <a href="index.html" class="btn-forest" style="padding:7px 14px;font-size:0.8rem;">← All 3 Templates</a>
+    </div>
+  </header>
+
+  <main class="split">
+    <div>
+      <div class="aud-tabs">
+        <button class="aud-tab active" onclick="setAud('students', this)">Students</button>
+        <button class="aud-tab" onclick="setAud('colleges', this)">Colleges</button>
+        <button class="aud-tab" onclick="setAud('partners', this)">Partners</button>
+        <button class="aud-tab" onclick="setAud('founders', this)">Founders</button>
+      </div>
+
+      <h1 class="serif" id="edH1" style="font-size:clamp(2.5rem,4.8vw,3.8rem);line-height:1.06;font-weight:400;">
+        Across 45+ campuses, young builders find <em>their voice.</em>
+      </h1>
+      <p id="edP" style="margin-top:16px;color:var(--muted);font-size:1.02rem;max-width:520px;">
+        Click any Indian chapter city on the map to explore live speaking rounds, Delhi Immersion cohorts, and Connect Circle meetups.
+      </p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-forest" onclick="alert('Chapter onboarding opened!')">Join Your City Chapter</button>
+      </div>
+    </div>
+
+    <div class="map-stage">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.75;">INDIA CHAPTER ATLAS</span>
+        <span style="font-size:0.78rem;color:#6ee7b7;">● 5,000+ MEMBERS</span>
+      </div>
+
+      <div class="city-pins">
+        <button class="pin active" onclick="pickCity('delhi', this)">Delhi NCR</button>
+        <button class="pin" onclick="pickCity('bengaluru', this)">Bengaluru</button>
+        <button class="pin" onclick="pickCity('mumbai', this)">Mumbai</button>
+        <button class="pin" onclick="pickCity('pune', this)">Pune</button>
+        <button class="pin" onclick="pickCity('hyderabad', this)">Hyderabad</button>
+      </div>
+
+      <!-- Stylized SVG India Chapter Constellation -->
+      <svg viewBox="0 0 360 220" style="width:100%;height:190px;display:block;margin-bottom:14px;">
+        <path d="M165,20 L210,55 L270,95 L230,145 L180,205 L135,165 L95,105 L125,55 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(247,244,236,0.28)" stroke-width="1.5"/>
+        <line x1="165" y1="60" x2="175" y2="175" stroke="rgba(200,90,50,0.5)" stroke-dasharray="4 4"/>
+        <line x1="165" y1="60" x2="120" y2="130" stroke="rgba(200,90,50,0.5)" stroke-dasharray="4 4"/>
+        <circle cx="165" cy="60" r="6" fill="#c85a32"/><text x="176" y="64" fill="#f7f4ec" font-size="11">Delhi</text>
+        <circle cx="120" cy="130" r="5" fill="#6ee7b7"/><text x="82" y="148" fill="#f7f4ec" font-size="11">Mumbai</text>
+        <circle cx="138" cy="144" r="4.5" fill="#6ee7b7"/><text x="148" y="148" fill="#f7f4ec" font-size="10">Pune</text>
+        <circle cx="175" cy="175" r="6" fill="#c85a32"/><text x="186" y="179" fill="#f7f4ec" font-size="11">Bengaluru</text>
+        <circle cx="185" cy="140" r="4.5" fill="#6ee7b7"/><text x="195" y="144" fill="#f7f4ec" font-size="10">Hyderabad</text>
+      </svg>
+
+      <div class="story-card">
+        <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fdba74;" id="cTag">FLAGSHIP HUB • DELHI NCR</div>
+        <h3 class="serif" style="font-size:1.45rem;margin:4px 0;font-weight:400;" id="cTitle">Delhi University Immersion &amp; Market Challenge</h3>
+        <p style="font-size:0.86rem;opacity:0.88;" id="cDesc">Home to 2–7 day applied institutional cohorts (₹3,000/student/day), National Mock Press rooms, and the Startup Demo Day.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const cities = {
+      delhi: ['FLAGSHIP HUB • DELHI NCR', 'Delhi University Immersion & Market Challenge', 'Home to 2–7 day applied institutional cohorts (₹3,000/student/day), National Mock Press rooms, and the Startup Demo Day.'],
+      bengaluru: ['TECH & WELLNESS • BENGALURU', 'Bangalore Connect Circle & Builder Mixers', 'Weekly organic networking mixers, Mind Nutrients casing squads, and founder coffee circles.'],
+      mumbai: ['VENTURE CHAPTER • MUMBAI', 'Startup Launchpad & Co-Founder Matchmaking', 'MVP testing sprints, pitch deck critiques, and cross-campus debate showcases.'],
+      pune: ['CAMPUS CHAPTER • PUNE', 'Fluency Chapters & 30s Speak Booths', 'Peer-led stage confidence sessions and soft-skills casing challenges across Pune colleges.'],
+      hyderabad: ['COMMUNITY CHAPTER • HYDERABAD', 'Weekend Active Showcases & Peer Circles', 'Inter-college speaking battles and collaborative leadership workshops.']
+    };
+    function pickCity(k, btn) {
+      document.querySelectorAll('.pin').forEach(p=>p.classList.remove('active')); btn.classList.add('active');
+      document.getElementById('cTag').textContent = cities[k][0];
+      document.getElementById('cTitle').textContent = cities[k][1];
+      document.getElementById('cDesc').textContent = cities[k][2];
+    }
+    const auds = {
+      students: ['Across 45+ campuses, young builders find <em>their voice.</em>', 'Join 30-second Speak Booths, Fluency Chapters, and Mind Nutrients circles at zero cost.'],
+      colleges: ['Applied field immersion <em>beyond the classroom.</em>', 'Bring your students to Delhi for 2–7 day structured simulations starting at ₹3,000/student/day.'],
+      partners: ['Co-create national youth impact <em>across India.</em>', 'Sponsor campus case tracks and connect with 5,000+ ambitious student builders.'],
+      founders: ['Test your MVP with <em>real peers and mentors.</em>', 'Pitch at Delhi & Bengaluru Demo Days and find your next co-founder.']
+    };
+    function setAud(k, btn) {
+      document.querySelectorAll('.aud-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+      document.getElementById('edH1').innerHTML = auds[k][0];
+      document.getElementById('edP').textContent = auds[k][1];
+    }
+  </script>
+</body>
+</html>

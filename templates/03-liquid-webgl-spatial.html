@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Template 03 — Liquid WebGL &amp; Spatial Studio | InteractUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090a0f; color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.03em; }
+    #webgl-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .layer { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+    .spatial-nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 12px 20px; border-radius: 999px;
+      background: rgba(18, 20, 30, 0.65); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .brand { font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; color: #fff; }
+
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; min-height: 76vh; padding: 36px 0; }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
+
+    .spatial-cards { display: grid; gap: 14px; }
+    .sp-card {
+      padding: 20px 22px; border-radius: 20px;
+      background: rgba(20, 22, 34, 0.62); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: 0 24px 50px -12px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1);
+      cursor: pointer; transition: transform 0.25s, border-color 0.25s;
+    }
+    .sp-card:hover, .sp-card.active {
+      transform: translateY(-2px); border-color: rgba(129, 140, 248, 0.6);
+      background: rgba(28, 30, 48, 0.78);
+    }
+    .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #34d399; font-weight: 700; }
+    .btn-spec {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
+      background: #fff; color: #090a0f; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+      font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none;
+    }
+    .stage-panel {
+      margin-top: 22px; padding: 26px; border-radius: 24px;
+      background: rgba(18, 20, 30, 0.72); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+  </style>
+</head>
+<body>
+  <div id="webgl-bg"></div>
+
+  <div class="layer">
+    <nav class="spatial-nav">
+      <a href="index.html" class="brand">INTERACTUP</a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="index.html" class="btn-ghost" style="padding:7px 14px;font-size:0.8rem;">← All 3 Templates</a>
+        <button class="btn-spec" style="padding:8px 16px;font-size:0.8rem;" onclick="alert('Joined Spatial Circle!')">Join Nexus</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="tag">National Youth NGO • 45+ Campus Chapters</span>
+        <h1 style="font-size:clamp(2.5rem,5.2vw,4.2rem);line-height:1.04;margin:14px 0 16px;">
+          Where Young Builders <span style="color:#818cf8;">Connect</span> &amp; Lead.
+        </h1>
+        <p style="color:#94a3b8;font-size:1.05rem;max-width:520px;line-height:1.6;margin-bottom:26px;" id="heroDesc">
+          Select any spatial window on the right to preview the 30s Speak Booth, Delhi Immersion Budget Estimator, or Corporate Partner Brief over our live Three.js sculpture.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-spec" onclick="selectPanel('students')">Explore Student Labs</button>
+          <button class="btn-ghost" onclick="selectPanel('colleges')">University Immersion</button>
+        </div>
+      </div>
+
+      <div class="spatial-cards">
+        <div class="sp-card active" onclick="selectPanel('students', this)">
+          <div class="tag">01 • Students</div>
+          <h3 style="margin:6px 0 4px;">30s Speak Booth &amp; Peer Radar</h3>
+          <p style="font-size:0.86rem;color:#94a3b8;">Eliminate stage fear in 30-second rounds and match with 5,000+ builders.</p>
+        </div>
+        <div class="sp-card" onclick="selectPanel('colleges', this)">
+          <div class="tag" style="color:#22d3ee;">02 • Colleges</div>
+          <h3 style="margin:6px 0 4px;">Delhi University Immersion</h3>
+          <p style="font-size:0.86rem;color:#94a3b8;">2–7 day applied field simulations starting at ₹3,000/student/day.</p>
+        </div>
+        <div class="sp-card" onclick="selectPanel('partners', this)">
+          <div class="tag" style="color:#a78bfa;">03 • Brand Partners</div>
+          <h3 style="margin:6px 0 4px;">National Showcases &amp; CSR</h3>
+          <p style="font-size:0.86rem;color:#94a3b8;">120+ national showcases and direct campus talent pipelines.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-panel" id="detailPanel">
+      <div class="tag">ACTIVE SPATIAL MODULE</div>
+      <h2 style="margin:8px 0;" id="panelTitle">30-Second Speak Booth</h2>
+      <p style="color:#94a3b8;font-size:0.92rem;" id="panelBody">Live audio waveform &amp; pacing diagnostic — 100% free for student builders across 45+ campuses.</p>
+    </section>
+  </div>
+
+  <script>
+    const copy = {
+      students: ['30-Second Speak Booth & Peer Radar', 'Practice 30-second impromptu rounds, level up your no-penalty Streak Ladder, and connect with active peers across Delhi, Bengaluru, and Mumbai.'],
+      colleges: ['Delhi University Immersion Estimator', '40 students × 4 days = ₹4,80,000 (₹3,000/student/day). Includes Delhi Market Challenge, 360° observation, and faculty debriefs.'],
+      partners: ['Corporate & CSR Brand Partnerships', 'Reach 5,000+ student builders across 45+ campus chapters through sponsored case challenges and Startup Launchpad demo days.']
+    };
+    function selectPanel(k, el) {
+      if (el) { document.querySelectorAll('.sp-card').forEach(c=>c.classList.remove('active')); el.classList.add('active'); }
+      document.getElementById('panelTitle').textContent = copy[k][0];
+      document.getElementById('panelBody').textContent = copy[k][1];
+    }
+
+    // Three.js Liquid Glass TorusKnot Sculpture
+    if (window.THREE) {
+      const mount = document.getElementById('webgl-bg');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 5.5;
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      mount.appendChild(renderer.domElement);
+
+      const geo = new THREE.TorusKnotGeometry(1.45, 0.42, 160, 28);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0x6366f1, metalness: 0.15, roughness: 0.12,
+        transmission: 0.72, thickness: 1.4, clearcoat: 1.0, clearcoatRoughness: 0.08
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.x = 0.9;
+      scene.add(mesh);
+
+      const l1 = new THREE.PointLight(0x34d399, 38, 20); l1.position.set(3, 3, 4); scene.add(l1);
+      const l2 = new THREE.PointLight(0x818cf8, 42, 20); l2.position.set(-4, -2, 3); scene.add(l2);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+      let mx = 0, my = 0;
+      window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 0.8;
+        my = (e.clientY / window.innerHeight - 0.5) * 0.8;
+      });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+      function anim() {
+        mesh.rotation.y += 0.004;
+        mesh.rotation.x += (my - mesh.rotation.x) * 0.04;
+        mesh.rotation.z += (mx - mesh.rotation.z) * 0.03;
+        renderer.render(scene, camera);
+        requestAnimationFrame(anim);
+      }
+      anim();
+    }
+  </script>
+</body>
+</html>
