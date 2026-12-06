@@ -56,7 +56,10 @@ export default function LaunchpadPage() {
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
-          <div key={item.id} className="swiss-card flex flex-col justify-between overflow-hidden rounded-xl">
+          <div
+            key={item.id}
+            className="swiss-card relative flex flex-col justify-between overflow-hidden rounded-xl transition-all duration-200 hover:z-10 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-[10px_10px_0_var(--ink)]"
+          >
             <div>
               <div className="aspect-video w-full border-b-2 border-[var(--ink)] bg-slate-950">
                 {item.mediaType === "video" ? (

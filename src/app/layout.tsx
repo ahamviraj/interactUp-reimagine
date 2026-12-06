@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${ibmPlex.variable}`}>
-      <body className="antialiased">
+      <body suppressHydrationWarning className="antialiased">
         <ThemeProvider>
           <StartupLoader />
           <WorkspaceShell>{children}</WorkspaceShell>

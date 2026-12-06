@@ -43,6 +43,12 @@ h1, h2, h3, h4, .font-display {
   border: 2px solid var(--ink);
   background: var(--panel);
   box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swiss-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 7px 7px 0 var(--ink);
 }
 
 .swiss-btn {
