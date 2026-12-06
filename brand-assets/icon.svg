@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <rect width="256" height="256" rx="44" fill="#0F172A"/>
+  <rect x="6" y="6" width="244" height="244" rx="42" fill="#FAF9F6" stroke="#0F172A" stroke-width="10"/>
   <!-- Dashed Paper Plane Trail -->
-  <path d="M 44 202 Q 84 162 114 142" fill="none" stroke="#10B981" stroke-width="8" stroke-dasharray="12 12" stroke-linecap="round"/>
+  <path d="M 44 202 Q 84 162 114 142" fill="none" stroke="#0F172A" stroke-width="8" stroke-dasharray="12 12" stroke-linecap="round"/>
   <!-- Two-Tone Origami Paper Plane -->
-  <polygon points="48,118 208,54 146,204 114,142" fill="#FAF9F6" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="48,118 208,54 146,204 114,142" fill="#6D28D9" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
   <polygon points="114,142 208,54 146,204" fill="#10B981" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
   <polygon points="114,142 146,204 106,182" fill="#F97316" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
-  <circle cx="204" cy="58" r="10" fill="#6D28D9"/>
 </svg>
