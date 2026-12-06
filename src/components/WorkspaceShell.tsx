@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { Command, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 import { PageTransition } from "./PageTransition";
@@ -69,9 +70,12 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
             {user ? (
               <div className="hidden items-center gap-1.5 sm:flex">
-                <span className="inline-flex items-center gap-1.5 rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-1.5 text-xs font-extrabold text-slate-950">
-                  <User className="h-3.5 w-3.5" /> {user.name} ({user.role})
-                </span>
+                <Link
+                  href="/dashboard"
+                  className="swiss-btn inline-flex items-center gap-1.5 rounded-md bg-[var(--emerald)] px-3 py-1.5 text-xs font-extrabold text-slate-950"
+                >
+                  <User className="h-3.5 w-3.5" /> {user.name} • Workplace
+                </Link>
                 <button
                   onClick={logout}
                   className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
@@ -82,12 +86,20 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
             ) : (
-              <button
-                onClick={() => openModal("login")}
-                className="swiss-btn hidden rounded-md bg-[var(--purple)] px-4 py-1.5 text-xs font-bold text-white sm:inline-flex"
-              >
-                Team / Member Login
-              </button>
+              <div className="hidden items-center gap-1.5 sm:flex">
+                <Link
+                  href="/dashboard"
+                  className="rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] px-3 py-1.5 text-xs font-bold"
+                >
+                  Workplace
+                </Link>
+                <button
+                  onClick={() => openModal("login")}
+                  className="swiss-btn rounded-md bg-[var(--purple)] px-4 py-1.5 text-xs font-bold text-white"
+                >
+                  Team / Member Login
+                </button>
+              </div>
             )}
 
             <button
@@ -141,7 +153,13 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         <PageTransition>{children}</PageTransition>
       </main>
 
-      <footer className="border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-6 text-xs sm:px-6">
+      <motion.footer
+        initial={{ opacity: 0, y: 16, rotate: 0.35 }}
+        whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-6 text-xs sm:px-6"
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <div className="font-display text-sm font-extrabold">
             INTERACT<span className="text-[var(--purple)]">UP</span> — REGISTERED NATIONAL YOUTH NGO
@@ -149,6 +167,9 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           <div className="flex flex-wrap items-center gap-4 font-semibold">
             <span>5,000+ Student Builders</span>
             <span>45+ Campus Chapters</span>
+            <Link href="/dashboard" className="underline">
+              Workplace
+            </Link>
             <a
               href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
               target="_blank"
@@ -159,7 +180,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </a>
           </div>
         </div>
-      </footer>
+      </motion.footer>
     </div>
   );
 }

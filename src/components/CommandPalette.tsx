@@ -13,6 +13,7 @@ const COMMANDS = [
   { label: "05 • Brands, Companies & CSR Brief", tag: "Partners", href: "/partners" },
   { label: "06 • Startup Launchpad & Event Archive", tag: "Founders", href: "/launchpad" },
   { label: "07 • National Impact & Announcements", tag: "Updates", href: "/updates" },
+  { label: "08 • Member Signing Dashboard & Workplace", tag: "Workplace", href: "/dashboard" },
 ];
 
 export function CommandPalette() {
