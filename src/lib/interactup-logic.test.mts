@@ -5,6 +5,7 @@ import {
   matchCircle,
   filterPeers,
   filterGallery,
+  type GalleryItem,
 } from "./interactup-logic.ts";
 
 test("calculateImmersionBudget multiplies students * days * 3000 and clamps bounds", () => {
@@ -28,11 +29,11 @@ test("filterPeers filters by track or returns all", () => {
   assert.equal(filterPeers(sample, "Speaking").length, 1);
 });
 
-test("filterGallery filters by category or returns all", () => {
-  const items = [
-    { id: 1, cat: "meetups", status: "LIVE", badge: "Chapter", title: "BLR", desc: "Meetup" },
-    { id: 2, cat: "debates", status: "ARCHIVE", badge: "Debate", title: "Press", desc: "Debate" },
+test("filterGallery filters by category including reels or returns all", () => {
+  const items: GalleryItem[] = [
+    { id: 1, cat: "reels", status: "VIDEO", badge: "Reels & Clips", title: "JAM 2.0", desc: "Reel", mediaType: "video", mediaUrl: "https://www.interactup.in/assets/gallery/jam_reel_1.mp4" },
+    { id: 2, cat: "debates", status: "PHOTO", badge: "Debates & Battles", title: "Turncoat", desc: "Debate", mediaType: "image", mediaUrl: "https://www.interactup.in/assets/gallery/turncoat.png" },
   ];
   assert.equal(filterGallery(items, "all").length, 2);
-  assert.equal(filterGallery(items, "debates").length, 1);
+  assert.equal(filterGallery(items, "reels").length, 1);
 });

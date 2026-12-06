@@ -8,11 +8,13 @@ export interface PeerProfile {
 
 export interface GalleryItem {
   id: number;
-  cat: string;
+  cat: "reels" | "talks" | "debates" | "meetups";
   status: string;
   badge: string;
   title: string;
   desc: string;
+  mediaType: "image" | "video";
+  mediaUrl: string;
 }
 
 export function calculateImmersionBudget(students: number, days: number): number {

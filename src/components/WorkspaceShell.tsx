@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Command, Menu, Moon, Sun, X } from "lucide-react";
+import { Command, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 
 const NAV_LINKS = [
@@ -17,12 +17,11 @@ const NAV_LINKS = [
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { theme, toggleTheme, setCmdOpen, openModal } = useApp();
+  const { theme, toggleTheme, setCmdOpen, openModal, user, logout } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col justify-between">
-      {/* Swiss Top Bar */}
       <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--bg)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
@@ -66,12 +65,28 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            <button
-              onClick={() => openModal("join")}
-              className="swiss-btn hidden rounded-md bg-[var(--purple)] px-4 py-1.5 text-xs font-bold text-white sm:inline-flex"
-            >
-              Join Circle
-            </button>
+            {user ? (
+              <div className="hidden items-center gap-1.5 sm:flex">
+                <span className="inline-flex items-center gap-1.5 rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-1.5 text-xs font-extrabold text-slate-950">
+                  <User className="h-3.5 w-3.5" /> {user.name} ({user.role})
+                </span>
+                <button
+                  onClick={logout}
+                  className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+                  aria-label="Sign Out"
+                  title="Sign Out"
+                >
+                  <LogOut className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => openModal("login")}
+                className="swiss-btn hidden rounded-md bg-[var(--purple)] px-4 py-1.5 text-xs font-bold text-white sm:inline-flex"
+              >
+                Team / Member Login
+              </button>
+            )}
 
             <button
               onClick={() => setMobileOpen((v) => !v)}
@@ -95,15 +110,27 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 {link.label}
               </Link>
             ))}
-            <button
-              onClick={() => {
-                setMobileOpen(false);
-                openModal("join");
-              }}
-              className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--purple)] px-3 py-2 text-xs font-bold text-white"
-            >
-              Join Circle
-            </button>
+            {user ? (
+              <button
+                onClick={() => {
+                  logout();
+                  setMobileOpen(false);
+                }}
+                className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-2 text-xs font-extrabold text-slate-950"
+              >
+                Signed in as {user.name} — Sign Out
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  openModal("login");
+                }}
+                className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--purple)] px-3 py-2 text-xs font-bold text-white"
+              >
+                Team / Member Login
+              </button>
+            )}
           </nav>
         )}
       </header>
