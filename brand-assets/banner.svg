@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#F5F2EB"/>
+  <!-- Architectural Swiss Grid -->
+  <line x1="0" y1="180" x2="1280" y2="180" stroke="#111111" stroke-width="2" opacity="0.15"/>
+  <line x1="0" y1="540" x2="1280" y2="540" stroke="#111111" stroke-width="2" opacity="0.15"/>
+  <line x1="640" y1="0" x2="640" y2="720" stroke="#111111" stroke-width="2" opacity="0.15"/>
+  <!-- Right Geometric Stage Composition -->
+  <g transform="translate(720, 90) rotate(-3)">
+    <rect x="10" y="10" width="440" height="240" rx="16" fill="#111111"/>
+    <rect width="440" height="240" rx="16" fill="#E63946" stroke="#111111" stroke-width="4"/>
+    <circle cx="360" cy="80" r="36" fill="#F5F2EB"/>
+    <rect x="36" y="42" width="140" height="22" fill="#111111"/>
+  </g>
+  <g transform="translate(770, 290) rotate(2.5)">
+    <rect x="10" y="10" width="420" height="240" rx="16" fill="#111111"/>
+    <rect width="420" height="240" rx="16" fill="#2563EB" stroke="#111111" stroke-width="4"/>
+    <rect x="36" y="160" width="220" height="24" fill="#F5F2EB"/>
+  </g>
+</svg>

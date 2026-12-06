@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <rect width="640" height="160" fill="#F5F2EB"/>
+  <!-- Swiss Speech-Stage Emblem -->
+  <rect x="24" y="24" width="112" height="112" rx="14" fill="#111111"/>
+  <path d="M46 52 H114 V94 H78 L54 114 V94 H46 Z" fill="#F5F2EB"/>
+  <circle cx="96" cy="73" r="11" fill="#E63946"/>
+  <rect x="56" y="67" width="22" height="12" fill="#2563EB"/>
+  <!-- Wordmark -->
+  <text x="158" y="96" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="60" letter-spacing="-2" fill="#111111">INTERACT<tspan fill="#E63946">UP</tspan></text>
+  <text x="160" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="4" fill="#111111">YOUTH STAGE • 45+ CAMPUSES</text>
+</svg>

@@ -1,12 +1,12 @@
 ---
 name: human-craft-editorial
-description: Human-crafted, production-grade UI/UX standards for InteractUp Reimagined, aligned with unslop-visual and unslop-copy.
+description: Kinetic Swiss Poster UI/UX craft standards for InteractUp Reimagined, aligned with unslop-visual and unslop-copy.
 ---
 
-# Human-Crafted Production UI Standards
+# Kinetic Swiss Poster Craft Standards
 
-1. **Concrete Utility Over Marketing Chrome:** Put real interactive tools (Speak Booth, Peer Radar, Cohort Budget Estimator, Partner Brief) front and center rather than burying them beneath tall hero banners.
-2. **No Emoji Chrome:** Use crisp monochrome SVG icons (`1.5px` stroke) or plain text labels instead of emojis in navigation, buttons, and headings.
-3. **Cohesive Typography:** Choose one distinctive grotesk family (e.g., `Bricolage Grotesque` + `IBM Plex Sans`) rather than the cliché serif-display + Inter + JetBrains Mono combo.
-4. **Restrained Color Discipline:** High-contrast ink on solid paper/charcoal surfaces with sharp `1px` borders—no blurred rainbow orbs, no gradient text on H1s, and no frosted glass overload.
-5. **Accessible & Responsive:** Every view must pass `375px` mobile and `1440px` desktop checks with WCAG AA contrast in both light and dark modes.
+1. **Bold Modernist Hierarchy:** Use oversized `Bricolage Grotesque` headlines, crisp `2px` borders, and Vermilion Red / Electric Cobalt / Ink Black stage-pass accents.
+2. **Tactile Motion Without Slop:** Use tilted festival pass cards that level on hover, a clean marquee ticker, and direct interactive stages—never blurred rainbow orbs or `background-clip: text` gradients.
+3. **No Emoji Chrome:** Use crisp monochrome SVG icons (`1.8px` stroke) or numeric indices (`01`, `02`, `03`).
+4. **Grounded Copy:** Follow `unslop-copy`—plain, energetic youth organizer language with zero AI buzzwords.
+5. **Accessible & Responsive:** Maintain WCAG AA contrast and zero horizontal overflow at `375px` and `1440px` in both Light (Warm Cream) and Dark (Inverted Ink) modes.
