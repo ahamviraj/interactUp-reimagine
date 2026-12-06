@@ -17,24 +17,23 @@ export default function CirclesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-          Circle Matchmaker &amp; Peer Directory
-        </div>
-        <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">
-          Find Your Circle &amp; Active Peers
+        <span className="rounded border-2 border-[var(--ink)] bg-[var(--emerald)] px-2.5 py-0.5 text-xs font-extrabold uppercase text-slate-950">
+          STAGE 03 • COMMUNITY CIRCLES
+        </span>
+        <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
+          Circle Matchmaker &amp; Active Peers
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
+        <p className="mt-2 max-w-2xl text-sm font-medium text-[var(--muted)] sm:text-base">
           Match with a weekly speaking, casing, or founder circle and connect directly with active members across Indian chapters.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Matchmaker */}
-        <section className="rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-6">
-          <h2 className="font-display text-lg font-bold">Circle Matchmaker</h2>
+        <section className="swiss-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-extrabold">Circle Matchmaker</h2>
 
           <div className="mt-4">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
               1. Profile
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -42,10 +41,10 @@ export default function CirclesPage() {
                 <button
                   key={p}
                   onClick={() => setProfile(p)}
-                  className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
+                  className={`rounded-md border-2 border-[var(--ink)] px-3 py-1.5 text-xs font-bold ${
                     profile === p
-                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
-                      : "border-[var(--rule)] bg-[var(--panel)] text-[var(--muted)]"
+                      ? "bg-[var(--ink)] text-[var(--bg)]"
+                      : "bg-[var(--panel)] text-[var(--ink)]"
                   }`}
                 >
                   {p}
@@ -55,7 +54,7 @@ export default function CirclesPage() {
           </div>
 
           <div className="mt-5">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
               2. Primary Goal
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -63,10 +62,10 @@ export default function CirclesPage() {
                 <button
                   key={g}
                   onClick={() => setGoal(g)}
-                  className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
+                  className={`rounded-md border-2 border-[var(--ink)] px-3 py-1.5 text-xs font-bold ${
                     goal === g
-                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
-                      : "border-[var(--rule)] bg-[var(--panel)] text-[var(--muted)]"
+                      ? "bg-[var(--ink)] text-[var(--bg)]"
+                      : "bg-[var(--panel)] text-[var(--ink)]"
                   }`}
                 >
                   {g}
@@ -75,34 +74,31 @@ export default function CirclesPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-md border border-[var(--rule)] bg-[var(--panel-alt)] p-4">
-            <div className="text-xs font-semibold uppercase text-[var(--emerald)]">
+          <div className="mt-6 rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] p-4">
+            <div className="text-xs font-extrabold uppercase text-[var(--purple)]">
               Matched for {profile}
             </div>
-            <h3 className="mt-1 font-display text-base font-bold">{match.title}</h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">{match.desc}</p>
+            <h3 className="mt-1 font-display text-lg font-extrabold">{match.title}</h3>
+            <p className="mt-1 text-xs font-medium text-[var(--muted)]">{match.desc}</p>
             <button
               onClick={() => openModal("join")}
-              className="mt-4 rounded-md bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-[var(--bg)] hover:opacity-90"
+              className="swiss-btn mt-4 rounded-md bg-[var(--purple)] px-4 py-2 text-xs font-bold text-white"
             >
               Join Matched Circle
             </button>
           </div>
         </section>
 
-        {/* Live Peer Radar */}
-        <section className="rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-6">
+        <section className="swiss-card rounded-2xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold">Active Peers Online</h2>
+            <h2 className="font-display text-xl font-extrabold">Active Peers Online</h2>
             <div className="flex flex-wrap gap-1.5">
               {["All", "Speaking", "Strategy", "Startup"].map((t) => (
                 <button
                   key={t}
                   onClick={() => setFilter(t)}
-                  className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${
-                    filter === t
-                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
-                      : "border-[var(--rule)] text-[var(--muted)]"
+                  className={`rounded-md border-2 border-[var(--ink)] px-2.5 py-1 text-xs font-bold ${
+                    filter === t ? "bg-[var(--ink)] text-[var(--bg)]" : "bg-[var(--panel)]"
                   }`}
                 >
                   {t}
@@ -111,18 +107,18 @@ export default function CirclesPage() {
             </div>
           </div>
 
-          <div className="mt-4 divide-y divide-[var(--rule)]">
+          <div className="mt-4 divide-y-2 divide-[var(--ink)]/20">
             {peers.map((peer) => (
               <div key={peer.name} className="flex items-center justify-between gap-3 py-3.5">
                 <div>
-                  <div className="text-sm font-semibold">
-                    {peer.name} <span className="font-normal text-[var(--muted)]">/ {peer.chapter}</span>
+                  <div className="text-sm font-bold">
+                    {peer.name} <span className="font-medium text-[var(--muted)]">/ {peer.chapter}</span>
                   </div>
                   <div className="text-xs text-[var(--muted)]">{peer.activity}</div>
                 </div>
                 <button
                   onClick={() => openModal("join")}
-                  className="rounded-md border border-[var(--rule)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ink)]"
+                  className="swiss-btn rounded-md bg-[var(--panel)] px-3 py-1.5 text-xs font-bold"
                 >
                   Connect
                 </button>

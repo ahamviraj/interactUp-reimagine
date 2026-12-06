@@ -1,29 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f5f1;
+  --bg: #faf9f6;
   --panel: #ffffff;
-  --panel-alt: #eeece6;
-  --ink: #121417;
-  --muted: #555b66;
-  --subtle: #787f8f;
-  --rule: #dcd9d0;
-  --accent: #1d4ed8;
-  --emerald: #0f766e;
-  --terracotta: #c85a32;
+  --panel-alt: #f1efe9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --purple: #6d28d9;
+  --emerald: #10b981;
+  --orange: #f97316;
 }
 
 [data-theme="dark"] {
-  --bg: #101216;
-  --panel: #171a20;
-  --panel-alt: #1f232b;
-  --ink: #f1f0ec;
-  --muted: #9da4b0;
-  --subtle: #7c8496;
-  --rule: #2a2f3a;
-  --accent: #60a5fa;
-  --emerald: #2dd4bf;
-  --terracotta: #e07a52;
+  --bg: #0f172a;
+  --panel: #182235;
+  --panel-alt: #1e293b;
+  --ink: #faf9f6;
+  --muted: #cbd5e1;
+  --purple: #8b5cf6;
+  --emerald: #34d399;
+  --orange: #fb923c;
 }
 
 html {
@@ -40,5 +36,37 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+}
+
+.swiss-card {
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.swiss-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.swiss-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+@keyframes swissTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-swiss-ticker {
+  animation: swissTicker 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-swiss-ticker {
+    animation: none;
+  }
 }

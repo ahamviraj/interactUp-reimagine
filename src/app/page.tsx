@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { COMMITTEE_MEMBERS, DIRECTORY_PROGRAMS, type AudienceKey } from "@/data/interactup";
 import { useApp } from "@/components/ThemeProvider";
-import { ChapterNetworkCanvas } from "@/components/ChapterNetworkCanvas";
 
 const AUDIENCE_TABS: { key: AudienceKey; label: string }[] = [
   { key: "all", label: "All Programs" },
@@ -23,53 +22,105 @@ export default function HomePage() {
   );
 
   return (
-    <div className="space-y-10">
-      {/* Direct Editorial Workspace Opening */}
-      <section className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-7">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-            Registered National Youth NGO • 14+ Active Initiatives
-          </div>
-          <h1 className="mt-2 font-display text-3xl font-bold leading-[1.1] sm:text-5xl">
-            Weekly speaking rounds, peer casing circles, and Delhi field immersion.
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-[var(--muted)]">
-            InteractUp brings together 5,000+ students across 45+ campus chapters at zero cost, alongside structured immersion cohorts for universities and case tracks for brand partners.
+    <div className="space-y-12">
+      {/* Oversized Kinetic Swiss Poster Hero */}
+      <section>
+        <div className="font-display text-[clamp(3.1rem,9.8vw,7.4rem)] font-extrabold uppercase leading-[0.9] tracking-tighter select-none">
+          INTERACT<span className="text-[var(--purple)]">UP</span>
+          <br />
+          YOUTH STAGE
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t-2 border-[var(--ink)] pt-5">
+          <p className="max-w-xl text-base font-medium text-[var(--muted)] sm:text-lg">
+            A registered national youth NGO turning stage fear into public confidence across 45+ Indian campuses. 100% free for student builders.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/speak-streak"
-              className="rounded-md bg-[var(--ink)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)] hover:opacity-90"
+              className="swiss-btn rounded-md bg-[var(--ink)] px-5 py-2.5 text-sm font-bold text-[var(--bg)]"
             >
-              Open 30s Speak Booth
+              Launch 30s Speak Booth
             </Link>
             <Link
               href="/immersion"
-              className="rounded-md border border-[var(--rule)] bg-[var(--panel)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
+              className="swiss-btn rounded-md bg-[var(--panel)] px-5 py-2.5 text-sm font-bold text-[var(--ink)]"
             >
-              Estimate Immersion Budget
+              Delhi Immersion Estimator
             </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <ChapterNetworkCanvas />
+        {/* Tilted Festival Stage-Pass Cards */}
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <Link
+            href="/speak-streak"
+            className="block rounded-2xl border-2 border-[var(--ink)] bg-[var(--purple)] p-6 text-white shadow-[6px_6px_0_var(--ink)] transition duration-200 md:-rotate-2 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-[10px_10px_0_var(--ink)]"
+          >
+            <div className="text-xs font-extrabold uppercase tracking-widest opacity-85">
+              PASS 01 • STUDENTS
+            </div>
+            <h2 className="mt-2 font-display text-2xl font-extrabold">30s Speak Booth</h2>
+            <p className="mt-2 text-sm opacity-95">
+              Practice impromptu speaking with live waveform pacing and zero-ego peer rounds.
+            </p>
+          </Link>
+
+          <Link
+            href="/partners"
+            className="block rounded-2xl border-2 border-[var(--ink)] bg-[var(--emerald)] p-6 text-slate-950 shadow-[6px_6px_0_var(--ink)] transition duration-200 md:rotate-1 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-[10px_10px_0_var(--ink)]"
+          >
+            <div className="text-xs font-extrabold uppercase tracking-widest opacity-85">
+              PASS 02 • NETWORK
+            </div>
+            <h2 className="mt-2 font-display text-2xl font-extrabold">45+ Campuses</h2>
+            <p className="mt-2 text-sm font-medium opacity-90">
+              5,000+ builders, 120+ national showcases, and brand-sponsored campus case tracks.
+            </p>
+          </Link>
+
+          <Link
+            href="/immersion"
+            className="block rounded-2xl border-2 border-[var(--ink)] bg-[var(--orange)] p-6 text-slate-950 shadow-[6px_6px_0_var(--ink)] transition duration-200 md:-rotate-1 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-[10px_10px_0_var(--ink)]"
+          >
+            <div className="text-xs font-extrabold uppercase tracking-widest opacity-85">
+              PASS 03 • COLLEGES
+            </div>
+            <h2 className="mt-2 font-display text-2xl font-extrabold">Delhi Immersion</h2>
+            <p className="mt-2 text-sm font-medium opacity-90">
+              2–7 day applied market simulations in Delhi starting at ₹3,000/student/day.
+            </p>
+          </Link>
         </div>
       </section>
 
+      {/* Marquee Ticker Strip */}
+      <div className="-mx-4 overflow-hidden border-y-2 border-[var(--ink)] bg-[var(--ink)] py-3 text-[var(--bg)] sm:-mx-6">
+        <div className="animate-swiss-ticker flex w-max gap-8 text-xs font-extrabold uppercase tracking-widest sm:text-sm">
+          <span>5,000+ STUDENT BUILDERS</span><span>✦</span>
+          <span>120+ NATIONAL SHOWCASES</span><span>✦</span>
+          <span>45+ CAMPUS CHAPTERS</span><span>✦</span>
+          <span>DELHI UNIVERSITY IMMERSION</span><span>✦</span>
+          <span>100% FREE ACCESS</span><span>✦</span>
+          <span>5,000+ STUDENT BUILDERS</span><span>✦</span>
+          <span>120+ NATIONAL SHOWCASES</span><span>✦</span>
+          <span>45+ CAMPUS CHAPTERS</span><span>✦</span>
+        </div>
+      </div>
+
       {/* Program Directory Table */}
-      <section className="rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-6">
+      <section className="swiss-card rounded-2xl p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-bold">Program Directory</h2>
+          <h2 className="font-display text-2xl font-extrabold">PROGRAM DIRECTORY</h2>
           <div className="flex flex-wrap gap-1.5">
             {AUDIENCE_TABS.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setFilter(tab.key)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full border-2 px-3.5 py-1 text-xs font-bold transition ${
                   filter === tab.key
                     ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
-                    : "border-[var(--rule)] bg-[var(--panel)] text-[var(--muted)] hover:text-[var(--ink)]"
+                    : "border-[var(--ink)] bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--panel-alt)]"
                 }`}
               >
                 {tab.label}
@@ -78,26 +129,26 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--rule)] text-xs uppercase tracking-wider text-[var(--muted)]">
+              <tr className="border-b-2 border-[var(--ink)] text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
                 <th className="py-3 pr-4">Program</th>
                 <th className="py-3 pr-4">Audience</th>
                 <th className="py-3 pr-4">Format</th>
                 <th className="py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-[var(--ink)]/20">
               {programs.map((item) => (
-                <tr key={item.id} className="border-b border-[var(--rule)] last:border-b-0">
-                  <td className="py-3.5 pr-4 font-semibold">{item.name}</td>
-                  <td className="py-3.5 pr-4 text-[var(--muted)]">{item.audienceLabel}</td>
+                <tr key={item.id}>
+                  <td className="py-3.5 pr-4 font-bold">{item.name}</td>
+                  <td className="py-3.5 pr-4 font-medium text-[var(--muted)]">{item.audienceLabel}</td>
                   <td className="py-3.5 pr-4 text-[var(--muted)]">{item.format}</td>
                   <td className="py-3.5 text-right">
                     <Link
                       href={item.href}
-                      className="inline-block whitespace-nowrap rounded-md border border-[var(--rule)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ink)]"
+                      className="swiss-btn inline-block whitespace-nowrap rounded-md bg-[var(--panel)] px-3 py-1.5 text-xs font-bold"
                     >
                       {item.ctaLabel}
                     </Link>
@@ -110,32 +161,31 @@ export default function HomePage() {
       </section>
 
       {/* National Core Committee */}
-      <section className="border-t border-[var(--rule)] pt-8">
+      <section>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-              Tenure 2026–2027
+            <div className="text-xs font-extrabold uppercase tracking-widest text-[var(--purple)]">
+              TENURE 2026–2027
             </div>
-            <h2 className="mt-1 font-display text-2xl font-bold">National Core Committee</h2>
+            <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
+              National Core Committee
+            </h2>
           </div>
           <button
             onClick={() => openModal("join")}
-            className="rounded-md border border-[var(--rule)] bg-[var(--panel)] px-4 py-2 text-xs font-semibold hover:border-[var(--ink)]"
+            className="swiss-btn rounded-md bg-[var(--emerald)] px-4 py-2 text-xs font-extrabold text-slate-950"
           >
             Apply for Campus Chapter
           </button>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-5 sm:grid-cols-3">
           {COMMITTEE_MEMBERS.map((m) => (
-            <div
-              key={m.name}
-              className="rounded-lg border border-[var(--rule)] bg-[var(--panel)] p-5"
-            >
-              <div className="text-xs font-medium text-[var(--emerald)]">{m.tenure}</div>
-              <div className="mt-1 font-display text-lg font-bold">{m.name}</div>
-              <div className="text-sm font-medium text-[var(--accent)]">{m.role}</div>
-              <p className="mt-2 text-xs text-[var(--muted)]">{m.focus}</p>
+            <div key={m.name} className="swiss-card rounded-xl p-5">
+              <div className="text-xs font-extrabold uppercase text-[var(--emerald)]">{m.tenure}</div>
+              <div className="mt-1 font-display text-xl font-extrabold">{m.name}</div>
+              <div className="text-sm font-bold text-[var(--purple)]">{m.role}</div>
+              <p className="mt-2 text-xs font-medium text-[var(--muted)]">{m.focus}</p>
             </div>
           ))}
         </div>
