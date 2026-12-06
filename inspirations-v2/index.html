@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp — Human-Crafted Editorial Inspirations (v2)</title>
+  <link rel="stylesheet" href="editorial.css" />
+  <script src="editorial.js"></script>
+  <style>
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 32px; }
+    .idx-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+    .idx-card:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="ed-header">
+    <nav class="ed-nav">
+      <a href="index.html" class="ed-brand">INTERACTUP</a>
+      <div class="ed-links">
+        <a href="01-editorial-hero-split.html">01 Hero</a>
+        <a href="02-student-labs-clean.html">02 Student Labs</a>
+        <a href="03-immersion-prospectus.html">03 Immersion</a>
+        <a href="04-partners-annual-report.html">04 Partners</a>
+        <a href="05-launchpad-editorial-archive.html">05 Launchpad</a>
+      </div>
+      <div class="ed-actions">
+        <button class="theme-btn" data-ed-theme onclick="toggleEdTheme()" aria-label="Toggle theme"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">REDESIGN_PLAN.md • Human-Crafted Editorial Edition (v2)</span>
+    <h1 class="font-serif" style="font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.06;margin:14px 0 16px;font-weight:400;">
+      Quiet confidence, <em>editorial clarity,</em><br/>and production-grade craft.
+    </h1>
+    <p style="color:var(--ink-muted);max-width:660px;font-size:1.02rem;">
+      Five standalone layout prototypes built under the <code>human-craft-editorial</code> skill: warm paper &amp; charcoal ink polarity, Newsreader serif display, zero emoji chrome, and structured asymmetric grids.
+    </p>
+
+    <div class="grid-cards">
+      <a href="01-editorial-hero-split.html" class="card idx-card">
+        <div>
+          <span class="eyebrow" style="color:var(--accent);">01 / HOME &amp; NAVIGATION</span>
+          <h2 class="font-serif" style="font-size:1.55rem;margin:8px 0;font-weight:400;">Asymmetric Editorial Hero</h2>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Single-row sticky header, Newsreader serif headline, inline audience tabs, and subtle chapter network canvas.</p>
+        </div>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--accent);">Inspect Layout →</span>
+      </a>
+
+      <a href="02-student-labs-clean.html" class="card idx-card">
+        <div>
+          <span class="eyebrow" style="color:var(--emerald);">02 / STUDENT EXPERIENCE</span>
+          <h2 class="font-serif" style="font-size:1.55rem;margin:8px 0;font-weight:400;">Speak Booth &amp; Peer Radar</h2>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Distraction-free 30s Speak Booth, tabular Streak Ladder, Circle Matchmaker, and working Peer Radar.</p>
+        </div>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--accent);">Inspect Layout →</span>
+      </a>
+
+      <a href="03-immersion-prospectus.html" class="card idx-card">
+        <div>
+          <span class="eyebrow" style="color:var(--terracotta);">03 / UNIVERSITIES &amp; DEANS</span>
+          <h2 class="font-serif" style="font-size:1.55rem;margin:8px 0;font-weight:400;">Delhi Immersion Prospectus</h2>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Magazine-grade curriculum schedule table, 12 competencies, and live Cohort Budget Estimator (₹3,000/day).</p>
+        </div>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--accent);">Inspect Layout →</span>
+      </a>
+
+      <a href="04-partners-annual-report.html" class="card idx-card">
+        <div>
+          <span class="eyebrow" style="color:var(--accent);">04 / COMPANIES &amp; CSR</span>
+          <h2 class="font-serif" style="font-size:1.55rem;margin:8px 0;font-weight:400;">Partners &amp; Impact Report</h2>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Annual-report KPI strip, structured sponsorship comparison table, and institutional partner brief.</p>
+        </div>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--accent);">Inspect Layout →</span>
+      </a>
+
+      <a href="05-launchpad-editorial-archive.html" class="card idx-card">
+        <div>
+          <span class="eyebrow" style="color:var(--emerald);">05 / FOUNDERS &amp; CHAPTERS</span>
+          <h2 class="font-serif" style="font-size:1.55rem;margin:8px 0;font-weight:400;">Startup Launchpad &amp; Archive</h2>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Clean venture intake, filterable event archive, and National Core Committee (Tenure 2026–2027).</p>
+        </div>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--accent);">Inspect Layout →</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

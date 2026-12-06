@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 — Partners &amp; CSR Impact Report | InteractUp v2</title>
+  <link rel="stylesheet" href="editorial.css" />
+  <script src="editorial.js"></script>
+  <style>
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin: 28px 0 36px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--rule); }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--ink-subtle); }
+  </style>
+</head>
+<body>
+  <header class="ed-header">
+    <nav class="ed-nav">
+      <a href="index.html" class="ed-brand">INTERACTUP</a>
+      <div class="ed-links">
+        <a href="01-editorial-hero-split.html">Overview</a>
+        <a href="02-student-labs-clean.html">Student Labs</a>
+        <a href="03-immersion-prospectus.html">Immersion</a>
+        <a href="04-partners-annual-report.html" class="active">Partners</a>
+        <a href="05-launchpad-editorial-archive.html">Launchpad</a>
+      </div>
+      <div class="ed-actions">
+        <button class="theme-btn" data-ed-theme onclick="toggleEdTheme()" aria-label="Toggle theme"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">04 / CORPORATE &amp; CSR PARTNERSHIPS</span>
+    <h1 class="font-serif" style="font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.08;font-weight:400;margin:10px 0 12px;">
+      Measurable youth impact <em>across India.</em>
+    </h1>
+    <p style="color:var(--ink-muted);max-width:660px;">
+      InteractUp is a registered national NGO. We help companies and brands run campus innovation tracks, discover emerging talent, and sponsor inclusive student leadership.
+    </p>
+
+    <div class="kpi-row">
+      <div class="card"><div class="font-mono" style="font-size:2rem;font-weight:500;">5,000+</div><div style="font-size:0.84rem;color:var(--ink-muted);">Active Student Builders</div></div>
+      <div class="card"><div class="font-mono" style="font-size:2rem;font-weight:500;">45+</div><div style="font-size:0.84rem;color:var(--ink-muted);">Campus Chapters</div></div>
+      <div class="card"><div class="font-mono" style="font-size:2rem;font-weight:500;">120+</div><div style="font-size:0.84rem;color:var(--ink-muted);">National Showcases</div></div>
+      <div class="card"><div class="font-mono" style="font-size:2rem;font-weight:500;color:var(--emerald);">Registered</div><div style="font-size:0.84rem;color:var(--ink-muted);">National Youth NGO</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <span class="eyebrow">PARTNERSHIP TIER COMPARISON</span>
+        <button class="btn btn-accent" onclick="alert('Partner Media Kit requested.')">Request Media Kit</button>
+      </div>
+      <table>
+        <thead><tr><th>Tier</th><th>Core Deliverables</th><th>Reach</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Challenge Partner</strong></td><td>Branded campus case or hackathon problem statement + finalist showcase</td><td class="font-mono">45+ Campuses</td></tr>
+          <tr><td><strong>Flagship Summit Partner</strong></td><td>Title attribution on National Showcases &amp; Immersion + talent pipeline + CSR report</td><td class="font-mono">5,000+ Builders</td></tr>
+          <tr><td><strong>Student Perks Partner</strong></td><td>Product credits inside Streak Arena + live Startup Launchpad workshops</td><td class="font-mono">14+ Initiatives</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

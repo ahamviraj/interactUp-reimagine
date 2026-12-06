@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 — Delhi University Immersion Prospectus | InteractUp v2</title>
+  <link rel="stylesheet" href="editorial.css" />
+  <script src="editorial.js"></script>
+  <style>
+    .pros-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; margin-top: 28px; }
+    @media (max-width: 900px) { .pros-grid { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 14px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--ink-subtle); }
+    input[type="range"] { width: 100%; accent-color: var(--terracotta); margin: 8px 0 18px; }
+  </style>
+</head>
+<body>
+  <header class="ed-header">
+    <nav class="ed-nav">
+      <a href="index.html" class="ed-brand">INTERACTUP</a>
+      <div class="ed-links">
+        <a href="01-editorial-hero-split.html">Overview</a>
+        <a href="02-student-labs-clean.html">Student Labs</a>
+        <a href="03-immersion-prospectus.html" class="active">Immersion</a>
+        <a href="04-partners-annual-report.html">Partners</a>
+        <a href="05-launchpad-editorial-archive.html">Launchpad</a>
+      </div>
+      <div class="ed-actions">
+        <button class="theme-btn" data-ed-theme onclick="toggleEdTheme()" aria-label="Toggle theme"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow" style="color:var(--terracotta);">03 / UNIVERSITY &amp; INSTITUTIONAL PROSPECTUS</span>
+    <h1 class="font-serif" style="font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.08;font-weight:400;margin:10px 0 12px;">
+      Delhi Applied <em>Immersion</em> Program
+    </h1>
+    <p style="color:var(--ink-muted);max-width:660px;">
+      Designed for Deans, IQAC coordinators, and Placement Cells. A modular 2–7 day field curriculum combining applied simulations, 360° observation, and cultural immersion.
+    </p>
+
+    <div class="pros-grid">
+      <div class="card">
+        <span class="eyebrow">MODULAR CURRICULUM SCHEDULE</span>
+        <table style="margin-top:12px;">
+          <thead><tr><th>Phase</th><th>Module</th><th>Observed Outcome</th></tr></thead>
+          <tbody>
+            <tr><td class="font-mono">Day 01–02</td><td><strong>Applied Simulation Arenas</strong><br/>AdMack, Business Pitch, Spotlight</td><td>Executive presence, persuasion, structured framing</td></tr>
+            <tr><td class="font-mono">Day 03–04</td><td><strong>Real Delhi Market Challenge</strong><br/>Live field negotiation + 10 mind games</td><td>Adaptability, team dynamics, real-world problem solving</td></tr>
+            <tr><td class="font-mono">Day 05–07</td><td><strong>Cultural &amp; Summit Track</strong><br/>India Gate, Qutub Minar, Lotus Temple</td><td>Cross-cultural leadership &amp; International Youth Summit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">COHORT BUDGET ESTIMATOR</span>
+        <div style="margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;"><span>Cohort Size</span><span class="font-mono" id="sVal">40 students</span></div>
+          <input type="range" min="20" max="150" step="5" value="40" id="sIn" oninput="calc()" />
+
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;"><span>Duration</span><span class="font-mono" id="dVal">4 days</span></div>
+          <input type="range" min="2" max="7" step="1" value="4" id="dIn" oninput="calc()" />
+        </div>
+        <div style="padding:18px;border:1px solid var(--rule);background:var(--surface-alt);border-radius:8px;margin-bottom:16px;">
+          <div class="eyebrow">ESTIMATED TOTAL (₹3,000 / STUDENT / DAY)</div>
+          <div class="font-mono" id="tot" style="font-size:2rem;font-weight:600;margin-top:6px;">₹4,80,000</div>
+        </div>
+        <button class="btn btn-ink" style="width:100%;" onclick="alert('Institutional Proposal Brief prepared.')">Request University Proposal</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function calc() {
+      const s=Number(document.getElementById('sIn').value), d=Number(document.getElementById('dIn').value);
+      document.getElementById('sVal').textContent = s + ' students';
+      document.getElementById('dVal').textContent = d + ' days';
+      document.getElementById('tot').textContent = '₹' + (s*d*3000).toLocaleString('en-IN');
+    }
+  </script>
+</body>
+</html>

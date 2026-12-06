@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 — Student Labs: Speak Booth &amp; Peer Radar | InteractUp v2</title>
+  <link rel="stylesheet" href="editorial.css" />
+  <script src="editorial.js"></script>
+  <style>
+    .asym { display: grid; grid-template-columns: 4fr 8fr; gap: 36px; align-items: start; }
+    @media (max-width: 860px) { .asym { grid-template-columns: 1fr; } }
+    .wave { display: flex; align-items: center; justify-content: center; gap: 5px; height: 92px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface-alt); margin: 18px 0; }
+    .bar { width: 5px; height: 14px; background: var(--ink); border-radius: 2px; transition: height 0.14s ease; }
+    .peer-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .peer-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header class="ed-header">
+    <nav class="ed-nav">
+      <a href="index.html" class="ed-brand">INTERACTUP</a>
+      <div class="ed-links">
+        <a href="01-editorial-hero-split.html">Overview</a>
+        <a href="02-student-labs-clean.html" class="active">Student Labs</a>
+        <a href="03-immersion-prospectus.html">Immersion</a>
+        <a href="04-partners-annual-report.html">Partners</a>
+        <a href="05-launchpad-editorial-archive.html">Launchpad</a>
+      </div>
+      <div class="ed-actions">
+        <button class="theme-btn" data-ed-theme onclick="toggleEdTheme()" aria-label="Toggle theme"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="asym">
+      <div style="position:sticky;top:84px;">
+        <span class="eyebrow">02 / STUDENT PRACTICE LABS</span>
+        <h1 class="font-serif" style="font-size:2.4rem;line-height:1.1;font-weight:400;margin:10px 0 14px;">
+          Practice in private. <em>Speak without fear.</em>
+        </h1>
+        <p style="font-size:0.94rem;color:var(--ink-muted);">
+          Distraction-free speaking drills, no-penalty consistency streaks, and a live peer directory built for real campus builders.
+        </p>
+      </div>
+
+      <div style="display:grid;gap:24px;">
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="eyebrow">01 • 30-SECOND SPEAK BOOTH</span>
+            <span class="font-mono" id="timer" style="font-size:0.9rem;font-weight:600;">00:30</span>
+          </div>
+          <p id="prompt" style="margin-top:12px;font-weight:500;">"What is one problem on your campus you would solve in 48 hours?"</p>
+          <div class="wave" id="wave"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-ink" id="btnRun" onclick="toggleDemo()">Start Demo Session</button>
+            <button class="btn btn-outline" onclick="nextP()">Next Prompt</button>
+          </div>
+          <div id="diag" style="display:none;margin-top:14px;padding:12px 14px;border-left:3px solid var(--emerald);background:var(--surface-alt);font-size:0.88rem;">
+            <strong>Diagnostic:</strong> Steady cadence, clear opening thesis (88/100).
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span class="eyebrow">02 • ACTIVE PEERS ONLINE</span>
+            <span class="font-mono" style="font-size:0.78rem;color:var(--emerald);">4 CHAPTERS LIVE</span>
+          </div>
+          <div class="peer-row">
+            <div><strong>Aarav R.</strong> <span class="font-mono" style="font-size:0.78rem;color:var(--ink-subtle);">/ Delhi</span><div style="font-size:0.84rem;color:var(--ink-muted);">30s Speak Booth • Silver 1</div></div>
+            <button class="btn btn-outline" style="padding:6px 14px;font-size:0.8rem;">Connect</button>
+          </div>
+          <div class="peer-row">
+            <div><strong>Meera K.</strong> <span class="font-mono" style="font-size:0.78rem;color:var(--ink-subtle);">/ Bengaluru</span><div style="font-size:0.84rem;color:var(--ink-muted);">Mind Nutrients (Casing Squad #4)</div></div>
+            <button class="btn btn-outline" style="padding:6px 14px;font-size:0.8rem;">Connect</button>
+          </div>
+          <div class="peer-row">
+            <div><strong>Dev V.</strong> <span class="font-mono" style="font-size:0.78rem;color:var(--ink-subtle);">/ Mumbai</span><div style="font-size:0.84rem;color:var(--ink-muted);">Startup Launchpad • Co-Founder Search</div></div>
+            <button class="btn btn-outline" style="padding:6px 14px;font-size:0.8rem;">Connect</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const w = document.getElementById('wave');
+    for (let i=0; i<28; i++) { const b = document.createElement('div'); b.className='bar'; w.appendChild(b); }
+    const prompts = [
+      '"What is one problem on your campus you would solve in 48 hours?"',
+      '"Explain why peer-led learning outperforms solo preparation."',
+      '"Pitch a campus-wide sustainability initiative in 30 seconds."'
+    ];
+    let pi=0, run=false, iv=null, sec=30;
+    function nextP() { pi=(pi+1)%prompts.length; document.getElementById('prompt').textContent = prompts[pi]; }
+    function toggleDemo() {
+      const btn=document.getElementById('btnRun'), d=document.getElementById('diag');
+      if (run) { clearInterval(iv); run=false; btn.textContent='Start Demo Session'; d.style.display='block'; document.querySelectorAll('.bar').forEach(b=>b.style.height='14px'); return; }
+      run=true; sec=30; d.style.display='none'; btn.textContent='Stop & Score';
+      iv = setInterval(() => {
+        document.querySelectorAll('.bar').forEach(b=>b.style.height=(14+Math.random()*58)+'px');
+        sec = Math.max(0, sec-1);
+        document.getElementById('timer').textContent = '00:'+String(sec).padStart(2,'0');
+        if (sec===0) toggleDemo();
+      }, 240);
+    }
+  </script>
+</body>
+</html>
