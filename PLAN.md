@@ -42,17 +42,13 @@
 
 ---
 
-## 3. Architecture & Feature Roadmap
+## 3. Finalized Design System & Architecture (From Design Grill)
 
-- **Unified Design System:** One cohesive visual identity (finalized via the Design Grill) with seamless light/dark polarity, transparent vector/PNG brand marks, crisp iconography, and zero-overlap responsive layouts.
-- **Persistent Top-Level Navigation:** Clean, audience-aware navigation (e.g., *Explore Circles*, *Immersion (Colleges)*, *Partners & Brands*, *Startup & Events*, *Impact*) + fast command/quick-switch menu.
-- **Interactive Signature Modules:**
-  1. **Immersive Hero & Storytelling:** High-craft interactive visual/3D centerpiece + instant audience switcher (*I'm a Student / College / Brand / Founder*).
-  2. **Live Speak Booth & Confidence Lab:** Working Web Audio waveform (with graceful fallback/demo mode) + prompt generator.
-  3. **Working Circle Matchmaker & Peer Radar:** Fixed peer matching + curated initiative cards.
-  4. **Streak & Impact Simulator:** Interactive rank ladder + shareable achievement card.
-  5. **University Immersion & Budget Calculator:** Native integrated experience (no iframe!) with live per-student/day estimator.
-  6. **Unified Application & Partner Portal:** Clean modal/drawer replacing scattered raw Google Form dead-ends.
+- **Aesthetic Direction:** **Futuristic Cyber-Nexus** — glassmorphism, glowing 3D node networks, and crisp geometric precision.
+- **Dual-Polarity Theme:** **Light-First Frosted Alabaster** default (`#FAF9F6` base, frosted glass panels, deep ink `#0F172A` text) with a seamless **Midnight Cyber-Nexus Dark Mode** toggle (`#07070C` obsidian base, glowing `#6D28D9` Electric Violet, `#06B6D4`/`#10B981` Cyan-Emerald Spark, and `#F97316` Warm Coral accents).
+- **Logo & Icon:** Modernized **"Speech + Nexus Bridge"** mark — clean interlocking speech-bubble and spark-node symbol paired with a bold geometric `INTERACTUP` wordmark (rendered cleanly on transparent/theme-matched surfaces).
+- **Navigation & Layout:** Floating Glass Pill Navbar + Full-Width Storytelling Sections + Sticky Audience Dock (`Student / College / Brand / Founder`) + Instant Audience Switcher in the Hero.
+- **Target Tech Stack (Phase 4):** Next.js (App Router) + Tailwind CSS + Framer Motion + Three.js / Canvas, deployed to Vercel.
 
 ---
 
@@ -61,12 +57,12 @@
 - [x] **Phase 1: Discovery, Audit & Repo Setup**
   - Audited hackathon brief (`MAIN_README.md`, `ROUND_1_TASK.md`) and live site (`https://www.interactup.in/`).
   - Initialized `interactUp-reimagine` GitHub repository and project skills.
-- [ ] **Phase 2: Interactive Design Grill**
-  - Align on color theme, logo redesign, banner/hero direction, UI/UX style, layout, and tech stack.
-- [ ] **Phase 3: Brand Assets & Inspiration Prototypes**
-  - Generate visual brand assets (logo, icon, banner, title graphics).
-  - Build **5–10 standalone inspiration HTML pages** exploring distinct layout/UI concepts for approval before building the main app.
+- [x] **Phase 2: Interactive Design Grill**
+  - Finalized Cyber-Nexus aesthetic, Frosted Alabaster Light / Obsidian Dark polarity, Speech+Nexus logo, 3D Youth Nexus hero, Floating Glass Pill nav, and Next.js + Three.js stack.
+- [ ] **Phase 3: Brand Assets & Inspiration Prototypes** *(In Progress)*
+  - Generate visual brand assets (`brand-assets/logo.png`, `icon.png`, `banner.png`, `title.png`).
+  - Build **8 standalone inspiration HTML pages** (`inspirations/01-*.html` through `08-*.html` + index gallery) for review before building the main app.
 - [ ] **Phase 4: Main Application Build** *(After Phase 3 sign-off)*
-  - Scaffold, build, and polish the full functional website.
+  - Scaffold, build, and polish the full Next.js + Three.js application.
 - [ ] **Phase 5: QA, Deployment & Round 1 Submission**
   - Zero-console-error & responsive/accessibility audit, live deployment, walkthrough video, `.docx` documentation + Tools & AI Disclosure, and Google Drive package.

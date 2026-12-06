@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 — Circle Matchmaker &amp; Peer Radar | InteractUp Reimagined</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="shared.js"></script>
+  <style>
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+    .choice {
+      padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border-glass);
+      background: var(--bg-subtle); color: var(--text-primary); cursor: pointer; font-size: 0.86rem; font-weight: 500;
+    }
+    .choice.selected { border-color: var(--violet); background: rgba(109, 40, 217, 0.16); font-weight: 600; }
+    .peer-list { display: grid; gap: 12px; margin-top: 14px; }
+    .peer-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border-glass);
+    }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--violet), var(--emerald)); flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="nexus-backdrop"></div>
+  <div class="pill-nav-wrap">
+    <nav class="pill-nav">
+      <a href="index.html" class="brand-mark">INTERACTUP</a>
+      <div class="nav-links">
+        <a href="01-cyber-nexus-hero.html">Hero</a>
+        <a href="02-bento-ecosystem-hub.html">Ecosystem</a>
+        <a href="03-speak-booth-streak-lab.html">Speak &amp; Streak</a>
+        <a href="04-circle-matchmaker-peers.html" class="active">Matchmaker</a>
+        <a href="index.html">All 8</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <span class="badge">Fixed Peer Directory &amp; Circle Matchmaker</span>
+    <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Find Your <span class="gradient-text">Circle &amp; Peers</span></h1>
+    <p style="color:var(--text-secondary);max-width:660px;">Replacing scattered Google Forms and the broken <code>coEdPeers</code> directory with an instant 3-step matchmaker + live peer radar.</p>
+
+    <div class="grid-2">
+      <div class="glass-card">
+        <h2>🧭 3-Step Circle Matchmaker</h2>
+        <div style="margin-top:16px;">
+          <label style="font-weight:600;font-size:0.88rem;">1. Your Profile</label>
+          <div class="choice-row" data-group="profile">
+            <button class="choice selected" onclick="pick(this)">Undergraduate</button>
+            <button class="choice" onclick="pick(this)">MBA / Postgrad</button>
+            <button class="choice" onclick="pick(this)">Young Professional</button>
+          </div>
+          <label style="font-weight:600;font-size:0.88rem;">2. Primary Goal</label>
+          <div class="choice-row" data-group="goal">
+            <button class="choice selected" onclick="pick(this)">Public Speaking &amp; Fluency</button>
+            <button class="choice" onclick="pick(this)">Case Solving &amp; Ops</button>
+            <button class="choice" onclick="pick(this)">Startup &amp; Networking</button>
+          </div>
+        </div>
+        <div id="matchResult" style="padding:16px;border-radius:16px;background:var(--bg-subtle);border:1px solid var(--border-glow);">
+          <div style="font-size:0.78rem;text-transform:uppercase;color:var(--emerald);font-weight:700;">Best Match Ready</div>
+          <h3 style="margin:4px 0;">Fluency Chapters + Weekend Showcases</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">Led by Mrs. Shweta Shukla &amp; peer mentors. Unified one-click onboarding.</p>
+          <button class="btn btn-primary" onclick="alert('Unified Onboarding Drawer opened!')">Join Matched Circle →</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>🟢 Active Peers Online Now</h2>
+          <span class="badge" style="color:var(--emerald);">12 Matched</span>
+        </div>
+        <div class="peer-list">
+          <div class="peer-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="avatar">AR</div>
+              <div>
+                <div style="font-weight:600;">Aarav R. • Delhi Chapter</div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Practicing 30s Speak Booth • Silver 1</div>
+              </div>
+            </div>
+            <button class="btn btn-glass" style="padding:7px 12px;font-size:0.8rem;">Connect</button>
+          </div>
+          <div class="peer-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="avatar" style="background:linear-gradient(135deg,var(--cyan),var(--coral));">MK</div>
+              <div>
+                <div style="font-weight:600;">Meera K. • Bangalore Connect</div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Mind Nutrients (Casing Squad #4)</div>
+              </div>
+            </div>
+            <button class="btn btn-glass" style="padding:7px 12px;font-size:0.8rem;">Connect</button>
+          </div>
+          <div class="peer-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="avatar" style="background:linear-gradient(135deg,var(--violet),var(--coral));">DV</div>
+              <div>
+                <div style="font-weight:600;">Dev V. • Mumbai Chapter</div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Startup Launchpad • Looking for Co-Founder</div>
+              </div>
+            </div>
+            <button class="btn btn-glass" style="padding:7px 12px;font-size:0.8rem;">Connect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="audience-dock">
+    <a href="01-cyber-nexus-hero.html" class="dock-item active">🎓 Student</a>
+    <a href="05-university-immersion-estimator.html" class="dock-item">🏛️ College</a>
+    <a href="06-brands-partners-hub.html" class="dock-item">🏢 Brand</a>
+    <a href="07-startup-launchpad-events.html" class="dock-item">🚀 Founder</a>
+  </div>
+
+  <script>
+    function pick(btn) {
+      btn.parentElement.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      const goal = document.querySelector('[data-group="goal"] .selected').textContent;
+      const box = document.getElementById('matchResult');
+      if (goal.includes('Case')) {
+        box.querySelector('h3').textContent = 'Mind Nutrients (Invite-Only 6–7 Peer Circle)';
+        box.querySelector('p').textContent = 'Deep-dive casing, operations, and valuation with peer teaching.';
+      } else if (goal.includes('Startup')) {
+        box.querySelector('h3').textContent = 'Startup Launchpad & Connect Circle';
+        box.querySelector('p').textContent = 'MVP testing, co-founder matchmaking, and city networking mixers.';
+      } else {
+        box.querySelector('h3').textContent = 'Fluency Chapters + Weekend Showcases';
+        box.querySelector('p').textContent = 'Led by Mrs. Shweta Shukla & peer mentors. Unified one-click onboarding.';
+      }
+    }
+  </script>
+</body>
+</html>

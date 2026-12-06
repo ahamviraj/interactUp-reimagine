@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 — Cyber-Nexus 3D Hero | InteractUp Reimagined</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="shared.js"></script>
+  <style>
+    .hero-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 76vh;
+      padding: 24px 0;
+    }
+    @media (max-width: 900px) { .hero-shell { grid-template-columns: 1fr; } }
+    .hero-title { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.06; margin: 16px 0 18px; }
+    .hero-sub { font-size: 1.05rem; color: var(--text-secondary); max-width: 560px; margin-bottom: 24px; }
+    .audience-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .aud-pill {
+      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      border: 1px solid var(--border-glass); background: var(--bg-surface); color: var(--text-secondary);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .aud-pill.active { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; border-color: transparent; }
+    .canvas-stage {
+      position: relative; height: 440px; border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--border-glass); box-shadow: var(--shadow-glass);
+      background: #07070c url('../brand-assets/banner.jpg') center/cover no-repeat;
+    }
+    #nexusCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stage-overlay {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(7, 7, 12, 0.72); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 14px 18px; color: #f8fafc;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; display: inline-block; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="nexus-backdrop"></div>
+  <div class="pill-nav-wrap">
+    <nav class="pill-nav">
+      <a href="index.html" class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="url(#iu1)"/><path d="M10 13C10 10.8 11.8 9 14 9H22C24.2 9 26 10.8 26 13V19C26 21.2 24.2 23 22 23H16L11 27V23H14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="14" r="2.2" fill="#34D399"/><defs><linearGradient id="iu1" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6D28D9"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+        INTERACTUP
+      </a>
+      <div class="nav-links">
+        <a href="01-cyber-nexus-hero.html" class="active">Hero</a>
+        <a href="02-bento-ecosystem-hub.html">Ecosystem</a>
+        <a href="03-speak-booth-streak-lab.html">Speak Booth</a>
+        <a href="05-university-immersion-estimator.html">Immersion</a>
+        <a href="06-brands-partners-hub.html">Partners</a>
+        <a href="index.html">All 8</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
+        <a href="04-circle-matchmaker-peers.html" class="btn btn-primary">Find Your Circle</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section class="hero-shell">
+      <div>
+        <span class="badge">14+ Active Initiatives • National Youth NGO</span>
+        <div style="margin-top:18px;">
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">Tailor this experience — I am a:</div>
+          <div class="audience-pills">
+            <button class="aud-pill active" onclick="setAudience('student', this)">🎓 Student / Builder</button>
+            <button class="aud-pill" onclick="setAudience('college', this)">🏛️ College / Dean</button>
+            <button class="aud-pill" onclick="setAudience('brand', this)">🏢 Brand / Partner</button>
+            <button class="aud-pill" onclick="setAudience('founder', this)">🚀 Founder / Community</button>
+          </div>
+        </div>
+        <h1 class="hero-title" id="heroTitle">Start Before You're <span class="gradient-text">Ready.</span> Lead With Us.</h1>
+        <p class="hero-sub" id="heroSub">Eliminate stage fear, practice impromptu speaking, and build authentic peer bonds across 45+ campus chapters — 100% free, zero-ego, and built for ambitious student builders.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="04-circle-matchmaker-peers.html" class="btn btn-primary" id="heroCta1">Find Your Circle →</a>
+          <a href="03-speak-booth-streak-lab.html" class="btn btn-glass" id="heroCta2">Try 30s Speak Booth</a>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="nexusCanvas"></canvas>
+        <div class="stage-overlay">
+          <div>
+            <div style="font-size:0.8rem;color:#94a3b8;"><span class="pulse-dot"></span>Live Youth Nexus</div>
+            <div style="font-weight:700;font-size:1rem;" id="stageStat">5,000+ Active Student Builders</div>
+          </div>
+          <span class="badge" style="color:#34d399;border-color:rgba(52,211,153,0.4);">120+ Showcases</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="audience-dock">
+    <a href="01-cyber-nexus-hero.html" class="dock-item active">🎓 Student</a>
+    <a href="05-university-immersion-estimator.html" class="dock-item">🏛️ College</a>
+    <a href="06-brands-partners-hub.html" class="dock-item">🏢 Brand</a>
+    <a href="07-startup-launchpad-events.html" class="dock-item">🚀 Founder</a>
+  </div>
+
+  <script>
+    const audiences = {
+      student: {
+        title: `Start Before You're <span class="gradient-text">Ready.</span> Lead With Us.`,
+        sub: `Eliminate stage fear, practice impromptu speaking, and build authentic peer bonds across 45+ campus chapters — 100% free, zero-ego, and built for ambitious student builders.`,
+        cta1: ['Find Your Circle →', '04-circle-matchmaker-peers.html'],
+        cta2: ['Try 30s Speak Booth', '03-speak-booth-streak-lab.html'],
+        stat: '5,000+ Active Student Builders'
+      },
+      college: {
+        title: `Experiential <span class="gradient-text">Immersion</span> For Your Campus.`,
+        sub: `2–7 day applied simulations in Delhi with 360° observation, faculty insights, and real-world market challenges. Transparent cohort pricing starting at ₹3,000/student/day.`,
+        cta1: ['Estimate Cohort Budget →', '05-university-immersion-estimator.html'],
+        cta2: ['View Pedagogy & Schedule', '05-university-immersion-estimator.html'],
+        stat: '45+ Partner Campus Chapters'
+      },
+      brand: {
+        title: `Connect With India's <span class="gradient-text">Next-Gen</span> Builders.`,
+        sub: `Partner with a registered national NGO reaching 5,000+ ambitious students across 120+ national showcases. Sponsor challenges, discover talent, and co-create campus activations.`,
+        cta1: ['Explore Partner Tiers →', '06-brands-partners-hub.html'],
+        cta2: ['View Impact & Media Kit', '06-brands-partners-hub.html'],
+        stat: '120+ National Brand & Youth Showcases'
+      },
+      founder: {
+        title: `Test MVPs. Meet <span class="gradient-text">Co-Founders.</span> Ship Fast.`,
+        sub: `Pitch your venture on the Startup Launchpad, join invite-only Mind Nutrients casing circles, or launch a city chapter in your community.`,
+        cta1: ['Open Startup Launchpad →', '07-startup-launchpad-events.html'],
+        cta2: ['Browse City Chapters', '07-startup-launchpad-events.html'],
+        stat: '14+ Active Innovation Circles'
+      }
+    };
+
+    function setAudience(key, btn) {
+      document.querySelectorAll('.aud-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const d = audiences[key];
+      document.getElementById('heroTitle').innerHTML = d.title;
+      document.getElementById('heroSub').textContent = d.sub;
+      const c1 = document.getElementById('heroCta1'); c1.textContent = d.cta1[0]; c1.href = d.cta1[1];
+      const c2 = document.getElementById('heroCta2'); c2.textContent = d.cta2[0]; c2.href = d.cta2[1];
+      document.getElementById('stageStat').textContent = d.stat;
+    }
+
+    // Lightweight Interactive Cyber-Nexus Node Constellation
+    const canvas = document.getElementById('nexusCanvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+    function resize() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      nodes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 2.5 + 1.5
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.35 * (1 - dist / 110)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = i % 3 === 0 ? '#a78bfa' : (i % 3 === 1 ? '#34d399' : '#fb923c');
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 — Cyber-Nexus Design System Kit | InteractUp Reimagined</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="shared.js"></script>
+  <style>
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0 32px; }
+    .swatch { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-glass); background: var(--bg-surface); }
+    .swatch-color { height: 74px; }
+    .swatch-info { padding: 10px 12px; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="nexus-backdrop"></div>
+  <div class="pill-nav-wrap">
+    <nav class="pill-nav">
+      <a href="index.html" class="brand-mark">INTERACTUP</a>
+      <div class="nav-links">
+        <a href="01-cyber-nexus-hero.html">Hero</a>
+        <a href="07-startup-launchpad-events.html">Startup</a>
+        <a href="08-design-system-kit.html" class="active">Design Kit</a>
+        <a href="index.html">All 8</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon" data-theme-toggle onclick="toggleNexusTheme()">🌙</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <span class="badge">Unified Tokens &amp; Brand Foundation</span>
+    <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0 8px;">Cyber-Nexus <span class="gradient-text">Design System</span></h1>
+    <p style="color:var(--text-secondary);max-width:660px;">Toggle Light/Dark mode in the top pill to verify how Frosted Alabaster and Midnight Obsidian share one unified typography, glass, and color system.</p>
+
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#FAF9F6;"></div><div class="swatch-info"><strong>Frosted Alabaster</strong><br/>#FAF9F6 (Light Base)</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#07070C;"></div><div class="swatch-info"><strong>Midnight Obsidian</strong><br/>#07070C (Dark Base)</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#6D28D9;"></div><div class="swatch-info"><strong>Electric Indigo</strong><br/>#6D28D9 / #8B5CF6</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#06B6D4;"></div><div class="swatch-info"><strong>Cyber Cyan</strong><br/>#06B6D4 / #22D3EE</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#10B981;"></div><div class="swatch-info"><strong>Emerald Spark</strong><br/>#10B981 / #34D399</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F97316;"></div><div class="swatch-info"><strong>Warm Coral</strong><br/>#F97316 / #FB923C</div></div>
+    </div>
+
+    <div class="glass-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+      <div>
+        <h3>Typography</h3>
+        <p style="font-family:'Space Grotesk';font-size:1.7rem;font-weight:700;margin-top:8px;">Space Grotesk Display</p>
+        <p style="color:var(--text-secondary);margin-top:6px;">Inter Body Copy — crisp readability across light alabaster and dark obsidian surfaces with WCAG AA contrast.</p>
+      </div>
+      <div>
+        <h3>Interactive Controls</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button class="btn btn-primary">Primary Gradient CTA</button>
+          <button class="btn btn-glass">Frosted Glass CTA</button>
+          <span class="badge">Status Pill</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="audience-dock">
+    <a href="01-cyber-nexus-hero.html" class="dock-item">🎓 Student</a>
+    <a href="05-university-immersion-estimator.html" class="dock-item">🏛️ College</a>
+    <a href="06-brands-partners-hub.html" class="dock-item">🏢 Brand</a>
+    <a href="07-startup-launchpad-events.html" class="dock-item">🚀 Founder</a>
+  </div>
+</body>
+</html>
