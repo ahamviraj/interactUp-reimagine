@@ -18,8 +18,8 @@ export function AudienceDock() {
   const { audience, setAudience } = useApp();
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 px-3 max-w-full">
-      <div className="glass-strong flex items-center gap-1.5 overflow-x-auto rounded-full p-1.5">
+    <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 px-2 max-w-[calc(100vw-16px)]">
+      <div className="glass-strong flex items-center gap-1 rounded-full p-1 sm:gap-1.5 sm:p-1.5">
         {DOCK_ITEMS.map((item) => {
           const isRouteActive = pathname === item.href || (pathname === "/" && audience === item.key);
           return (
@@ -27,7 +27,7 @@ export function AudienceDock() {
               key={item.key}
               href={pathname === "/" ? "/" : item.href}
               onClick={() => setAudience(item.key)}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs ${
                 isRouteActive
                   ? "bg-gradient-to-r from-[var(--violet)] to-[var(--cyan)] text-white shadow-md"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
