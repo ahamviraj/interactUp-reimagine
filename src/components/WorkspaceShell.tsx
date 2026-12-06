@@ -161,8 +161,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         className="border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-6 text-xs sm:px-6"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-          <div className="font-display text-sm font-extrabold">
-            INTERACT<span className="text-[var(--purple)]">UP</span> — REGISTERED NATIONAL YOUTH NGO
+          <div className="flex items-center gap-3">
+            <img src="/brand/logo.svg" alt="InteractUp Logo" className="h-9 w-auto rounded border-2 border-[var(--ink)]" />
+            <span className="font-display text-xs font-extrabold tracking-wider">
+              REGISTERED NATIONAL YOUTH NGO
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-semibold">
             <span>5,000+ Student Builders</span>

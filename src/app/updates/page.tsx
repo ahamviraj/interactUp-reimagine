@@ -38,16 +38,23 @@ export default function UpdatesImpactPage() {
 
   return (
     <div className="space-y-10">
-      <div>
-        <span className="rounded border-2 border-[var(--ink)] bg-[var(--orange)] px-2.5 py-0.5 text-xs font-extrabold uppercase text-slate-950">
-          STAGE 07 • IMPACT &amp; ANNOUNCEMENTS
-        </span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-          National Impact &amp; Latest Updates
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm font-medium text-[var(--muted)] sm:text-base">
-          Community milestones, May 2026 announcements, our Growth Promise pillars, and active national showcases.
-        </p>
+      <div className="grid items-center gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <span className="rounded border-2 border-[var(--ink)] bg-[var(--orange)] px-2.5 py-0.5 text-xs font-extrabold uppercase text-slate-950">
+            STAGE 07 • IMPACT &amp; ANNOUNCEMENTS
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
+            National Impact &amp; Latest Updates
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm font-medium text-[var(--muted)] sm:text-base">
+            Community milestones, May 2026 announcements, our Growth Promise pillars, and active national showcases.
+          </p>
+        </div>
+        <div className="lg:col-span-5">
+          <div className="swiss-card overflow-hidden rounded-2xl">
+            <img src="/brand/title.svg" alt="InteractUp Youth Stage Title Card" className="block aspect-video w-full object-cover" />
+          </div>
+        </div>
       </div>
 
       {/* Growth Promise Pillars */}

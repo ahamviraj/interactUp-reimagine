@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
-  <rect width="640" height="160" fill="#FAF9F6"/>
-  <!-- Swiss Speech-Stage Emblem in Original InteractUp Colors -->
-  <rect x="28" y="28" width="108" height="108" rx="14" fill="#0F172A"/>
-  <rect x="22" y="22" width="108" height="108" rx="14" fill="#6D28D9" stroke="#0F172A" stroke-width="4"/>
-  <path d="M44 48 H108 V86 H74 L52 104 V86 H44 Z" fill="#FAF9F6"/>
-  <circle cx="90" cy="67" r="10" fill="#10B981"/>
-  <rect x="54" y="61" width="20" height="12" fill="#F97316"/>
+  <rect width="640" height="160" rx="16" fill="#FAF9F6" stroke="#0F172A" stroke-width="4"/>
+  <!-- Offset Paper Badge -->
+  <rect x="30" y="30" width="104" height="104" rx="14" fill="#0F172A"/>
+  <rect x="24" y="24" width="104" height="104" rx="14" fill="#6D28D9" stroke="#0F172A" stroke-width="4"/>
+  <!-- Dashed Flight Arc -->
+  <path d="M 38 106 Q 58 84 74 74" fill="none" stroke="#10B981" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <!-- Folded Paper Plane -->
+  <polygon points="44,64 110,42 84,104 72,78" fill="#FAF9F6" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="72,78 110,42 84,104" fill="#10B981" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="72,78 84,104 68,94" fill="#F97316" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
   <!-- Bold Wordmark -->
-  <text x="156" y="94" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="58" letter-spacing="-2" fill="#0F172A">INTERACT<tspan fill="#6D28D9">UP</tspan></text>
-  <rect x="158" y="108" width="180" height="6" fill="#10B981"/>
-  <text x="158" y="132" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="3.5" fill="#0F172A">YOUTH STAGE • 45+ CAMPUSES</text>
+  <text x="154" y="92" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="56" letter-spacing="-2" fill="#0F172A">INTERACT<tspan fill="#6D28D9">UP</tspan></text>
+  <rect x="156" y="106" width="196" height="6" fill="#10B981"/>
+  <text x="156" y="130" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="3.5" fill="#0F172A">FOLD. LAUNCH. SPEAK.</text>
 </svg>
