@@ -25,6 +25,13 @@ export interface CertificateRecord {
   chapter: string;
 }
 
+export interface LeaderboardMember {
+  name: string;
+  chapter: string;
+  role: string;
+  points: number;
+}
+
 export function calculateImmersionBudget(students: number, days: number): number {
   const clampedStudents = Math.max(20, Math.min(150, students));
   const clampedDays = Math.max(2, Math.min(7, days));
@@ -67,4 +74,12 @@ export function verifyCertificate(
   const normalized = query.trim().toUpperCase();
   if (!normalized) return null;
   return records.find((r) => r.id.toUpperCase() === normalized) ?? null;
+}
+
+export function sortLeaderboard(members: LeaderboardMember[]): LeaderboardMember[] {
+  return [...members].sort((a, b) => b.points - a.points);
+}
+
+export function isVaultUnlocked(points: number, threshold: number): boolean {
+  return points >= threshold;
 }

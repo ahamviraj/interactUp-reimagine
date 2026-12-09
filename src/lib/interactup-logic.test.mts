@@ -6,6 +6,8 @@ import {
   filterPeers,
   filterGallery,
   verifyCertificate,
+  sortLeaderboard,
+  isVaultUnlocked,
   type GalleryItem,
 } from "./interactup-logic.ts";
 
@@ -45,4 +47,14 @@ test("verifyCertificate matches case-insensitively or returns null", () => {
   ];
   assert.equal(verifyCertificate(records, "iu-2026-001")?.holder, "Aarav R.");
   assert.equal(verifyCertificate(records, "INVALID"), null);
+});
+
+test("sortLeaderboard sorts descending and isVaultUnlocked checks threshold", () => {
+  const sorted = sortLeaderboard([
+    { name: "B", chapter: "BLR", role: "Student", points: 200 },
+    { name: "A", chapter: "DEL", role: "Lead", points: 480 },
+  ]);
+  assert.equal(sorted[0].name, "A");
+  assert.equal(isVaultUnlocked(480, 250), true);
+  assert.equal(isVaultUnlocked(480, 600), false);
 });
