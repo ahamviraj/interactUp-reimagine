@@ -24,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  cursor: url("/cursors/normal.svg") 2 2, auto;
 }
 
 body {
@@ -32,6 +33,26 @@ body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
   overflow-x: hidden;
+  cursor: url("/cursors/normal.svg") 2 2, auto;
+}
+
+a,
+button,
+[role="button"],
+select,
+label[for],
+input[type="range"],
+input[type="checkbox"],
+.cursor-pointer {
+  cursor: url("/cursors/select.svg") 6 3, pointer !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea {
+  cursor: url("/cursors/input.svg") 16 16, text !important;
 }
 
 h1, h2, h3, h4, .font-display {
