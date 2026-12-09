@@ -63,17 +63,17 @@ export default function UpdatesImpactPage() {
           {
             title: "Supportive Peer Network",
             desc: "A zero-ego community where beginners and seasoned campus leaders learn side by side.",
-            bg: "bg-[var(--purple)] text-white",
+            bg: "!bg-[var(--purple)] text-white",
           },
           {
             title: "Fearless Impromptu Expression",
             desc: "Structured 30-second Speak Booths, Turncoat debates, and Mock Press simulations.",
-            bg: "bg-[var(--emerald)] text-slate-950",
+            bg: "!bg-[var(--emerald)] text-slate-950",
           },
           {
             title: "Wellness & Authentic Bonds",
             desc: "Connect Circle mixers and city meetups prioritizing mental wellness alongside ambition.",
-            bg: "bg-[var(--orange)] text-slate-950",
+            bg: "!bg-[var(--orange)] text-slate-950",
           },
         ].map((p, idx) => (
           <motion.div

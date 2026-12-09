@@ -18,16 +18,29 @@ const ibmPlex = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "InteractUp — National Youth NGO & Campus Directory",
+  metadataBase: new URL("https://interactup-reimagine-six.vercel.app"),
+  title: {
+    default: "InteractUp — National Youth NGO & Campus Directory",
+    template: "%s | InteractUp",
+  },
   description:
     "Weekly speaking rounds, peer casing circles, Startup Launchpad, and Delhi University Immersion across 45+ Indian campuses.",
   icons: {
     icon: "/brand/icon.svg",
   },
   openGraph: {
-    title: "InteractUp — National Youth NGO",
-    description: "Student speaking labs, peer circles, Delhi Immersion, and campus partnerships.",
-    images: ["/brand/title.svg"],
+    type: "website",
+    url: "https://interactup-reimagine-six.vercel.app",
+    siteName: "InteractUp — Youth Nexus",
+    title: "InteractUp — National Youth NGO & Campus Directory",
+    description:
+      "30s Speak Booths, Peer Casing Circles, Delhi University Immersion, Startup Launchpad, and Member Workplace across 45+ Indian campuses.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "InteractUp — National Youth NGO & Campus Directory",
+    description:
+      "Weekly speaking rounds, peer casing circles, Startup Launchpad, and Delhi University Immersion across 45+ Indian campuses.",
   },
 };
 
