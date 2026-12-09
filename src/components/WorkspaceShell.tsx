@@ -4,42 +4,51 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Command, LogOut, Menu, Moon, Send, Sun, User, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronDown, Command, LogOut, Menu, Moon, Send, Sun, User, Volume2, VolumeX, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 import { PageTransition } from "./PageTransition";
 
-const NAV_LINKS = [
-  { href: "/", label: "01 Stage" },
-  { href: "/speak-streak", label: "02 Speak Booth" },
-  { href: "/circles", label: "03 Circles" },
-  { href: "/immersion", label: "04 Immersion" },
-  { href: "/partners", label: "05 Partners" },
-  { href: "/launchpad", label: "06 Launchpad" },
-  { href: "/updates", label: "07 Impact" },
+const PRIMARY_LINKS = [
+  { href: "/", label: "Stage" },
+  { href: "/speak-streak", label: "Speak Booth" },
+  { href: "/circles", label: "Circles" },
+  { href: "/immersion", label: "Immersion" },
+];
+
+const MORE_LINKS = [
+  { href: "/partners", label: "Brands & Partners" },
+  { href: "/launchpad", label: "Launchpad & Gallery" },
+  { href: "/updates", label: "Impact & Updates" },
+  { href: "/verify-certificate", label: "Verify Certificate" },
+  { href: "/dashboard", label: "Member Workplace" },
 ];
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { theme, toggleTheme, sfxOn, toggleSfx, setCmdOpen, openModal, user, logout } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  const isMoreActive = MORE_LINKS.some((l) => l.href === pathname);
 
   return (
     <div className="min-h-screen flex flex-col justify-between">
       <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--bg)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
-            <img src="/brand/icon.svg" alt="InteractUp" className="h-8 w-8 rounded-md border-2 border-[var(--ink)]" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2 font-display text-base font-extrabold tracking-tight">
+            <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 rounded border-2 border-[var(--ink)]" />
             <span>INTERACT<span className="text-[var(--purple)]">UP</span></span>
           </Link>
 
-          <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Main navigation">
-            {NAV_LINKS.map((link) => {
+          {/* Compact Desktop Nav: 4 Primary + More Dropdown */}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+            {PRIMARY_LINKS.map((link) => {
               const active = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`whitespace-nowrap rounded-full border-2 px-3.5 py-1 text-xs font-bold transition ${
+                  className={`whitespace-nowrap rounded-full border-2 px-3 py-1 text-xs font-bold transition ${
                     active
                       ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
                       : "border-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--panel)]"
@@ -49,71 +58,101 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
+
+            <div
+              className="relative"
+              onMouseLeave={() => setMoreOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setMoreOpen((v) => !v)}
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 px-3 py-1 text-xs font-bold transition ${
+                  isMoreActive
+                    ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
+                    : "border-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--panel)]"
+                }`}
+              >
+                More <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+
+              {moreOpen && (
+                <div className="swiss-card absolute left-0 top-full mt-1.5 w-52 rounded-xl p-1.5">
+                  {MORE_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMoreOpen(false)}
+                      className={`block rounded-lg px-3 py-2 text-xs font-bold transition ${
+                        pathname === item.href
+                          ? "bg-[var(--ink)] text-[var(--bg)]"
+                          : "hover:bg-[var(--panel-alt)]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
 
-          <div className="flex items-center gap-2">
+          {/* Compact Utility Cluster */}
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setCmdOpen(true)}
-              className="hidden items-center gap-1 rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] px-2.5 py-1.5 text-xs font-bold sm:inline-flex"
+              className="hidden h-8 items-center gap-1 rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] px-2 text-xs font-bold sm:inline-flex"
               aria-label="Open quick jump"
+              title="Quick Jump (⌘K)"
             >
               <Command className="h-3.5 w-3.5" />K
             </button>
 
             <button
               onClick={toggleSfx}
-              className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
               aria-label={sfxOn ? "Mute SFX" : "Unmute SFX"}
               title={sfxOn ? "SFX On" : "SFX Muted"}
             >
-              {sfxOn ? <Volume2 className="h-4 w-4 text-[var(--purple)]" /> : <VolumeX className="h-4 w-4" />}
+              {sfxOn ? <Volume2 className="h-3.5 w-3.5 text-[var(--purple)]" /> : <VolumeX className="h-3.5 w-3.5" />}
             </button>
 
             <button
               onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
               aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
 
             {user ? (
               <div className="hidden items-center gap-1.5 sm:flex">
                 <Link
                   href="/dashboard"
-                  className="swiss-btn inline-flex items-center gap-1.5 rounded-md bg-[var(--emerald)] px-3 py-1.5 text-xs font-extrabold text-slate-950"
+                  className="swiss-btn inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--emerald)] px-3 text-xs font-extrabold text-slate-950"
                 >
-                  <User className="h-3.5 w-3.5" /> {user.name} • Workplace
+                  <User className="h-3.5 w-3.5" /> {user.name}
                 </Link>
                 <button
                   onClick={logout}
-                  className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+                  className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
                   aria-label="Sign Out"
                   title="Sign Out"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="h-3.5 w-3.5" />
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-1.5 sm:flex">
-                <Link
-                  href="/dashboard"
-                  className="rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] px-3 py-1.5 text-xs font-bold"
-                >
-                  Workplace
-                </Link>
-                <button
-                  onClick={() => openModal("login")}
-                  className="swiss-btn rounded-md bg-[var(--purple)] px-4 py-1.5 text-xs font-bold text-white"
-                >
-                  Team / Member Login
-                </button>
-              </div>
+              <button
+                onClick={() => openModal("login")}
+                className="swiss-btn hidden h-8 items-center rounded-md bg-[var(--purple)] px-3.5 text-xs font-bold text-white sm:inline-flex"
+              >
+                Sign In
+              </button>
             )}
 
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] lg:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] lg:hidden"
               aria-label="Toggle Menu"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -123,7 +162,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
         {mobileOpen && (
           <nav className="space-y-1.5 border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 lg:hidden">
-            {NAV_LINKS.map((link) => (
+            {[...PRIMARY_LINKS, ...MORE_LINKS].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -151,7 +190,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 }}
                 className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--purple)] px-3 py-2 text-xs font-bold text-white"
               >
-                Team / Member Login
+                Sign In
               </button>
             )}
           </nav>
