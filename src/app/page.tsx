@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { COMMITTEE_MEMBERS, DIRECTORY_PROGRAMS, type AudienceKey } from "@/data/interactup";
 import { useApp } from "@/components/ThemeProvider";
 import { PaperPlaneButton } from "@/components/PaperPlaneButton";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { HomeShowcaseSections } from "@/components/HomeShowcaseSections";
 
 const AUDIENCE_TABS: { key: AudienceKey; label: string }[] = [
   { key: "all", label: "All Programs" },
@@ -45,13 +47,15 @@ export default function HomePage() {
             </motion.div>
           </div>
           <div className="lg:col-span-5">
-            <div className="swiss-card overflow-hidden rounded-2xl">
-              <img
-                src="/brand/banner.svg"
-                alt="InteractUp Paper Plane Banner"
-                className="block aspect-video w-full object-cover"
-              />
-            </div>
+            <ScrollReveal direction="right" delay={0.08}>
+              <div className="swiss-card overflow-hidden rounded-2xl">
+                <img
+                  src="/brand/banner.svg"
+                  alt="InteractUp Paper Plane Banner"
+                  className="block aspect-video w-full object-cover"
+                />
+              </div>
+            </ScrollReveal>
           </div>
         </div>
 
@@ -133,6 +137,7 @@ export default function HomePage() {
       </div>
 
       {/* Program Directory Table */}
+      <ScrollReveal direction="open">
       <section className="swiss-card rounded-2xl p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-display text-2xl font-extrabold">PROGRAM DIRECTORY</h2>
@@ -183,8 +188,10 @@ export default function HomePage() {
           </table>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* National Core Committee with Tenure Filters */}
+      <ScrollReveal direction="up">
       <section>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -227,6 +234,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      </ScrollReveal>
+
+      <HomeShowcaseSections />
     </div>
   );
 }
