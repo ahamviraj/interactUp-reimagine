@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Command, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
+import { Command, LogOut, Menu, Moon, Send, Sun, User, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 import { PageTransition } from "./PageTransition";
 
@@ -154,41 +154,57 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <motion.footer
-        initial={{ opacity: 0, y: 16, rotate: 0.35 }}
+        initial={{ opacity: 0, y: 18, rotate: 0.35 }}
         whileInView={{ opacity: 1, y: 0, rotate: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
         className="border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-6 text-xs sm:px-6"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img src="/brand/logo.svg" alt="InteractUp Logo" className="h-9 w-auto rounded border-2 border-[var(--ink)]" />
+          <motion.div
+            whileHover={{ rotate: -1.5, scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+            className="flex items-center gap-3"
+          >
+            <img src="/brand/logo.svg" alt="InteractUp Logo" className="h-9 w-auto rounded border-2 border-[var(--ink)] shadow-[2px_2px_0_var(--ink)]" />
             <span className="font-display text-xs font-extrabold tracking-wider">
               REGISTERED NATIONAL YOUTH NGO
             </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4 font-semibold">
-            <span>5,000+ Builders</span>
-            <Link href="/verify-certificate" className="underline">
-              Verify Certificate
-            </Link>
-            <Link href="/dashboard" className="underline">
-              Workplace
-            </Link>
-            <Link href="/privacy" className="underline">
-              Privacy
-            </Link>
-            <Link href="/terms" className="underline">
-              Terms
-            </Link>
-            <a
+          </motion.div>
+          <div className="flex flex-wrap items-center gap-2 font-semibold sm:gap-3">
+            <span className="rounded-md border border-[var(--ink)]/30 bg-[var(--panel-alt)] px-2.5 py-1 font-bold">
+              5,000+ Builders
+            </span>
+            {[
+              { href: "/verify-certificate", label: "Verify Certificate" },
+              { href: "/dashboard", label: "Workplace" },
+              { href: "/privacy", label: "Privacy" },
+              { href: "/terms", label: "Terms" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-md border border-transparent px-2.5 py-1 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:bg-[var(--panel-alt)] hover:shadow-[2px_2px_0_var(--ink)]"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <motion.a
               href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
               target="_blank"
               rel="noreferrer"
-              className="rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-1 text-slate-950"
+              whileHover={{ y: -3, rotate: -1 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 350, damping: 18 }}
+              className="group inline-flex items-center gap-2 rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3.5 py-1.5 font-extrabold text-slate-950 shadow-[3px_3px_0_var(--ink)] transition-shadow hover:shadow-[5px_5px_0_var(--ink)]"
             >
-              Official WhatsApp
-            </a>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-slate-950 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-slate-950" />
+              </span>
+              <span>Official WhatsApp</span>
+              <Send className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
           </div>
         </div>
       </motion.footer>
