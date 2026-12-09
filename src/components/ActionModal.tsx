@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
 import { useApp, type UserSession } from "./ThemeProvider";
 import { PaperPlaneButton } from "./PaperPlaneButton";
+import { playSuccess } from "@/lib/sfx";
 
 const MODAL_COPY = {
   join: {
@@ -64,6 +65,7 @@ export function ActionModal() {
   };
 
   const completeLogin = (acc: UserSession) => {
+    playSuccess();
     setLoginDone(true);
     setTimeout(() => {
       login(acc);
@@ -224,6 +226,7 @@ export function ActionModal() {
               className="mt-4 space-y-3.5"
               onSubmit={(e) => {
                 e.preventDefault();
+                playSuccess();
                 setSubmitted(true);
               }}
             >

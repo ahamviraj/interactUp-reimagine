@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { playWhoosh } from "@/lib/sfx";
 
 interface PaperPlaneButtonProps {
   label: string;
@@ -21,6 +22,7 @@ export function PaperPlaneButton({
   const [flying, setFlying] = useState(false);
 
   const handlePress = () => {
+    playWhoosh();
     if (!flying) {
       setFlying(true);
       setTimeout(() => setFlying(false), 1400);

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Command, LogOut, Menu, Moon, Send, Sun, User, X } from "lucide-react";
+import { Command, LogOut, Menu, Moon, Send, Sun, User, Volume2, VolumeX, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 import { PageTransition } from "./PageTransition";
 
@@ -20,7 +20,7 @@ const NAV_LINKS = [
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { theme, toggleTheme, setCmdOpen, openModal, user, logout } = useApp();
+  const { theme, toggleTheme, sfxOn, toggleSfx, setCmdOpen, openModal, user, logout } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -58,6 +58,15 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               aria-label="Open quick jump"
             >
               <Command className="h-3.5 w-3.5" />K
+            </button>
+
+            <button
+              onClick={toggleSfx}
+              className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              aria-label={sfxOn ? "Mute SFX" : "Unmute SFX"}
+              title={sfxOn ? "SFX On" : "SFX Muted"}
+            >
+              {sfxOn ? <Volume2 className="h-4 w-4 text-[var(--purple)]" /> : <VolumeX className="h-4 w-4" />}
             </button>
 
             <button
