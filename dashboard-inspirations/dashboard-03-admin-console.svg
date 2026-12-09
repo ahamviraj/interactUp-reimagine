@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <rect width="1280" height="760" fill="#FAF9F6"/>
+  <!-- Header -->
+  <rect x="0" y="0" width="1280" height="68" fill="#0F172A"/>
+  <text x="36" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#FAF9F6">INTERACT<tspan fill="#10B981">UP</tspan> // MASTER ADMIN CONSOLE</text>
+  <rect x="960" y="18" width="144" height="32" rx="4" fill="#10B981"/><text x="974" y="39" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#0F172A">SESSION ACTIVE • DEMO</text>
+  <rect x="1120" y="18" width="120" height="32" rx="4" fill="#F97316"/><text x="1142" y="39" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#0F172A">EXPORT JSON</text>
+
+  <!-- Sidebar -->
+  <rect x="36" y="96" width="240" height="628" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <rect x="52" y="116" width="208" height="42" rx="8" fill="#6D28D9" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="70" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">LEADERBOARD &amp; POINTS</text>
+  <text x="70" y="192" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" fill="#475569">TENURES &amp; COMMITTEE</text>
+  <text x="70" y="236" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" fill="#475569">TASKS &amp; CLAIMS</text>
+  <text x="70" y="280" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" fill="#475569">LIVE COMPETITIONS</text>
+  <text x="70" y="324" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" fill="#475569">CAREER VAULT RULES</text>
+  <text x="70" y="368" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" fill="#475569">SAVE &amp; BACKUP JSON</text>
+
+  <!-- 4 KPI Cards -->
+  <rect x="302" y="96" width="218" height="106" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <text x="322" y="130" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#475569">MEMBERS</text>
+  <text x="322" y="176" font-family="Arial Black, sans-serif" font-weight="900" font-size="36" fill="#0F172A">4</text>
+
+  <rect x="540" y="96" width="218" height="106" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <text x="560" y="130" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#475569">AVAILABLE TASKS</text>
+  <text x="560" y="176" font-family="Arial Black, sans-serif" font-weight="900" font-size="36" fill="#0F172A">4</text>
+
+  <rect x="778" y="96" width="218" height="106" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <text x="798" y="130" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#475569">COMPETITIONS</text>
+  <text x="798" y="176" font-family="Arial Black, sans-serif" font-weight="900" font-size="36" fill="#0F172A">4</text>
+
+  <rect x="1016" y="96" width="224" height="106" rx="12" fill="#10B981" stroke="#0F172A" stroke-width="3"/>
+  <text x="1036" y="130" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#0F172A">POINTS AWARDED</text>
+  <text x="1036" y="176" font-family="Arial Black, sans-serif" font-weight="900" font-size="36" fill="#0F172A">1,575</text>
+
+  <!-- Award Appreciation Form -->
+  <rect x="306" y="230" width="454" height="270" rx="14" fill="#0F172A"/>
+  <rect x="302" y="226" width="454" height="270" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <text x="326" y="264" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" fill="#0F172A">AWARD APPRECIATION POINTS</text>
+  <rect x="326" y="284" width="270" height="40" rx="6" fill="#FAF9F6" stroke="#0F172A" stroke-width="2"/>
+  <text x="340" y="309" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" fill="#0F172A">Member: Aarav R.</text>
+  <rect x="610" y="284" width="122" height="40" rx="6" fill="#FAF9F6" stroke="#0F172A" stroke-width="2"/>
+  <text x="626" y="309" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13" fill="#6D28D9">+25 PTS</text>
+  <rect x="326" y="338" width="406" height="68" rx="6" fill="#FAF9F6" stroke="#0F172A" stroke-width="2"/>
+  <text x="340" y="366" font-family="Helvetica Neue, Arial, sans-serif" font-weight="500" font-size="13" fill="#475569">Citation: Facilitated Speak Booth Demo Round</text>
+  <rect x="326" y="422" width="180" height="42" rx="6" fill="#6D28D9" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="354" y="448" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">AWARD POINTS →</text>
+
+  <!-- Live Competitions Manager -->
+  <rect x="786" y="230" width="454" height="270" rx="14" fill="#0F172A"/>
+  <rect x="782" y="226" width="454" height="270" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <text x="806" y="264" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" fill="#0F172A">LIVE COMPETITIONS</text>
+  <rect x="806" y="286" width="406" height="54" rx="8" fill="#F1EFE9" stroke="#0F172A" stroke-width="2"/>
+  <text x="822" y="318" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13" fill="#0F172A">30s Speak Booth Clash</text>
+  <rect x="1080" y="298" width="116" height="28" rx="4" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+  <text x="1096" y="316" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#0F172A">REG OPEN</text>
+  <rect x="806" y="354" width="406" height="54" rx="8" fill="#F1EFE9" stroke="#0F172A" stroke-width="2"/>
+  <text x="822" y="386" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13" fill="#0F172A">Delhi Founder Demo Day</text>
+  <rect x="1080" y="366" width="116" height="28" rx="4" fill="#F97316" stroke="#0F172A" stroke-width="2"/>
+  <text x="1096" y="384" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="11" fill="#0F172A">UPCOMING</text>
+
+  <!-- Tenure Reorder & Backup Strip -->
+  <rect x="302" y="524" width="938" height="200" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <text x="326" y="562" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" fill="#0F172A">TENURE DISPLAY ORDER &amp; JSON BACKUP</text>
+  <rect x="326" y="584" width="270" height="52" rx="8" fill="#FAF9F6" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="344" y="616" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="14" fill="#0F172A">01 • 2026 · Core</text>
+  <rect x="614" y="584" width="270" height="52" rx="8" fill="#FAF9F6" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="632" y="616" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="14" fill="#0F172A">02 • 2025 · Alumni</text>
+  <rect x="902" y="584" width="270" height="52" rx="8" fill="#FAF9F6" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="920" y="616" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="14" fill="#0F172A">03 • 2024 · Alumni</text>
+  <rect x="326" y="654" width="220" height="42" rx="6" fill="#0F172A"/><text x="352" y="680" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="12" fill="#FAF9F6">DOWNLOAD JSON BACKUP</text>
+  <rect x="562" y="654" width="180" height="42" rx="6" fill="#F97316" stroke="#0F172A" stroke-width="2"/><text x="586" y="680" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="12" fill="#0F172A">RESET DEMO DATA</text>
+</svg>
