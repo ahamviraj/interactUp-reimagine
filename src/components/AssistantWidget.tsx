@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Bot, Send, X } from "lucide-react";
 
 interface ChatMessage {
@@ -69,6 +70,7 @@ function getBotReply(query: string): ChatMessage {
 }
 
 export function AssistantWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -77,6 +79,8 @@ export function AssistantWidget() {
       text: "Hi! Ask me anything about InteractUp's Speak Booth, Delhi Immersion, Circles, or Brand Partnerships.",
     },
   ]);
+
+  if (pathname.startsWith("/dashboard")) return null;
 
   const sendQuery = (text: string) => {
     const trimmed = text.trim();

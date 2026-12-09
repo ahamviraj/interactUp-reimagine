@@ -31,6 +31,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   const isMoreActive = MORE_LINKS.some((l) => l.href === pathname);
 
+  // Keep /dashboard completely separate from the public website shell
+  if (pathname.startsWith("/dashboard")) {
+    return <>{children}</>;
+  }
+
   return (
     <div className="min-h-screen flex flex-col justify-between">
       <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--bg)]">

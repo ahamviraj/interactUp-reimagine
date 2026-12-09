@@ -3,7 +3,22 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Award, CheckCircle2, ClipboardList, Download, Flame, Lock, Shield, Star, Users } from "lucide-react";
+import {
+  ArrowLeft,
+  Award,
+  CheckCircle2,
+  ClipboardList,
+  Download,
+  Flame,
+  Lock,
+  Moon,
+  Shield,
+  Star,
+  Sun,
+  Users,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { useApp } from "@/components/ThemeProvider";
 import { PaperPlaneButton } from "@/components/PaperPlaneButton";
 import { isVaultUnlocked, sortLeaderboard, type LeaderboardMember } from "@/lib/interactup-logic";
@@ -31,7 +46,7 @@ const INITIAL_CHECKLIST = [
 ];
 
 export default function DashboardPage() {
-  const { user, login, logout, openModal } = useApp();
+  const { user, login, logout, openModal, theme, toggleTheme, sfxOn, toggleSfx } = useApp();
   const [tab, setTab] = useState<TabKey>("vault");
   const [roster, setRoster] = useState<LeaderboardMember[]>(INITIAL_ROSTER);
   const [claimTasks, setClaimTasks] = useState(INITIAL_CLAIM_TASKS);
@@ -58,7 +73,20 @@ export default function DashboardPage() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-2xl py-8">
+      <div className="min-h-screen bg-[var(--bg)] p-4 sm:p-8">
+        <div className="mx-auto mb-8 flex max-w-2xl items-center justify-between">
+          <Link href="/" className="swiss-btn inline-flex items-center gap-1.5 rounded-md bg-[var(--panel)] px-3.5 py-1.5 text-xs font-bold">
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to Public Site
+          </Link>
+          <button
+            onClick={toggleTheme}
+            className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
+        </div>
+        <div className="mx-auto max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 16, rotate: -0.5 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
@@ -107,6 +135,7 @@ export default function DashboardPage() {
           </div>
         </motion.div>
       </div>
+      </div>
     );
   }
 
@@ -151,7 +180,48 @@ export default function DashboardPage() {
   const filteredLogs = logs.filter((l) => logFilter === "All" || l.cat === logFilter);
 
   return (
-    <div className="space-y-8">
+    <div className="min-h-screen bg-[var(--bg)]">
+      {/* Standalone Workplace Header (Separate from Public Website) */}
+      <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 rounded border-2 border-[var(--ink)]" />
+            <span className="font-display text-sm font-extrabold uppercase tracking-wider">
+              INTERACT<span className="text-[var(--purple)]">UP</span> // WORKPLACE
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="swiss-btn inline-flex items-center gap-1.5 rounded-md bg-[var(--panel-alt)] px-3 py-1.5 text-xs font-bold"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Browse Site
+            </Link>
+            <button
+              onClick={toggleSfx}
+              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              aria-label={sfxOn ? "Mute SFX" : "Unmute SFX"}
+            >
+              {sfxOn ? <Volume2 className="h-3.5 w-3.5 text-[var(--purple)]" /> : <VolumeX className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              onClick={logout}
+              className="swiss-btn rounded-md bg-[var(--orange)] px-3 py-1.5 text-xs font-extrabold text-slate-950"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
       {/* Purple Member Summary Banner (Inspired by Dashboard 01) */}
       <section className="swiss-card rounded-2xl bg-[var(--purple)] p-6 text-white">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -583,6 +653,7 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
