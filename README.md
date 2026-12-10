@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="./public/brand/icon.svg" alt="InteractUp Paper-Plane Icon" width="72" height="72" />
+<img src="https://interactup-reimagine-six.vercel.app/opengraph-image" alt="InteractUp Youth Stage — National Youth NGO Banner" width="100%" />
+
+<br /><br />
+
+<img src="./public/brand/icon.svg" alt="InteractUp Paper-Plane Icon" width="64" height="64" />
 
 # INTERACTUP // YOUTH NEXUS
 
