@@ -130,6 +130,5 @@ npm run build
 - [PLAN.md](./PLAN.md) — Initial audit, design system, and Round 1 roadmap
 - [REDESIGN_PLAN.md](./REDESIGN_PLAN.md) — Kinetic Swiss Poster architecture & component plan
 - [RESEARCH.md](./RESEARCH.md) — Benchmark research across 10+ immersive & youth platforms
-- [WALKTHROUGH_SCRIPT.md](./WALKTHROUGH_SCRIPT.md) — Demo walkthrough script
 - [inspirations/](./inspirations/) — 8 standalone HTML concept prototypes
 - [brand-assets/](./brand-assets/) — Paper-plane logo, icon, hero banner, and title graphics

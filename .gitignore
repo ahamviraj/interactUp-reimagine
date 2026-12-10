@@ -4,3 +4,5 @@ out/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+InteractUp_Round1_Submission.docx
+WALKTHROUGH_SCRIPT.md
