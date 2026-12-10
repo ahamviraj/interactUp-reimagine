@@ -7,6 +7,7 @@ import { Calendar, MapPin, Plus } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
 import { PaperPlaneButton } from "./PaperPlaneButton";
 import { useApp } from "./ThemeProvider";
+import { GalleryShowcaseSection } from "./GalleryShowcaseSection";
 
 const LIVE_EVENTS = [
   {
@@ -198,7 +199,10 @@ export function HomeShowcaseSections() {
         </section>
       </ScrollReveal>
 
-      {/* 3. Campus Chapters & Cities Spotlight */}
+      {/* 3. Full 19-Item Gallery Showcase */}
+      <GalleryShowcaseSection />
+
+      {/* 4. Campus Chapters & Cities Spotlight */}
       <ScrollReveal direction="right">
         <section className="swiss-card rounded-2xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
