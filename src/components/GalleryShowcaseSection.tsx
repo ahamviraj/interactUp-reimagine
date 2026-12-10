@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Film, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Film } from "lucide-react";
 import { GALLERY_ITEMS } from "@/data/interactup";
 import { filterGallery } from "@/lib/interactup-logic";
 import { playClick } from "@/lib/sfx";
@@ -19,6 +19,7 @@ const GALLERY_FILTERS: [string, string][] = [
 export function GalleryShowcaseSection() {
   const [cat, setCat] = useState("all");
   const items = filterGallery(GALLERY_ITEMS, cat);
+  const previewItems = items.slice(0, 3);
 
   return (
     <ScrollReveal direction="up">
@@ -32,14 +33,15 @@ export function GalleryShowcaseSection() {
               National Stage &amp; Event Gallery
             </h2>
             <p className="mt-1 max-w-2xl text-sm font-medium text-[var(--muted)]">
-              All 19 real InteractUp reels, leader talks, speaking battles, and city meetups — showcased directly on the home stage.
+              Previewing 3 highlights from {GALLERY_ITEMS.length} real InteractUp reels, leader talks, speaking battles, and city meetups.
             </p>
           </div>
           <Link
             href="/launchpad"
+            onClick={() => playClick()}
             className="swiss-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--purple)] px-4 py-2 text-xs font-extrabold text-white"
           >
-            <Sparkles className="h-3.5 w-3.5" /> Open Startup Launchpad
+            See More ({GALLERY_ITEMS.length}) <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -64,7 +66,7 @@ export function GalleryShowcaseSection() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
+          {previewItems.map((item) => (
             <div
               key={item.id}
               className="swiss-card relative flex flex-col justify-between overflow-hidden rounded-xl transition-all duration-200 hover:z-10 hover:-translate-y-1.5 hover:shadow-[9px_9px_0_var(--ink)]"
@@ -116,6 +118,20 @@ export function GalleryShowcaseSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-[var(--ink)] bg-[var(--panel-alt)] px-5 py-4">
+          <div className="text-xs font-bold text-[var(--muted)] sm:text-sm">
+            Showing <span className="font-extrabold text-[var(--ink)]">{previewItems.length}</span> of{" "}
+            <span className="font-extrabold text-[var(--ink)]">{items.length}</span> archived items in this view ({GALLERY_ITEMS.length} total).
+          </div>
+          <Link
+            href="/launchpad"
+            onClick={() => playClick()}
+            className="swiss-btn inline-flex items-center gap-2 rounded-lg bg-[var(--ink)] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[var(--bg)]"
+          >
+            See All {GALLERY_ITEMS.length} Gallery Items <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
     </ScrollReveal>

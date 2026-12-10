@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { preloadSfx, playWhoosh } from "@/lib/sfx";
 
 const VALID_ROUTES = new Set([
   "/",
@@ -30,6 +31,8 @@ export function StartupLoader() {
       return;
     }
 
+    preloadSfx();
+
     const duration = 1500 + Math.floor(Math.random() * 500); // 1.5s - 2.0s
     const start = performance.now();
     let raf = 0;
@@ -41,6 +44,7 @@ export function StartupLoader() {
       if (elapsed < duration) {
         raf = requestAnimationFrame(frame);
       } else {
+        playWhoosh();
         setVisible(false);
       }
     };

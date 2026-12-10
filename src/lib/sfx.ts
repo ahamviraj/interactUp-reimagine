@@ -2,6 +2,7 @@
 
 let audioCtx: AudioContext | null = null;
 let lastHoverTime = 0;
+let sfxPreloaded = false;
 
 function getCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -16,6 +17,40 @@ function getCtx(): AudioContext | null {
     audioCtx.resume().catch(() => {});
   }
   return audioCtx;
+}
+
+/**
+ * Pre-initializes the Web Audio engine and warms up a tiny silent buffer
+ * while the startup loader is visible so UI SFX fire with zero delay.
+ */
+export function preloadSfx(): void {
+  if (typeof window === "undefined" || sfxPreloaded) return;
+  sfxPreloaded = true;
+
+  const ctx = getCtx();
+  if (ctx) {
+    try {
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+    } catch {
+      // Ignore autoplay restrictions until first user gesture
+    }
+  }
+
+  const unlock = () => {
+    const c = getCtx();
+    if (c && c.state === "suspended") {
+      c.resume().catch(() => {});
+    }
+    window.removeEventListener("pointerdown", unlock);
+    window.removeEventListener("keydown", unlock);
+  };
+
+  window.addEventListener("pointerdown", unlock, { once: true, passive: true });
+  window.addEventListener("keydown", unlock, { once: true, passive: true });
 }
 
 export function isSfxEnabled(): boolean {
