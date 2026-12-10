@@ -4,14 +4,14 @@
 
 **Reimagining India's Youth Leadership, Public Speaking & Campus Collaboration Platform**
 
-[![Live Deployment](https://img.shields.io/badge/LIVE_DEMO-Vercel-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://interactup-reimagine-six.vercel.app/)
+[![Live Deployment](https://img.shields.io/badge/LIVE_DEMO-Vercel-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://interactupreimagine.vercel.app/)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15_App_Router-6D28D9?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-10B981?style=for-the-badge&logo=typescript&logoColor=0F172A)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-F97316?style=for-the-badge&logo=tailwindcss&logoColor=0F172A)](https://tailwindcss.com/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0F172A?style=for-the-badge)](https://www.framer.com/motion/)
 
 > **InteractUp Nexus National Hackathon — Round 1 Submission ("Website Reimagination Challenge")**  
-> Built for [interactup.in](https://www.interactup.in/) • **Live Site:** [interactup-reimagine-six.vercel.app](https://interactup-reimagine-six.vercel.app/)
+> Built for [interactup.in](https://www.interactup.in/) • **Live Site:** [interactupreimagine.vercel.app](https://interactupreimagine.vercel.app/)
 
 </div>
 
@@ -19,13 +19,13 @@
 
 ## Judge's 60-Second Tour
 
-Want to evaluate the core experience in under a minute? Follow these 4 stops on the [live deployment](https://interactup-reimagine-six.vercel.app/):
+Want to evaluate the core experience in under a minute? Follow these 4 stops on the [live deployment](https://interactupreimagine.vercel.app/):
 
 | Stop | Where to Click | What to Look For |
 | :--- | :--- | :--- |
-| **1. First Impression** | [Home Stage (`/`)](https://interactup-reimagine-six.vercel.app/) | Frame-synced **Paper-Plane Startup Loader**, Kinetic Swiss Poster hero, Audience Directory, and **3-Card Gallery Preview** linking to all 19 real InteractUp moments. |
-| **2. Interactive Lab** | [30s Speak Booth (`/speak-streak`)](https://interactup-reimagine-six.vercel.app/speak-streak) | 30-second **Demo Mode** or **Live Mic + Web Speech** waveform, loss-tolerant Streak Ladder (*Bronze 2 → Silver 1 → Gold 1*), and LinkedIn post builder. |
-| **3. Institutional Utility** | [Delhi Immersion (`/immersion`)](https://interactup-reimagine-six.vercel.app/immersion) | Interactive **Cohort Budget Estimator** (`₹3,000/student/day`, 2–7 days) and modular field journey for colleges. |
+| **1. First Impression** | [Home Stage (`/`)](https://interactupreimagine.vercel.app/) | Frame-synced **Paper-Plane Startup Loader**, Kinetic Swiss Poster hero, Audience Directory, and **3-Card Gallery Preview** linking to all 19 real InteractUp moments. |
+| **2. Interactive Lab** | [30s Speak Booth (`/speak-streak`)](https://interactupreimagine.vercel.app/speak-streak) | 30-second **Demo Mode** or **Live Mic + Web Speech** waveform, loss-tolerant Streak Ladder (*Bronze 2 → Silver 1 → Gold 1*), and LinkedIn post builder. |
+| **3. Institutional Utility** | [Delhi Immersion (`/immersion`)](https://interactupreimagine.vercel.app/immersion) | Interactive **Cohort Budget Estimator** (`₹3,000/student/day`, 2–7 days) and modular field journey for colleges. |
 | **4. Isolated Workplace** | **Sign In → 1-Click Demo** (`/dashboard`) | Standalone Member Workplace (separate from the public navbar/footer) with **Cohort Leaderboard, Career Vault, Appreciation Tasks, Peer Recognition, and Admin Console**. |
 
 ---

@@ -140,7 +140,7 @@ export default function OpenGraphImage() {
               fontWeight: 800,
             }}
           >
-            interactup-reimagine-six.vercel.app
+            interactupreimagine.vercel.app
           </div>
         </div>
       </div>

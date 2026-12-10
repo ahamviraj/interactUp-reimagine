@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://interactup-reimagine-six.vercel.app"),
+  metadataBase: new URL("https://interactupreimagine.vercel.app"),
   title: {
     default: "InteractUp — National Youth NGO & Campus Directory",
     template: "%s | InteractUp",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://interactup-reimagine-six.vercel.app",
+    url: "https://interactupreimagine.vercel.app",
     siteName: "InteractUp — Youth Nexus",
     title: "InteractUp — National Youth NGO & Campus Directory",
     description:

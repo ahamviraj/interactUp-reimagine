@@ -85,7 +85,7 @@
 
 ## 5. Live Hackathon Benchmark: `https://interactup-reimagine.vercel.app/`
 
-> **Inspected Live:** `https://interactup-reimagine.vercel.app/` (HTTP `200`, alongside verifying our own live deployment `https://interactup-reimagine-six.vercel.app/` at HTTP `200`).
+> **Inspected Live:** `https://interactup-reimagine.vercel.app/` (HTTP `200`, alongside verifying our own live deployment `https://interactupreimagine.vercel.app/` at HTTP `200`).
 
 ### Visual & UX Architecture
 - **Aesthetic & Palette:** Notebook-zine / neo-brutalist print style on grid-lined off-white paper (`#F5F3EB`) with `1px–2px` ink borders, hard offset shadows, and color-blocked accent bands (chartreuse lime, soft coral, sky blue, warm stone, and deep charcoal `#141414`).
@@ -97,7 +97,7 @@
   - **National Core Committee Tenure Filters:** `All tenures`, `2026 · Core`, `2025 · Alumni`, `2024 · Alumni` + `The Volunteer Experience` 6 pillars.
   - **Dedicated Subpages:** `/universities` (with sticky section sub-nav), `/verify-certificate` (sample certificate lookup), `/portal`, `/admin`, `/privacy`, and `/terms`.
 
-### Actionable Inspirations for Our Build (`interactup-reimagine-six.vercel.app`)
+### Actionable Inspirations for Our Build (`interactupreimagine.vercel.app`)
 1. **Add Web Speech API Live Transcription** (with text fallback) to our `/speak-streak` 30-Second Speak Booth.
 2. **Add `Lose / Pause Streak` & Activity Log** to our Streak Ladder so users see the zero-penalty philosophy in action.
 3. **Add Tenure Filter Pills** (`2026 · Core`, `Alumni`) to our National Core Committee section.
