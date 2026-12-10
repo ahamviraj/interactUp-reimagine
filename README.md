@@ -1,12 +1,6 @@
 <div align="center">
 
-<img src="https://interactup-reimagine-six.vercel.app/opengraph-image" alt="InteractUp Youth Stage — National Youth NGO Banner" width="100%" />
-
-<br /><br />
-
-<img src="./public/brand/icon.svg" alt="InteractUp Paper-Plane Icon" width="64" height="64" />
-
-# INTERACTUP // YOUTH NEXUS
+<img src="https://raw.githubusercontent.com/ahamviraj/interactUp-reimagine/f28cae62573911d8f6978c2e18ff8ec616fbb5d9/brand-assets/title.svg" alt="InteractUp Youth Stage — National Youth NGO Banner" width="100%" />
 
 **Reimagining India's Youth Leadership, Public Speaking & Campus Collaboration Platform**
 
