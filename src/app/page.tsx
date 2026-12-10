@@ -39,7 +39,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[clamp(3.1rem,8.2vw,6.4rem)] font-extrabold uppercase leading-[0.9] tracking-tighter select-none"
+              className="font-display text-[clamp(2.4rem,10.5vw,6.4rem)] font-extrabold uppercase leading-[0.9] tracking-tighter select-none"
             >
               INTERACT<span className="text-[var(--purple)]">UP</span>
               <br />
@@ -63,16 +63,16 @@ export default function HomePage() {
           <p className="max-w-xl text-base font-medium text-[var(--muted)] sm:text-lg">
             A registered national youth NGO turning stage fear into public confidence across 45+ Indian campuses. 100% free for student builders.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <Link
               href="/speak-streak"
-              className="swiss-btn rounded-md bg-[var(--ink)] px-5 py-2.5 text-sm font-bold text-[var(--bg)]"
+              className="swiss-btn w-full rounded-md bg-[var(--ink)] px-5 py-2.5 text-center text-sm font-bold text-[var(--bg)] sm:w-auto"
             >
               Launch 30s Speak Booth
             </Link>
             <Link
               href="/immersion"
-              className="swiss-btn rounded-md bg-[var(--panel)] px-5 py-2.5 text-sm font-bold text-[var(--ink)]"
+              className="swiss-btn w-full rounded-md bg-[var(--panel)] px-5 py-2.5 text-center text-sm font-bold text-[var(--ink)] sm:w-auto"
             >
               Delhi Immersion Estimator
             </Link>
@@ -138,15 +138,15 @@ export default function HomePage() {
 
       {/* Program Directory Table */}
       <ScrollReveal direction="open">
-      <section className="swiss-card rounded-2xl p-6 sm:p-8">
+      <section className="swiss-card rounded-2xl p-4 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-display text-2xl font-extrabold">PROGRAM DIRECTORY</h2>
-          <div className="flex flex-wrap gap-1.5">
+          <h2 className="font-display text-xl font-extrabold sm:text-2xl">PROGRAM DIRECTORY</h2>
+          <div className="flex w-full gap-1.5 overflow-x-auto pb-1 no-scrollbar sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
             {AUDIENCE_TABS.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setFilter(tab.key)}
-                className={`rounded-full border-2 px-3.5 py-1 text-xs font-bold transition ${
+                className={`shrink-0 whitespace-nowrap rounded-full border-2 px-3.5 py-1 text-xs font-bold transition ${
                   filter === tab.key
                     ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
                     : "border-[var(--ink)] bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--panel-alt)]"
@@ -158,22 +158,27 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b-2 border-[var(--ink)] text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                <th className="py-3 pr-4">Program</th>
-                <th className="py-3 pr-4">Audience</th>
-                <th className="py-3 pr-4">Format</th>
+              <tr className="border-b-2 border-[var(--ink)] text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)] sm:text-xs">
+                <th className="py-3 pr-3 sm:pr-4">Program</th>
+                <th className="hidden py-3 pr-4 sm:table-cell">Audience</th>
+                <th className="hidden py-3 pr-4 md:table-cell">Format</th>
                 <th className="py-3 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--ink)]/20">
               {programs.map((item) => (
                 <tr key={item.id}>
-                  <td className="py-3.5 pr-4 font-bold">{item.name}</td>
-                  <td className="py-3.5 pr-4 font-medium text-[var(--muted)]">{item.audienceLabel}</td>
-                  <td className="py-3.5 pr-4 text-[var(--muted)]">{item.format}</td>
+                  <td className="py-3.5 pr-3 sm:pr-4">
+                    <div className="font-bold">{item.name}</div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[var(--muted)] sm:hidden">
+                      {item.audienceLabel} • {item.format}
+                    </div>
+                  </td>
+                  <td className="hidden py-3.5 pr-4 font-medium text-[var(--muted)] sm:table-cell">{item.audienceLabel}</td>
+                  <td className="hidden py-3.5 pr-4 text-[var(--muted)] md:table-cell">{item.format}</td>
                   <td className="py-3.5 text-right">
                     <Link
                       href={item.href}

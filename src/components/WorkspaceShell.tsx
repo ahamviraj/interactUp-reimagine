@@ -130,16 +130,17 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </button>
 
             {user ? (
-              <div className="hidden items-center gap-1.5 sm:flex">
+              <div className="flex items-center gap-1.5">
                 <Link
                   href="/dashboard"
-                  className="swiss-btn inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--emerald)] px-3 text-xs font-extrabold text-slate-950"
+                  className="swiss-btn inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--emerald)] px-2.5 text-xs font-extrabold text-slate-950 sm:px-3"
                 >
-                  <User className="h-3.5 w-3.5" /> {user.name}
+                  <User className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{user.name}</span>
+                  <span className="sm:hidden">Portal</span>
                 </Link>
                 <button
                   onClick={logout}
-                  className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+                  className="hidden h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] sm:flex"
                   aria-label="Sign Out"
                   title="Sign Out"
                 >
@@ -149,7 +150,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             ) : (
               <button
                 onClick={() => openModal("login")}
-                className="swiss-btn hidden h-8 items-center rounded-md bg-[var(--purple)] px-3.5 text-xs font-bold text-white sm:inline-flex"
+                className="swiss-btn inline-flex h-8 items-center rounded-md bg-[var(--purple)] px-2.5 text-xs font-bold text-white sm:px-3.5"
               >
                 Sign In
               </button>

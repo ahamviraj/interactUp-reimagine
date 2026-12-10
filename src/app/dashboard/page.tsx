@@ -91,12 +91,12 @@ export default function DashboardPage() {
           initial={{ opacity: 0, y: 16, rotate: -0.5 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           whileHover={{ y: -4, rotate: -0.35 }}
-          className="swiss-card rounded-2xl p-8 text-center"
+          className="swiss-card rounded-2xl p-5 text-center sm:p-8"
         >
-          <span className="rounded border-2 border-[var(--ink)] bg-[var(--purple)] px-3 py-1 text-xs font-extrabold uppercase text-white">
+          <span className="rounded border-2 border-[var(--ink)] bg-[var(--purple)] px-2.5 py-1 text-[11px] font-extrabold uppercase text-white sm:px-3 sm:text-xs">
             MEMBER WORKPLACE • SIGN IN REQUIRED
           </span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">
+          <h1 className="mt-4 font-display text-2xl font-extrabold sm:text-4xl">
             Sign In to Your InteractUp Workplace
           </h1>
           <p className="mt-2 text-sm font-medium text-[var(--muted)]">
@@ -182,20 +182,21 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)]">
       {/* Standalone Workplace Header (Separate from Public Website) */}
-      <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 rounded border-2 border-[var(--ink)]" />
-            <span className="font-display text-sm font-extrabold uppercase tracking-wider">
-              INTERACT<span className="text-[var(--purple)]">UP</span> // WORKPLACE
+      <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--panel)] px-3 py-2.5 sm:px-6 sm:py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 shrink-0 rounded border-2 border-[var(--ink)]" />
+            <span className="truncate font-display text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+              INTERACT<span className="text-[var(--purple)]">UP</span>
+              <span className="hidden sm:inline"> // WORKPLACE</span>
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/"
-              className="swiss-btn inline-flex items-center gap-1.5 rounded-md bg-[var(--panel-alt)] px-3 py-1.5 text-xs font-bold"
+              className="swiss-btn inline-flex h-8 items-center gap-1 rounded-md bg-[var(--panel-alt)] px-2.5 text-xs font-bold sm:px-3"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Browse Site
+              <ArrowLeft className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Browse </span>Site
             </Link>
             <button
               onClick={toggleSfx}
@@ -213,7 +214,7 @@ export default function DashboardPage() {
             </button>
             <button
               onClick={logout}
-              className="swiss-btn rounded-md bg-[var(--orange)] px-3 py-1.5 text-xs font-extrabold text-slate-950"
+              className="swiss-btn h-8 rounded-md bg-[var(--orange)] px-2.5 text-xs font-extrabold text-slate-950 sm:px-3"
             >
               Sign Out
             </button>
@@ -221,35 +222,35 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:space-y-8 sm:px-6 sm:py-8">
       {/* Purple Member Summary Banner (Inspired by Dashboard 01) */}
-      <section className="swiss-card rounded-2xl bg-[var(--purple)] p-6 text-white">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#0f172a] bg-[#faf9f6] font-display text-xl font-extrabold text-[#0f172a]">
+      <section className="swiss-card rounded-2xl !bg-[var(--purple)] p-4 text-white sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#0f172a] bg-[#faf9f6] font-display text-lg font-extrabold text-[#0f172a] sm:h-14 sm:w-14 sm:text-xl">
               {user.name.slice(0, 2).toUpperCase()}
             </div>
-            <div>
-              <span className="rounded border border-[#0f172a] bg-[var(--emerald)] px-2 py-0.5 text-[10px] font-extrabold uppercase text-slate-950">
-                {user.role} • SIMULATED WORKPLACE
+            <div className="min-w-0">
+              <span className="inline-block rounded border border-[#0f172a] bg-[var(--emerald)] px-2 py-0.5 text-[10px] font-extrabold uppercase text-slate-950">
+                {user.role} • WORKPLACE
               </span>
-              <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">{user.name}</h1>
-              <p className="text-xs opacity-90">{user.email}</p>
+              <h1 className="mt-1 truncate font-display text-xl font-extrabold sm:text-3xl">{user.name}</h1>
+              <p className="truncate text-xs opacity-90">{user.email}</p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[var(--emerald)] px-4 py-2 text-slate-950">
-              <div className="font-display text-2xl font-extrabold">{myMember.points}</div>
+          <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+            <div className="rounded-xl border-2 border-[#0f172a] bg-[var(--emerald)] px-3.5 py-2 text-slate-950 sm:px-4">
+              <div className="font-display text-xl font-extrabold sm:text-2xl">{myMember.points}</div>
               <div className="text-[10px] font-extrabold uppercase">Appreciation Pts</div>
             </div>
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[#faf9f6] px-4 py-2 text-[#0f172a]">
-              <div className="font-display text-2xl font-extrabold">#{String(myRank).padStart(2, "0")}</div>
+            <div className="rounded-xl border-2 border-[#0f172a] bg-[#faf9f6] px-3.5 py-2 text-[#0f172a] sm:px-4">
+              <div className="font-display text-xl font-extrabold sm:text-2xl">#{String(myRank).padStart(2, "0")}</div>
               <div className="text-[10px] font-extrabold uppercase">Cohort Rank</div>
             </div>
             <button
               onClick={logout}
-              className="swiss-btn rounded-md bg-white px-3.5 py-2 text-xs font-extrabold text-slate-950"
+              className="swiss-btn hidden rounded-md bg-white px-3.5 py-2 text-xs font-extrabold text-slate-950 sm:inline-flex"
             >
               Sign Out
             </button>
@@ -257,8 +258,8 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* 5-Tab Workspace Navigation */}
-      <div className="flex flex-wrap gap-2">
+      {/* 5-Tab Workspace Navigation (Swipeable horizontal strip on mobile) */}
+      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap sm:overflow-visible sm:pb-0">
         {(
           [
             ["vault", "01 • Leaderboard & Career Vault"],
@@ -271,7 +272,7 @@ export default function DashboardPage() {
           <button
             key={k}
             onClick={() => setTab(k)}
-            className={`rounded-full border-2 border-[var(--ink)] px-4 py-1.5 text-xs font-extrabold ${
+            className={`shrink-0 whitespace-nowrap rounded-full border-2 border-[var(--ink)] px-3.5 py-1.5 text-xs font-extrabold sm:px-4 ${
               tab === k ? "bg-[var(--ink)] text-[var(--bg)]" : "bg-[var(--panel)]"
             }`}
           >
@@ -334,18 +335,21 @@ export default function DashboardPage() {
             </div>
           </section>
 
-          <section className="swiss-card rounded-2xl p-6">
-            <h2 className="flex items-center gap-2 font-display text-xl font-extrabold">
+          <section className="swiss-card rounded-2xl p-4 sm:p-6">
+            <h2 className="flex items-center gap-2 font-display text-lg font-extrabold sm:text-xl">
               <Users className="h-5 w-5 text-[var(--purple)]" /> Cohort Leaderboard
             </h2>
             <div className="mt-4 divide-y-2 divide-[var(--ink)]/20">
               {sortedRoster.map((m, idx) => (
-                <div key={m.name} className="flex items-center justify-between py-3 text-sm">
-                  <div className="font-bold">
-                    <span className="mr-3 font-mono text-[var(--purple)]">#{String(idx + 1).padStart(2, "0")}</span>
-                    {m.name} <span className="font-medium text-[var(--muted)]">— {m.chapter}</span>
+                <div key={m.name} className="flex items-center justify-between gap-3 py-3 text-xs sm:text-sm">
+                  <div className="min-w-0 font-bold">
+                    <span className="mr-2 font-mono text-[var(--purple)] sm:mr-3">#{String(idx + 1).padStart(2, "0")}</span>
+                    {m.name}{" "}
+                    <span className="block text-[11px] font-medium text-[var(--muted)] sm:inline sm:text-sm">
+                      — {m.chapter}
+                    </span>
                   </div>
-                  <span className="font-display font-extrabold text-[var(--purple)]">{m.points} PTS</span>
+                  <span className="shrink-0 font-display font-extrabold text-[var(--purple)]">{m.points} PTS</span>
                 </div>
               ))}
             </div>
