@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Command, LogOut, Menu, Moon, Send, Sun, User, Volume2, VolumeX, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 import { PageTransition } from "./PageTransition";
@@ -28,13 +28,43 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme, sfxOn, toggleSfx, setCmdOpen, openModal, user, logout } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isMoreActive = MORE_LINKS.some((l) => l.href === pathname);
+
+  const clearMoreTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     setMobileOpen(false);
     setMoreOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      clearMoreTimer();
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   // Keep /dashboard completely separate from the public website shell
   if (pathname.startsWith("/dashboard")) {
@@ -70,39 +100,68 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             })}
 
             <div
+              ref={moreRef}
               className="relative"
-              onMouseLeave={() => setMoreOpen(false)}
+              onMouseEnter={() => {
+                clearMoreTimer();
+              }}
+              onMouseLeave={() => {
+                clearMoreTimer();
+                closeTimerRef.current = setTimeout(() => setMoreOpen(false), 180);
+              }}
             >
               <button
                 type="button"
-                onClick={() => setMoreOpen((v) => !v)}
+                onClick={() => {
+                  clearMoreTimer();
+                  setMoreOpen((v) => !v);
+                }}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 px-3 py-1 text-xs font-bold transition ${
-                  isMoreActive
+                  isMoreActive || moreOpen
                     ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
                     : "border-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--panel)]"
                 }`}
               >
-                More <ChevronDown className="h-3.5 w-3.5" />
+                More{" "}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`}
+                />
               </button>
 
-              {moreOpen && (
-                <div className="swiss-card absolute left-0 top-full mt-1.5 w-52 rounded-xl p-1.5">
-                  {MORE_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMoreOpen(false)}
-                      className={`block rounded-lg px-3 py-2 text-xs font-bold transition ${
-                        pathname === item.href
-                          ? "bg-[var(--ink)] text-[var(--bg)]"
-                          : "hover:bg-[var(--panel-alt)]"
-                      }`}
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-0 top-full z-50 pt-2"
+                  >
+                    <div
+                      role="menu"
+                      className="w-52 rounded-xl border-2 border-[var(--ink)] bg-[var(--panel)] p-1.5 shadow-[5px_5px_0_var(--ink)]"
                     >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
+                      {MORE_LINKS.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          onClick={() => setMoreOpen(false)}
+                          className={`block rounded-lg px-3 py-2 text-xs font-bold transition ${
+                            pathname === item.href
+                              ? "bg-[var(--ink)] text-[var(--bg)]"
+                              : "hover:bg-[var(--panel-alt)]"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </nav>
 
@@ -174,53 +233,69 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {mobileOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="relative z-40 max-h-[calc(100dvh-56px)] space-y-1.5 overflow-y-auto border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 lg:hidden"
-          >
-            {[...PRIMARY_LINKS, ...MORE_LINKS].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-md border border-[var(--ink)] px-3 py-2 text-sm font-bold"
-              >
-                {link.label}
-              </Link>
-            ))}
-            {user ? (
-              <button
-                onClick={() => {
-                  logout();
-                  setMobileOpen(false);
-                }}
-                className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-2 text-xs font-extrabold text-slate-950"
-              >
-                Signed in as {user.name} — Sign Out
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setMobileOpen(false);
-                  openModal("login");
-                }}
-                className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--purple)] px-3 py-2 text-xs font-bold text-white"
-              >
-                Sign In
-              </button>
-            )}
-          </nav>
-        )}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.nav
+              key="mobile-nav"
+              initial={{ opacity: 0, height: 0, y: -6 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={{ opacity: 0, height: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              aria-label="Mobile navigation"
+              className="relative z-40 max-h-[calc(100dvh-56px)] space-y-1.5 overflow-y-auto border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 lg:hidden"
+            >
+              {[...PRIMARY_LINKS, ...MORE_LINKS].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block rounded-md border border-[var(--ink)] px-3 py-2 text-sm font-bold transition ${
+                    pathname === link.href ? "bg-[var(--ink)] text-[var(--bg)]" : "hover:bg-[var(--panel-alt)]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              {user ? (
+                <button
+                  onClick={() => {
+                    logout();
+                    setMobileOpen(false);
+                  }}
+                  className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-3 py-2 text-xs font-extrabold text-slate-950"
+                >
+                  Signed in as {user.name} — Sign Out
+                </button>
+              ) : (
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openModal("login");
+                  }}
+                  className="w-full rounded-md border-2 border-[var(--ink)] bg-[var(--purple)] px-3 py-2 text-xs font-bold text-white"
+                >
+                  Sign In
+                </button>
+              )}
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-30 bg-black/25 lg:hidden"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-30 bg-black/25 lg:hidden"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <PageTransition>{children}</PageTransition>
