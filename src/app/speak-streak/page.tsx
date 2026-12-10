@@ -150,7 +150,7 @@ export default function SpeakStreakPage() {
         <span className="rounded border-2 border-[var(--ink)] bg-[var(--purple)] px-2.5 py-0.5 text-xs font-extrabold uppercase text-white">
           STAGE 02 • STUDENT LAB
         </span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
+        <h1 className="mt-3 font-display text-2xl font-extrabold sm:text-5xl">
           30s Speak Booth &amp; Streak Simulator
         </h1>
         <p className="mt-2 max-w-2xl text-sm font-medium text-[var(--muted)] sm:text-base">
@@ -160,10 +160,10 @@ export default function SpeakStreakPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Speak Booth */}
-        <section className="swiss-card rounded-2xl p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-xl font-extrabold">
-              <Mic className="h-5 w-5 text-[var(--purple)]" /> 30-Second Speak Booth
+        <section className="swiss-card rounded-2xl p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-display text-lg font-extrabold sm:text-xl">
+              <Mic className="h-5 w-5 shrink-0 text-[var(--purple)]" /> 30-Second Speak Booth
             </h2>
             <span className="rounded-md border-2 border-[var(--ink)] bg-[var(--orange)] px-3 py-1 text-xs font-extrabold text-slate-950">
               00:{String(sec).padStart(2, "0")}
@@ -174,12 +174,12 @@ export default function SpeakStreakPage() {
             Prompt: &ldquo;{PROMPTS[promptIdx]}&rdquo;
           </p>
 
-          <div className="my-4 flex h-20 items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--ink)] bg-[var(--bg)] px-4">
+          <div className="my-4 flex h-20 items-center justify-center gap-1 overflow-hidden rounded-lg border-2 border-[var(--ink)] bg-[var(--bg)] px-2.5 sm:gap-1.5 sm:px-4">
             {bars.map((h, i) => (
               <div
                 key={i}
                 style={{ height: `${h}px` }}
-                className="w-2 rounded-sm bg-[var(--purple)] transition-all duration-150"
+                className="flex-1 max-w-[8px] rounded-sm bg-[var(--purple)] transition-all duration-150"
               />
             ))}
           </div>
@@ -190,7 +190,7 @@ export default function SpeakStreakPage() {
             value={transcript}
             onChange={(e) => setTranscript(e.target.value)}
             placeholder="Live speech transcript appears here during Live Mic, or type your 30-second draft..."
-            className="mb-4 w-full rounded-lg border-2 border-[var(--ink)] bg-[var(--bg)] p-3 text-xs font-medium outline-none"
+            className="mb-4 w-full rounded-lg border-2 border-[var(--ink)] bg-[var(--bg)] p-3 text-base font-medium outline-none sm:text-xs"
           />
 
           <div className="flex flex-wrap gap-2.5">
@@ -233,34 +233,34 @@ export default function SpeakStreakPage() {
         </section>
 
         {/* Loss-Tolerant Streak Simulator */}
-        <section className="swiss-card rounded-2xl p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-extrabold">Loss-Tolerant Streak Ladder</h2>
+        <section className="swiss-card rounded-2xl p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-extrabold sm:text-xl">Loss-Tolerant Streak Ladder</h2>
             <span className="rounded-md border-2 border-[var(--ink)] bg-[var(--emerald)] px-2.5 py-1 text-xs font-extrabold text-slate-950">
               Day {days} • {rank} {paused ? "(Paused)" : ""}
             </span>
           </div>
 
           <div className="mt-4 divide-y-2 divide-[var(--ink)] rounded-lg border-2 border-[var(--ink)]">
-            <div className="flex items-center justify-between bg-[var(--panel-alt)] px-4 py-2.5 text-sm font-bold">
+            <div className="flex items-center justify-between gap-2 bg-[var(--panel-alt)] px-3 py-2.5 text-xs font-bold sm:px-4 sm:text-sm">
               <span>Bronze 2 — First Impromptu</span>
-              <span className="text-xs">1–2 Days (Unlocked)</span>
+              <span className="shrink-0 text-[11px] sm:text-xs">1–2 Days (Unlocked)</span>
             </div>
             <div
-              className={`flex items-center justify-between px-4 py-2.5 text-sm font-bold ${
+              className={`flex items-center justify-between gap-2 px-3 py-2.5 text-xs font-bold sm:px-4 sm:text-sm ${
                 days >= 3 ? "bg-[var(--panel-alt)]" : ""
               }`}
             >
               <span>Silver 1 — Peer Showcase</span>
-              <span className="text-xs">3–6 Days {days >= 3 ? "(Unlocked)" : "(Locked)"}</span>
+              <span className="shrink-0 text-[11px] sm:text-xs">3–6 Days {days >= 3 ? "(Unlocked)" : "(Locked)"}</span>
             </div>
             <div
-              className={`flex items-center justify-between px-4 py-2.5 text-sm font-bold ${
+              className={`flex items-center justify-between gap-2 px-3 py-2.5 text-xs font-bold sm:px-4 sm:text-sm ${
                 days >= 7 ? "bg-[var(--emerald)] text-slate-950" : ""
               }`}
             >
               <span>Gold 1 — National Spotlight</span>
-              <span className="text-xs">7+ Days {days >= 7 ? "(Unlocked)" : "(Locked)"}</span>
+              <span className="shrink-0 text-[11px] sm:text-xs">7+ Days {days >= 7 ? "(Unlocked)" : "(Locked)"}</span>
             </div>
           </div>
 
@@ -299,8 +299,8 @@ export default function SpeakStreakPage() {
       </div>
 
       {/* LinkedIn Reflection Post Builder */}
-      <section className="swiss-card rounded-2xl p-6">
-        <h2 className="font-display text-xl font-extrabold">LinkedIn Reflection Post Builder</h2>
+      <section className="swiss-card rounded-2xl p-4 sm:p-6">
+        <h2 className="font-display text-lg font-extrabold sm:text-xl">LinkedIn Reflection Post Builder</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <div className="space-y-3">
             <div>
@@ -308,7 +308,7 @@ export default function SpeakStreakPage() {
               <select
                 value={accomplishment}
                 onChange={(e) => setAccomplishment(e.target.value)}
-                className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3 py-2 text-sm font-semibold outline-none"
+                className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3 py-2 text-base font-semibold outline-none sm:text-sm"
               >
                 {ACCOMPLISHMENTS.map((a) => (
                   <option key={a} value={a}>{a}</option>
@@ -321,7 +321,7 @@ export default function SpeakStreakPage() {
                 type="text"
                 value={reflection}
                 onChange={(e) => setReflection(e.target.value)}
-                className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3 py-2 text-sm font-medium outline-none"
+                className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3 py-2 text-base font-medium outline-none sm:text-sm"
               />
             </div>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -31,6 +31,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   const isMoreActive = MORE_LINKS.some((l) => l.href === pathname);
 
+  useEffect(() => {
+    setMobileOpen(false);
+    setMoreOpen(false);
+  }, [pathname]);
+
   // Keep /dashboard completely separate from the public website shell
   if (pathname.startsWith("/dashboard")) {
     return <>{children}</>;
@@ -39,10 +44,10 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col justify-between">
       <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--bg)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2 font-display text-base font-extrabold tracking-tight">
-            <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 rounded border-2 border-[var(--ink)]" />
-            <span>INTERACT<span className="text-[var(--purple)]">UP</span></span>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
+          <Link href="/" className="flex min-w-0 shrink items-center gap-1.5 font-display text-sm font-extrabold tracking-tight sm:gap-2 sm:text-base">
+            <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 shrink-0 rounded border-2 border-[var(--ink)]" />
+            <span className="truncate">INTERACT<span className="text-[var(--purple)]">UP</span></span>
           </Link>
 
           {/* Compact Desktop Nav: 4 Primary + More Dropdown */}
@@ -102,7 +107,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Compact Utility Cluster */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               onClick={() => setCmdOpen(true)}
               className="hidden h-8 items-center gap-1 rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] px-2 text-xs font-bold sm:inline-flex"
@@ -133,9 +138,10 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-1.5">
                 <Link
                   href="/dashboard"
-                  className="swiss-btn inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--emerald)] px-2.5 text-xs font-extrabold text-slate-950 sm:px-3"
+                  className="swiss-btn inline-flex h-8 items-center gap-1 rounded-md bg-[var(--emerald)] px-2 text-[11px] font-extrabold text-slate-950 sm:gap-1.5 sm:px-3 sm:text-xs"
                 >
-                  <User className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{user.name}</span>
+                  <User className="h-3.5 w-3.5 shrink-0" />
+                  <span className="hidden sm:inline">{user.name}</span>
                   <span className="sm:hidden">Portal</span>
                 </Link>
                 <button
@@ -157,9 +163,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             )}
 
             <button
+              type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] lg:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] lg:hidden"
               aria-label="Toggle Menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -167,7 +175,10 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {mobileOpen && (
-          <nav className="space-y-1.5 border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 lg:hidden">
+          <nav
+            aria-label="Mobile navigation"
+            className="relative z-40 max-h-[calc(100dvh-56px)] space-y-1.5 overflow-y-auto border-t-2 border-[var(--ink)] bg-[var(--panel)] px-4 py-3 lg:hidden"
+          >
             {[...PRIMARY_LINKS, ...MORE_LINKS].map((link) => (
               <Link
                 key={link.href}
@@ -202,6 +213,14 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           </nav>
         )}
       </header>
+
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/25 lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <PageTransition>{children}</PageTransition>

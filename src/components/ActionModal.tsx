@@ -83,7 +83,7 @@ export function ActionModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4"
           onClick={close}
         >
           <motion.div
@@ -91,30 +91,30 @@ export function ActionModal() {
             animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="swiss-card w-full max-w-xl overflow-hidden rounded-2xl"
+            className="swiss-card max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Dark Ink Swiss Poster Header Band */}
-            <div className="flex items-center justify-between border-b-2 border-[var(--ink)] bg-[#0f172a] px-6 py-4 text-[#faf9f6]">
-              <div className="flex items-center gap-3">
-                <img src="/brand/icon.svg" alt="InteractUp" className="h-8 w-8 rounded border-2 border-[#faf9f6]" />
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#10b981]">
+            <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--ink)] bg-[#0f172a] px-4 py-3 text-[#faf9f6] sm:px-6 sm:py-4">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <img src="/brand/icon.svg" alt="InteractUp" className="h-7 w-7 shrink-0 rounded border-2 border-[#faf9f6] sm:h-8 sm:w-8" />
+                <div className="min-w-0">
+                  <div className="truncate text-[10px] font-extrabold uppercase tracking-widest text-[#10b981]">
                     {copy.label}
                   </div>
-                  <div className="font-display text-lg font-extrabold">{copy.title}</div>
+                  <div className="truncate font-display text-base font-extrabold sm:text-lg">{copy.title}</div>
                 </div>
               </div>
               <button
                 onClick={close}
-                className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#faf9f6] text-[#faf9f6] hover:bg-[#faf9f6] hover:text-[#0f172a]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-2 border-[#faf9f6] text-[#faf9f6] hover:bg-[#faf9f6] hover:text-[#0f172a]"
                 aria-label="Close login modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               {loginDone ? (
                 <motion.div
                   initial={{ scale: 0.9, opacity: 0 }}
@@ -160,7 +160,7 @@ export function ActionModal() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@campus.edu"
-                        className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3.5 py-2 text-sm font-medium outline-none"
+                        className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3.5 py-2 text-base font-medium outline-none sm:text-sm"
                       />
                     </div>
                     <div>
@@ -174,7 +174,7 @@ export function ActionModal() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3.5 py-2 text-sm font-medium outline-none"
+                        className="mt-1 w-full rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-3.5 py-2 text-base font-medium outline-none sm:text-sm"
                       />
                     </div>
                     <PaperPlaneButton
@@ -190,16 +190,16 @@ export function ActionModal() {
                     <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
                       <Sparkles className="h-3.5 w-3.5 text-[var(--purple)]" /> Instant Demo Access (1-Click)
                     </div>
-                    <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+                    <div className="mt-2.5 grid gap-2 sm:grid-cols-3 sm:gap-2.5">
                       {DEMO_ACCOUNTS.map((acc) => (
                         <button
                           key={acc.email}
                           type="button"
                           onClick={() => completeLogin(acc)}
-                          className={`swiss-btn rounded-lg px-3 py-2.5 text-left text-xs font-extrabold ${acc.bg}`}
+                          className={`swiss-btn flex items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs font-extrabold sm:block ${acc.bg}`}
                         >
                           <div>{acc.name}</div>
-                          <div className="mt-0.5 flex items-center gap-1 text-[10px] uppercase opacity-85">
+                          <div className="flex items-center gap-1 text-[10px] uppercase opacity-85 sm:mt-0.5">
                             <Lock className="h-2.5 w-2.5" /> {acc.role}
                           </div>
                         </button>
