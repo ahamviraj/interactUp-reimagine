@@ -119,7 +119,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
             <button
               onClick={toggleSfx}
-              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              className="hidden h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] lg:flex"
               aria-label={sfxOn ? "Mute SFX" : "Unmute SFX"}
               title={sfxOn ? "SFX On" : "SFX Muted"}
             >
@@ -128,7 +128,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
             <button
               onClick={toggleTheme}
-              className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)]"
+              className="hidden h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--panel)] lg:flex"
               aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}

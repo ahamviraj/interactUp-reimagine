@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, Send, X } from "lucide-react";
+import { Accessibility, Bot, Moon, Send, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { useApp } from "./ThemeProvider";
 
 interface ChatMessage {
   from: "bot" | "user";
@@ -71,7 +72,9 @@ function getBotReply(query: string): ChatMessage {
 
 export function AssistantWidget() {
   const pathname = usePathname();
+  const { theme, toggleTheme, sfxOn, toggleSfx } = useApp();
   const [open, setOpen] = useState(false);
+  const [a11yOpen, setA11yOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -79,6 +82,13 @@ export function AssistantWidget() {
       text: "Hi! Ask me anything about InteractUp's Speak Booth, Delhi Immersion, Circles, or Brand Partnerships.",
     },
   ]);
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+  }, [messages, open]);
 
   if (pathname.startsWith("/dashboard")) return null;
 
@@ -130,6 +140,7 @@ export function AssistantWidget() {
                 )}
               </div>
             ))}
+            <div ref={chatEndRef} />
           </div>
 
           {/* Quick Chips */}
@@ -144,6 +155,7 @@ export function AssistantWidget() {
                 {q}
               </button>
             ))}
+            <div ref={chatEndRef} />
           </div>
 
           {/* Text Input Box */}
@@ -159,7 +171,7 @@ export function AssistantWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type a question..."
-              className="min-w-0 flex-1 rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-medium outline-none"
+              className="min-w-0 flex-1 rounded-md border-2 border-[var(--ink)] bg-[var(--bg)] px-2.5 py-1.5 text-base font-medium outline-none sm:text-xs"
             />
             <button
               type="submit"
@@ -172,15 +184,80 @@ export function AssistantWidget() {
         </div>
       )}
 
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="swiss-btn ml-auto flex items-center gap-2 rounded-full bg-[var(--purple)] px-4 py-2.5 text-xs font-extrabold text-white"
-        aria-label="Open InteractUp Assistant"
-      >
-        <Bot className="h-4 w-4" />
-        <span>Ask Bot</span>
-        <Send className="h-3.5 w-3.5" />
-      </button>
+      {a11yOpen && (
+        <div className="swiss-card mb-3 w-64 rounded-xl p-3.5 lg:hidden">
+          <div className="flex items-center justify-between border-b-2 border-[var(--ink)] pb-2">
+            <div className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase">
+              <Accessibility className="h-4 w-4 text-[var(--purple)]" /> Accessibility
+            </div>
+            <button
+              type="button"
+              onClick={() => setA11yOpen(false)}
+              className="rounded border border-[var(--ink)] p-0.5"
+              aria-label="Close accessibility menu"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="mt-3 space-y-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="swiss-btn flex w-full items-center justify-between rounded-lg bg-[var(--panel-alt)] px-3 py-2 text-xs font-bold"
+            >
+              <span className="flex items-center gap-2">
+                {theme === "dark" ? <Sun className="h-4 w-4 text-[var(--orange)]" /> : <Moon className="h-4 w-4 text-[var(--purple)]" />}
+                Theme Mode
+              </span>
+              <span className="rounded border border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5 text-[10px] font-extrabold uppercase">
+                {theme === "dark" ? "Dark" : "Light"}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleSfx}
+              className="swiss-btn flex w-full items-center justify-between rounded-lg bg-[var(--panel-alt)] px-3 py-2 text-xs font-bold"
+            >
+              <span className="flex items-center gap-2">
+                {sfxOn ? <Volume2 className="h-4 w-4 text-[var(--emerald)]" /> : <VolumeX className="h-4 w-4 text-[var(--muted)]" />}
+                Audio SFX
+              </span>
+              <span className="rounded border border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5 text-[10px] font-extrabold uppercase">
+                {sfxOn ? "On" : "Muted"}
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="flex items-center justify-end gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setA11yOpen((v) => !v);
+            setOpen(false);
+          }}
+          className="swiss-btn flex h-10 w-10 items-center justify-center rounded-full bg-[var(--emerald)] text-slate-950 lg:hidden"
+          aria-label="Accessibility controls (Theme & Audio)"
+          aria-expanded={a11yOpen}
+        >
+          <Accessibility className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setOpen((v) => !v);
+            setA11yOpen(false);
+          }}
+          className="swiss-btn flex items-center gap-2 rounded-full bg-[var(--purple)] px-4 py-2.5 text-xs font-extrabold text-white"
+          aria-label="Open InteractUp Assistant"
+        >
+          <Bot className="h-4 w-4" />
+          <span>Ask Bot</span>
+          <Send className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
 }
