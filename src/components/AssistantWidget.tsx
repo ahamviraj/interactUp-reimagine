@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Accessibility, Bot, Moon, Send, Sun, Volume2, VolumeX, X } from "lucide-react";
 import { useApp } from "./ThemeProvider";
 
@@ -71,7 +70,6 @@ function getBotReply(query: string): ChatMessage {
 }
 
 export function AssistantWidget() {
-  const pathname = usePathname();
   const { theme, toggleTheme, sfxOn, toggleSfx } = useApp();
   const [open, setOpen] = useState(false);
   const [a11yOpen, setA11yOpen] = useState(false);
@@ -82,15 +80,22 @@ export function AssistantWidget() {
       text: "Hi! Ask me anything about InteractUp's Speak Booth, Delhi Immersion, Circles, or Brand Partnerships.",
     },
   ]);
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const chatListRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (open) {
-      chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-    }
+    if (!open) return;
+    const scrollToBottom = () => {
+      if (chatListRef.current) {
+        chatListRef.current.scrollTop = chatListRef.current.scrollHeight;
+      }
+    };
+    const raf = requestAnimationFrame(scrollToBottom);
+    const timer = setTimeout(scrollToBottom, 60);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
   }, [messages, open]);
-
-  if (pathname.startsWith("/dashboard")) return null;
 
   const sendQuery = (text: string) => {
     const trimmed = text.trim();
@@ -118,7 +123,10 @@ export function AssistantWidget() {
           </div>
 
           {/* Chat History */}
-          <div className="my-3 max-h-52 space-y-2.5 overflow-y-auto pr-1 text-xs">
+          <div
+            ref={chatListRef}
+            className="my-3 max-h-52 space-y-2.5 overflow-y-auto overscroll-contain pr-1 text-xs"
+          >
             {messages.map((m, i) => (
               <div
                 key={i}
@@ -140,7 +148,6 @@ export function AssistantWidget() {
                 )}
               </div>
             ))}
-            <div ref={chatEndRef} />
           </div>
 
           {/* Quick Chips */}
@@ -155,7 +162,6 @@ export function AssistantWidget() {
                 {q}
               </button>
             ))}
-            <div ref={chatEndRef} />
           </div>
 
           {/* Text Input Box */}
